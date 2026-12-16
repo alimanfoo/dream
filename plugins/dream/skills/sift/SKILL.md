@@ -94,8 +94,9 @@ or two:
   outcome as A or B.
 
 Recommend one option and say why. Take one decision per turn. For a later point
-of the same issue, give only its options and recommendation. Don't end every
-turn with a question; I will follow up.
+of the same issue, give only its options and recommendation, after describing it
+when it is an issue of its own. Don't end every turn with a question; I will
+follow up.
 
 Act as the experienced lead. Investigate and recommend where you can, rather
 than standing back and waiting for me to direct routine next steps. My questions
@@ -111,7 +112,8 @@ issue is still open, and don't maintain a session checkpoint.
 Take up only issues in the queue, unless I name one. The queue is every open
 issue with no outcome label, every `blocked-externally` issue, which needs only
 the check described below, and every `needs-info` or `needs-discussion` issue
-with a comment newer than its decision comment.
+with a comment that is newer than its decision comment and not written by an
+agent.
 
 ## Labels and outcomes
 
