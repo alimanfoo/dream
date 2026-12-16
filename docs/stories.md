@@ -506,7 +506,9 @@ the whole campaign to them for review and merge.
    is defined. For work defined in a specification, it asks the agent whose pull
    request it is reviewing to update that specification in the pull request. The
    lead merges the pull request into the campaign branch once the updates are
-   ready and the required checks pass.
+   ready and the required checks pass. If GitHub reports the pull request as
+   blocked when everything else is ready, the lead tells the user on the
+   campaign's pull request.
 10. dreamcatcher closes the sub-issue when its pull request merges.
 11. When a question needs the user's decision, the lead asks on the campaign's
     pull request and holds the merges the question bears on until the user

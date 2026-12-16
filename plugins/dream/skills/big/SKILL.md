@@ -301,6 +301,11 @@ refuses the merge, read why. A pull request that is behind its base reaches the
 sub-issue's agent on its own. Take up the other sub-issues while that agent
 works.
 
+If every condition above holds except that the `merge_state` is `BLOCKED`, post
+on the campaign's pull request so that the user can resolve it. Name the state,
+say that every other condition holds, and give the cause only if you have
+confirmed it. Then take up other work.
+
 ### Investigate a fault
 
 An assignment in fault has stopped because its rounds kept failing. Read its
