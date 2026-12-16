@@ -27,7 +27,10 @@ decide the triage outcome of each one, and record each decision clearly enough
 that an agent can later implement the issue without asking for more.
 
 1. The user runs `/dream:sift`. The agent takes every issue that has no triage
-   outcome.
+   outcome, and every issue that needs information or discussion and has had a
+   comment from a person since its decision, oldest first. It reads them all and
+   groups the issues that concern the same mechanism or need, to decide each
+   group together.
 2. The agent reads the repository's documentation to find guidance on
    engineering decisions and on what the product is meant to do, such as its
    `AGENTS.md`, decision principles, stories and concepts. It also loads the
@@ -36,19 +39,28 @@ that an agent can later implement the issue without asking for more.
 3. For one issue, the agent reads the issue and its comments, checks its claims
    against the code as it is now, and searches earlier issues and pull requests
    on the same subject.
-4. The agent states the problem in a few sentences and offers three options: the
-   strongest answer to the issue as it stands, the best real alternative, and a
-   way to meet the need at its root. It recommends one and says why. When the
-   issue raises several points, it takes them one at a time.
-5. The user decides, or asks questions until they can.
-6. The agent posts the decision on the issue. It writes the decision for the
+4. The agent judges whether the issue can be decided now: whether the intended
+   behaviour is settled and what remains is a choice between concrete changes,
+   or whether it still needs facts, a design or a product decision.
+5. If it can, the agent drafts three options: the strongest answer to the issue
+   as it stands, the best real alternative, and a way to meet the need at its
+   root. It checks each against the code it would change and the project's
+   judgments. It describes the issue for a reader who has not read it, says
+   whether it holds up, presents the options and recommends one. When the issue
+   raises several points, it takes them one at a time. The user decides, or asks
+   questions until they can.
+6. If it can't, the agent says what the issue is and what is unsettled, and asks
+   the user whether to investigate it now. If the user agrees, they discuss it
+   until it can be decided, as in step 5, or until the user stops. Otherwise the
+   issue needs information or discussion.
+7. The agent posts the decision on the issue. It writes the decision for the
    agent that will implement the issue, and names anything still missing or
    undecided.
-7. The agent labels the issue with its change type. It records the triage
+8. The agent labels the issue with its change type. It records the triage
    outcome by labelling the issue as ready to implement, needing information,
    needing discussion, or waiting on something outside the repository, or by
    closing the issue with the reason.
-8. Steps 3 to 7 repeat for each issue, until none are left.
+9. Steps 3 to 8 repeat for each issue, until none are left.
 
 The user has a decision and its reason on every issue they triaged. An agent can
 implement each issue that is ready to implement without asking for more.

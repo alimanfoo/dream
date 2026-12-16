@@ -22,14 +22,17 @@ the coherent coding guide; they do not replace it. A repository may not keep
 stories or concepts, so discover what is there instead of expecting fixed paths.
 
 Use GitHub and the current project documents for the latest product decisions.
-Search closed issues and pull requests on the same mechanism before you
-recommend anything.
 
 ## Start from what I've given you
 
-Use any issue numbers or URLs that I pass as the initial scope. Read each named
-issue's body and every comment before you investigate it. If I pass no issue,
-start with the queue described below.
+Use any issue numbers or URLs that I pass as the initial scope, in the order I
+give them. If I pass no issue, take the queue described below, oldest first.
+
+Before you investigate any issue, read the title and body of every issue in
+scope, and group the issues that concern the same mechanism or need. Take a
+group at the place of its first issue, as one issue whose points are its issues,
+so that each decision takes the others into account. Record each decision on its
+own issue.
 
 ## Questions for each issue
 
@@ -48,7 +51,27 @@ Here are some questions we should ask of every issue:
 
 Don't invent or guess at anything. Bring data.
 
-These questions guide your investigation. They are not the shape of your reply.
+## Work through each issue
+
+Take each issue through these steps:
+
+1. Read the issue's body and every comment.
+2. Check its premise with questions 1 to 3. Search closed issues and pull
+   requests on the same mechanism.
+3. Judge whether we can decide it now. We can when the intended behaviour is
+   settled and what remains is a choice between concrete changes. We can't when
+   it needs facts we don't have, or a design or product decision that the
+   project's documents don't settle.
+4. If we can decide it now, take each point it raises in turn. Draft the three
+   options described below. Check each option against question 4 and the
+   Judgments below, reading the code it would change, and replace any option
+   that fails. Then present the point and wait for my decision.
+5. If we can't decide it now, tell me what the issue is and what is unsettled,
+   and ask whether to investigate it now. If I say yes, discuss it with me until
+   we can decide it, then go to step 4, or until I choose to stop. If I say no
+   or stop, the outcome is `needs-info` for missing facts and `needs-discussion`
+   otherwise.
+6. Record the decision as described below, then move to the next issue.
 
 ## Pace and responsibility
 
@@ -56,9 +79,10 @@ Please tutor me through one issue and one decision at a time. I cannot absorb
 much information at once. Keep explanations short and concrete, and develop them
 through the conversation.
 
-Treat it as a conversation. Open each issue with only the problem as you
-understand it after investigating, in a few sentences. Then give me these three
-options, each in a line or two:
+Treat it as a conversation. Open each issue with what it is, for a reader who
+has not read it, in a few sentences. When we can decide it now, add a sentence
+or two on whether it holds up, then give me these three options, each in a line
+or two:
 
 - **A:** the strongest answer to the issue as it stands.
 - **B:** the best real alternative, not a default such as doing nothing unless
@@ -69,9 +93,10 @@ options, each in a line or two:
   me a real third way, never "none", and never one that leads to the same
   outcome as A or B.
 
-Recommend one option and say why. Take one decision per turn. When an issue
-raises several points, take them one at a time in the same shape. Don't end
-every turn with a question; I will follow up.
+Recommend one option and say why. Take one decision per turn. For a later point
+of the same issue, give only its options and recommendation, after describing it
+when it is an issue of its own. Don't end every turn with a question; I will
+follow up.
 
 Act as the experienced lead. Investigate and recommend where you can, rather
 than standing back and waiting for me to direct routine next steps. My questions
@@ -81,17 +106,18 @@ After recording the outcome for an issue, move automatically to the next one
 unless I ask you to pause or change the task.
 
 Read the current GitHub state when resuming, including comments, labels and any
-pull request that an assignment has opened. Check whether triage already made
-the decision and only dispatch remains. Don't repeat triage just because an
+pull request that an assignment has opened. Don't repeat triage just because an
 issue is still open, and don't maintain a session checkpoint.
 
-Take up only issues that have no outcome label, unless I name one. The issues
-with no outcome label are the queue. A `blocked-externally` issue needs only the
-check described below.
+Take up only issues in the queue, unless I name one. The queue is every open
+issue with no outcome label, every `blocked-externally` issue, which needs only
+the check described below, and every `needs-info` or `needs-discussion` issue
+with a comment that is newer than its decision comment and not written by an
+agent.
 
 ## Labels and outcomes
 
-Keep change type, triage outcome and dispatch separate.
+Keep change type and triage outcome separate.
 
 Use the repository's label for one change type: `bug`, `enhancement` or
 `maintenance`. After triage, give an open issue one current outcome:
@@ -142,22 +168,10 @@ from [`agent-written-marks.json`](../../agent-written-marks.json), then end
 every comment with that exact value as a blockquote. This lets a reader tell
 that an agent wrote it.
 
-Post the decision comment before you apply any dispatch label. The implementing
+Post the decision comment before you apply the outcome label. The implementing
 agent reads the issue and its comments when it starts. Once an assignment has
 started, put any later guidance on its pull request because the agent no longer
 reads the issue.
-
-## Dispatch
-
-Readiness does not dispatch work. Offer dispatch only when the repository has a
-`dreamcatcher.toml`. Without one, triage ends after the outcome label and the
-decision comment.
-
-When `dreamcatcher.toml` exists, read its routes. When I authorise dispatch,
-assign the issue to me and apply the chosen dispatch label. Ask which route to
-use only when the decision has not already settled it, and don't ask again for
-an action that I have authorised. Preserve existing dispatch labels unless I
-request a change.
 
 ## Judgments
 
