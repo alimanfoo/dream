@@ -28,6 +28,12 @@ Use GitHub and the current project documents for the latest product decisions.
 Use any issue numbers or URLs that I pass as the initial scope, in the order I
 give them. If I pass no issue, take the queue described below, oldest first.
 
+Before you investigate any issue, read the title and body of every issue in
+scope, and group the issues that concern the same mechanism or need. Take a
+group at the place of its first issue, as one issue whose points are its issues,
+so that each decision takes the others into account. Record each decision on its
+own issue.
+
 ## Questions for each issue
 
 Here are some questions we should ask of every issue:
@@ -102,9 +108,10 @@ Read the current GitHub state when resuming, including comments, labels and any
 pull request that an assignment has opened. Don't repeat triage just because an
 issue is still open, and don't maintain a session checkpoint.
 
-Take up only issues that have no outcome label, unless I name one. The issues
-with no outcome label are the queue. A `blocked-externally` issue needs only the
-check described below.
+Take up only issues in the queue, unless I name one. The queue is every open
+issue with no outcome label, every `blocked-externally` issue, which needs only
+the check described below, and every `needs-info` or `needs-discussion` issue
+with a comment newer than its decision comment.
 
 ## Labels and outcomes
 

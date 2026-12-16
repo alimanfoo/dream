@@ -27,7 +27,10 @@ decide the triage outcome of each one, and record each decision clearly enough
 that an agent can later implement the issue without asking for more.
 
 1. The user runs `/dream:sift`. The agent takes every issue that has no triage
-   outcome, oldest first.
+   outcome, and every issue that needs information or discussion and has had a
+   comment since its decision, oldest first. It reads them all and groups the
+   issues that concern the same mechanism or need, to decide each group
+   together.
 2. The agent reads the repository's documentation to find guidance on
    engineering decisions and on what the product is meant to do, such as its
    `AGENTS.md`, decision principles, stories and concepts. It also loads the
