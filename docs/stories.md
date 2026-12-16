@@ -37,7 +37,8 @@ that an agent can later implement the issue without asking for more.
    against the code as it is now, and searches earlier issues and pull requests
    on the same subject.
 4. The agent judges whether the issue can be decided now: whether the intended
-   behaviour is settled and what remains is a choice between concrete changes.
+   behaviour is settled and what remains is a choice between concrete changes,
+   or whether it still needs facts, a design or a product decision.
 5. If it can, the agent drafts three options: the strongest answer to the issue
    as it stands, the best real alternative, and a way to meet the need at its
    root. It checks each against the code it would change and the project's
@@ -48,7 +49,7 @@ that an agent can later implement the issue without asking for more.
 6. If it can't, the agent says what the issue is and what is unsettled, and asks
    the user whether to investigate it now. If the user agrees, they discuss it
    until it can be decided, as in step 5, or until the user stops. Otherwise the
-   issue needs discussion.
+   issue needs information or discussion.
 7. The agent posts the decision on the issue. It writes the decision for the
    agent that will implement the issue, and names anything still missing or
    undecided.

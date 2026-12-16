@@ -54,16 +54,17 @@ Take each issue through these steps:
    requests on the same mechanism.
 3. Judge whether we can decide it now. We can when the intended behaviour is
    settled and what remains is a choice between concrete changes. We can't when
-   it needs a design or product decision that the project's documents don't
-   settle.
+   it needs facts we don't have, or a design or product decision that the
+   project's documents don't settle.
 4. If we can decide it now, take each point it raises in turn. Draft the three
    options described below. Check each option against question 4 and the
    Judgments below, reading the code it would change, and replace any option
    that fails. Then present the point and wait for my decision.
 5. If we can't decide it now, tell me what the issue is and what is unsettled,
    and ask whether to investigate it now. If I say yes, discuss it with me until
-   we can decide it, then go to step 4, or until I choose to stop. Otherwise,
-   the outcome is `needs-discussion`.
+   we can decide it, then go to step 4, or until I choose to stop. If I say no
+   or stop, the outcome is `needs-info` for missing facts and `needs-discussion`
+   otherwise.
 6. Record the decision as described below, then move to the next issue.
 
 ## Pace and responsibility
