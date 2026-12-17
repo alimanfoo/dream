@@ -11,7 +11,7 @@
         "source": "git-subdir",
         "url": "https://github.com/alimanfoo/dream.git",
         "path": "plugins/dream",
-        "sha": "071098e29576ea3fdace3786906a9bdf6e6a9aa0"
+        "sha": "c8fd464c588deff0884e082fa782d3e1d69f63fd"
       },
       "description": "Tools for developing and maintaining great code with minimal user input."
     }
