@@ -36,7 +36,8 @@
     explanations short and concrete. Investigate and recommend where you
     can. Use the current comments, labels and any assignment pull
     request when resuming. An open issue alone is no reason to repeat
-    triage. Keep no session checkpoint.
+    triage. Keep no session checkpoint. Once an assignment starts, put
+    later guidance on that assignment's pull request.
   </rule>
 
   <routine name="main">
@@ -149,9 +150,10 @@
       <otherwise>
         <do>
           Check each issue's premise against current code and real
-          output. Identify what a user would actually do, what the
-          project promises, and what happens and why. Search closed
-          issues and pull requests on the same mechanism.
+          output. Identify what a user would actually do and what the
+          project promises. Establish what the evidence shows about the
+          behaviour and its cause, and what remains unverified. Search
+          closed issues and pull requests on the same mechanism.
         </do>
         <if>
           <test>
@@ -181,34 +183,28 @@
               Describe the issue for a fresh reader, say what is
               unsettled, and ask whether I want to investigate now.
             </say>
-            <converse>
-              <goal>
-                I have chosen whether to investigate now or leave this
-                entry for later.
-              </goal>
-            </converse>
-            <if>
-              <test>I chose to investigate now.</test>
-              <try>
-                <converse>
-                  <goal>
-                    We know enough about the facts and the intended
-                    behaviour to decide this entry now.
-                  </goal>
-                </converse>
-                <catch>
-                  <think>
-                    Identify what still prevents us from deciding this
-                    entry.
-                  </think>
-                </catch>
-              </try>
-            </if>
+            <try>
+              <converse>
+                <rule>
+                  Investigate this entry only after I agree to do so.
+                </rule>
+                <goal>
+                  I have declined to investigate, or I agreed and we now
+                  know enough to decide this entry.
+                </goal>
+              </converse>
+              <catch>
+                <think>
+                  Identify what remains unsettled now that the
+                  conversation has ended.
+                </think>
+              </catch>
+            </try>
             <choose>
               <when>
                 <test>
-                  I chose to investigate this entry and we reached the
-                  investigation goal.
+                  I agreed to investigate this entry and we now know
+                  enough to decide it.
                 </test>
                 <call routine="decide-points">
                   <with-param name="entry" select="This entry."/>
@@ -251,6 +247,10 @@
     <param name="entry"/>
     <for-each>
       <items select="The decision points of this entry in order, treating each issue in a group as a point and taking the other issues in the group into account."/>
+      <if>
+        <test>I have asked to pause or change the triage task.</test>
+        <exit/>
+      </if>
       <think>
         Draft three distinct options for this point. For A, find the
         strongest answer to the issue as it stands. For B, find the best

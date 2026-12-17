@@ -27,8 +27,8 @@ decide the triage outcome of each one, and record each decision clearly enough
 that an agent can later implement the issue without asking for more.
 
 1. The user runs `/dream:sift`, optionally naming issues. The skill uses
-   `scena:play` to run its triage prompt. If `scena:play` is unavailable, the
-   skill gives installation instructions and stops.
+   `scena:play` to run its triage prompt. If the player is missing or known to
+   be too old, the skill gives installation instructions and stops.
 2. The prompt reads the coherent coding guide as context for judging proposed
    changes. The agent reads the repository's documentation to find guidance on
    engineering decisions and on what the product is meant to do, such as its
@@ -38,10 +38,10 @@ that an agent can later implement the issue without asking for more.
 3. The agent reads the named issues in the order given, or the open issues in
    the queue, oldest first. The queue includes issues with no outcome, issues
    waiting on an outside event, and issues needing information or discussion
-   with a comment from a person since the decision. The agent groups issues that
-   concern the same mechanism or need, to decide each group together. For an
-   issue waiting on an outside event, it checks only whether the event happened.
-   If it did, it records that the work can proceed.
+   with a comment from a person since the decision. When triaging issues that
+   share a mechanism or need, the agent groups them to decide them together. It
+   checks issues waiting on an outside event individually. If the event
+   happened, it records that the work can proceed.
 4. For each issue to decide, the agent reads the issue and its comments, checks
    its claims against the code as it is now, and searches earlier issues and
    pull requests on the same subject.
