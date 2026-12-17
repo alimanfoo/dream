@@ -47,7 +47,8 @@ that any of its changes calls for.
 
 ## Agent harnesses
 
-dream runs on Claude Code and Codex. Each skill is one file that both read.
+dream runs on Claude Code and Codex. Both agent harnesses read the same skill
+entry points.
 
 ## dreamcatcher's contract
 

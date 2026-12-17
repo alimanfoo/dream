@@ -26,41 +26,49 @@ hold for the current code, and an issue may duplicate another. The user wants to
 decide the triage outcome of each one, and record each decision clearly enough
 that an agent can later implement the issue without asking for more.
 
-1. The user runs `/dream:sift`. The agent takes every issue that has no triage
-   outcome, and every issue that needs information or discussion and has had a
-   comment from a person since its decision, oldest first. It reads them all and
-   groups the issues that concern the same mechanism or need, to decide each
-   group together.
-2. The agent reads the repository's documentation to find guidance on
+1. The user runs `/dream:sift`, optionally naming issues. The skill uses
+   `scena:play` to run its triage prompt. If `scena:play` is unavailable, the
+   skill gives installation instructions and stops.
+2. The prompt reads the coherent coding guide as context for judging proposed
+   changes. The agent reads the repository's documentation to find guidance on
    engineering decisions and on what the product is meant to do, such as its
-   `AGENTS.md`, decision principles, stories and concepts. It also loads the
-   coherent coding guide, which sets the standard for the code an agent designs
-   and writes.
-3. For one issue, the agent reads the issue and its comments, checks its claims
-   against the code as it is now, and searches earlier issues and pull requests
-   on the same subject.
-4. The agent judges whether the issue can be decided now: whether the intended
+   `AGENTS.md`, decision principles, stories and concepts. If the repository
+   needs outcome labels or a mapping, the agent asks for the user's approval
+   before creating labels or saving a mapping.
+3. The agent reads the named issues in the order given, or the open issues in
+   the queue, oldest first. The queue includes issues with no outcome, issues
+   waiting on an outside event, and issues needing information or discussion
+   with a comment from a person since the decision. The agent groups issues that
+   concern the same mechanism or need, to decide each group together. For an
+   issue waiting on an outside event, it checks only whether the event happened.
+   If it did, it records that the work can proceed.
+4. For each issue to decide, the agent reads the issue and its comments, checks
+   its claims against the code as it is now, and searches earlier issues and
+   pull requests on the same subject.
+5. The agent judges whether the issue can be decided now: whether the intended
    behaviour is settled and what remains is a choice between concrete changes,
    or whether it still needs facts, a design or a product decision.
-5. If it can, the agent drafts three options: the strongest answer to the issue
+6. If it can, the agent drafts three options: the strongest answer to the issue
    as it stands, the best real alternative, and a way to meet the need at its
    root. It checks each against the code it would change and the project's
    judgments. It describes the issue for a reader who has not read it, says
    whether it holds up, presents the options and recommends one. When the issue
-   raises several points, it takes them one at a time. The user decides, or asks
-   questions until they can.
-6. If it can't, the agent says what the issue is and what is unsettled, and asks
+   raises several points, it takes them one at a time. A conversation continues
+   across turns until the user decides the point or ends the discussion.
+7. If it can't, the agent says what the issue is and what is unsettled, and asks
    the user whether to investigate it now. If the user agrees, they discuss it
-   until it can be decided, as in step 5, or until the user stops. Otherwise the
-   issue needs information or discussion.
-7. The agent posts the decision on the issue. It writes the decision for the
+   until it can be decided, as in step 6, or until the conversation ends. If
+   they leave it undecided, the outcome is that it needs information for missing
+   facts or needs discussion for unresolved design or product decisions.
+8. The agent posts the decision on the issue. It writes the decision for the
    agent that will implement the issue, and names anything still missing or
-   undecided.
-8. The agent labels the issue with its change type. It records the triage
+   undecided. It posts a separate decision on each issue in a group.
+9. The agent labels the issue with its change type. It records the triage
    outcome by labelling the issue as ready to implement, needing information,
    needing discussion, or waiting on something outside the repository, or by
    closing the issue with the reason.
-9. Steps 3 to 8 repeat for each issue, until none are left.
+10. The agent moves to the next issue or group without waiting for a prompt,
+    unless the user asks to pause or change the task.
 
 The user has a decision and its reason on every issue they triaged. An agent can
 implement each issue that is ready to implement without asking for more.
@@ -546,9 +554,8 @@ whole change before handing it over.
 
 ## Utility skills
 
-`dream:smith` runs `dream:plan`, and `dream:smith` and `dream:sift` load
-`dream:coherent-coding`. A user can run any of these skills directly, as these
-stories describe.
+`dream:smith` runs `dream:plan` and loads `dream:coherent-coding`. A user can
+run any of these skills directly, as these stories describe.
 
 ### An agent writes an implementation plan for a change
 
