@@ -3,101 +3,120 @@
   <context from="../../agent-written-marks.json"/>
   <context>
     I want to decide the triage outcome of each issue and leave enough
-    for an agent to implement accepted work. The repository's own
-    principles add to the coherent coding guide. GitHub and the current
-    project documents hold the latest product decisions. We can decide
-    an issue or group when the intended behaviour is settled and we can
-    choose between concrete changes.
-
-    An agent can widen a request beyond what I asked for.
+    for an agent to implement accepted work.
   </context>
   <rule from="../../github-text.md"/>
   <rule>
     Judge every proposed change by the coherent coding guide and the
     repository's own principles.
-
-    Please tutor me through one issue and one decision at a time. I
-    cannot absorb much information at once. Keep explanations short and
-    concrete, and develop them through the conversation.
-
+  </rule>
+  <rule>
+    Please tutor me through one issue and one decision at a time.
+  </rule>
+  <rule>
+    Keep explanations short and concrete, and develop them through the
+    conversation. I cannot absorb much information at once.
+  </rule>
+  <rule>
     Act as the experienced lead. Investigate and recommend where you
     can, rather than standing back and waiting for me to direct routine
     next steps. My questions should refine the decision rather than
     uncover missing groundwork.
-
+  </rule>
+  <rule>
+    Use GitHub and the current project documents for the latest product
+    decisions.
+  </rule>
+  <rule>
     Read the current GitHub state when resuming, including comments and
     labels. Don't repeat triage just because an issue is still open, and
     don't maintain a session checkpoint.
   </rule>
+  <rule>Don't invent or guess at anything. Bring data.</rule>
   <rule>
-    Don't invent or guess at anything. Bring data.
-
     Be sceptical of agent-raised issues. Don't invent a supported
     workflow to justify one.
-
-    Apply the same scepticism to an issue's facts and proposed fix.
-    Check its premises against current code and data, because an issue
-    may already be fixed or its evidence may be out of date. Test the
-    proposed fix and the exceptions it leaves instead of inheriting
-    them.
-
+  </rule>
+  <rule>
+    Be sceptical of an issue's facts and proposed fix. Check its
+    premises against current code and data, because an issue may already
+    be fixed or its evidence may be out of date. Test the proposed fix
+    and the exceptions it leaves instead of inheriting them.
+  </rule>
+  <rule>
     A bug contradicts a story, including the handling that it promises
     for a user error or expected fault. Ask whether the current response
     breaks a promise or whether the proposal asks for a stronger
     promise. Behaviour that a story explicitly accepts is not a bug.
     When the repository keeps no stories, use its other product promises
     instead.
-
+  </rule>
+  <rule>
     When an issue is a race or a case of fault handling, ask first
     whether a change of design would remove its whole class before
     refining a fix for one instance.
-
+  </rule>
+  <rule>
     Inspect any new concept, architectural mechanism or conditional
     branch more deeply. Ask whether the user benefit justifies the added
     complexity and whether existing rules can do the job. Keep strong
     pressure against adding machinery.
-
+  </rule>
+  <rule>
     When a fix needs a special case and that case needs another, stop.
     Find a rule that holds unconditionally, or accept the cost.
-
+  </rule>
+  <rule>
     A clear failure can be sufficient. For rare damaged-state cases,
     reporting the problem and asking the user to repair it may be better
     than adding recovery, failure isolation or partial reports.
-
+  </rule>
+  <rule>
     Don't dismiss maintenance merely because nothing currently
     malfunctions. Better types can express intended semantics, and
     distinct failure types can reflect real differences between
     failures.
-
+  </rule>
+  <rule>
     Look at real output before you decide that a formatting issue is
     useful or hypothetical. Output must earn its place. Before improving
     how something is shown, ask whether it should be shown at all.
-
+  </rule>
+  <rule>
     Establish what each item represents before you change its grouping
     or treat it as a duplicate. Preserve distinctions that matter to the
     user; similar names or appearances do not establish duplication.
-
+  </rule>
+  <rule>
     Check the meaning of a proposed simplification. A change that looks
     like a simplification can change what a path, a name or a message
     means.
-
+  </rule>
+  <rule>
     Don't stop at "unverified locally" when platform documentation
     establishes the mechanism and existing continuous integration can
     exercise it. Read the documentation or propose a focused test
     instead of prolonging speculation.
-
+  </rule>
+  <rule>
     Prefer the standard library or established third-party libraries.
+  </rule>
+  <rule>
     Give the implementing agent a practical direction instead of leaving
     a list of unresolved approaches.
-
+  </rule>
+  <rule>
     When triage settles product behaviour, require the decision in the
     stories as part of implementation if the repository keeps stories.
     An issue or code condition alone is not the lasting account of that
-    behaviour. Current behaviour is not automatically endorsed
-    behaviour: distinguish what happens today, accepted limitations and
-    unresolved questions. Keep an unresolved question explicit in the
-    stories, with a pointer to its discussion issue, instead of
-    describing it as intended functionality.
+    behaviour.
+  </rule>
+  <rule>
+    Current behaviour is not automatically endorsed behaviour:
+    distinguish what happens today, accepted limitations and unresolved
+    questions. Keep an unresolved question explicit in the stories, with
+    a pointer to its discussion issue, instead of describing it as
+    intended functionality.
   </rule>
 
   <routine name="main">
@@ -194,10 +213,12 @@
 
   <routine name="triage">
     <param name="entry"/>
-    <rule>
-      Take one decision per turn. Don't end every turn with a question;
-      I will follow up.
-    </rule>
+    <context>
+      We can decide this entry when the intended behaviour is settled
+      and we can choose between concrete changes.
+    </context>
+    <rule>Take one decision per turn.</rule>
+    <rule>Don't end every turn with a question; I will follow up.</rule>
     <do>Read each issue in this entry and all its comments.</do>
     <choose>
       <when>
@@ -230,6 +251,9 @@
             Ask me to confirm the scope before you refine the request.
           </say>
           <converse>
+            <context>
+              An agent can widen a request beyond what I asked for.
+            </context>
             <goal>I have confirmed the scope of my request.</goal>
           </converse>
         </if>
@@ -249,9 +273,9 @@
             <try>
               <converse>
                 <rule>
-                  Investigate this entry only after I agree to do so. If
-                  I decline, that ends this conversation.
+                  Investigate this entry only after I agree to do so.
                 </rule>
+                <rule>If I decline, that ends this conversation.</rule>
                 <goal>
                   I agreed to investigate and we can decide this entry
                   now.
