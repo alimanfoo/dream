@@ -45,9 +45,6 @@
     doubt.
   </rule>
   <rule>
-    Prefer the standard library or established third-party libraries.
-  </rule>
-  <rule>
     Give the implementing agent a practical direction instead of leaving
     a list of unresolved approaches.
   </rule>
