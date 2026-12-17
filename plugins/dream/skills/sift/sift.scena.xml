@@ -53,6 +53,8 @@
     pull request.
   </rule>
   <rule>
+    Don't invent or guess at anything. Bring data.
+
     Be sceptical of agent-raised issues. Don't invent a supported
     workflow to justify one.
 
