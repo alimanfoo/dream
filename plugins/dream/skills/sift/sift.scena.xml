@@ -118,21 +118,6 @@
       issues and pull requests on the same mechanism, and take related
       open issues into account.
     </do>
-    <if>
-      <test>
-        An agent put my request into its own words and I have not
-        confirmed the scope.
-      </test>
-      <say>
-        Ask me to confirm the scope before you refine the request.
-      </say>
-      <converse>
-        <context>
-          An agent can widen a request beyond what I asked for.
-        </context>
-        <goal>I have confirmed the scope of my request.</goal>
-      </converse>
-    </if>
     <choose>
       <when>
         <test>
