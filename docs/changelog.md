@@ -5,6 +5,30 @@ for a user, and each name in dream's interface that it renamed or removed. A
 release's version follows the rules in [Versions](compatibility.md#versions) on
 the compatibility page.
 
+## 48.1.0 (2026-12-17)
+
+`dream:sift` takes each issue through an explicit sequence. It describes the
+issue for a reader who has not read it and says whether it holds up. It then
+judges whether the issue can be decided now. If it can, sift drafts three
+options, checks each against the code it would change and the project's
+judgments, and recommends one. If it can't, sift says what is unsettled and asks
+whether to investigate it now; if not, the issue needs information or
+discussion. ([#1136](https://github.com/alimanfoo/dream/pull/1136))
+
+`dream:sift` reads every issue in scope first and decides issues on the same
+mechanism or need together. It takes the queue oldest first, and issues you name
+in the order you give them. An issue that needs information or discussion
+rejoins the queue when a person comments on it after its decision.
+([#1136](https://github.com/alimanfoo/dream/pull/1136))
+
+`dream:sift` no longer offers to dispatch accepted work. To dispatch an issue,
+assign and label it yourself.
+([#1136](https://github.com/alimanfoo/dream/pull/1136))
+
+`dream:big` tells you on the campaign's pull request when a sub-issue's pull
+request is ready to merge but GitHub reports it as blocked, instead of waiting
+in silence. ([#1135](https://github.com/alimanfoo/dream/pull/1135))
+
 ## 48.0.0 (2026-11-27)
 
 dream meets version 2 of dreamcatcher's agent contract, in place of version 1.
