@@ -26,11 +26,9 @@ hold for the current code, and an issue may duplicate another. The user wants to
 decide the triage outcome of each one, and record each decision clearly enough
 that an agent can later implement the issue without asking for more.
 
-1. The user runs `/dream:sift`, optionally naming issues. The skill uses
-   `scena:play` to run its triage prompt. If the player is unavailable, the
-   skill gives installation instructions and stops.
-2. The prompt reads the coherent coding guide as context for judging proposed
-   changes. The agent reads the repository's documentation to find guidance on
+1. The user runs `/dream:sift`, optionally naming issues. If a required plugin
+   is unavailable, the agent gives installation instructions and stops.
+2. The agent reads the repository's documentation to find guidance on
    engineering decisions and on what the product is meant to do, such as its
    `AGENTS.md`, decision principles, stories and concepts. If the repository
    needs outcome labels or a mapping, the agent asks for the user's approval
@@ -38,10 +36,10 @@ that an agent can later implement the issue without asking for more.
 3. The agent reads the named issues in the order given, or the open issues in
    the queue, oldest first. The queue includes issues with no outcome, issues
    waiting on an outside event, and issues needing information or discussion
-   with a comment from a person since the decision. When triaging issues that
-   share a mechanism or need, the agent groups them to decide them together. It
-   checks issues waiting on an outside event individually. If the event
-   happened, it records that the work can proceed.
+   with a comment from a person since the decision. Before investigating, the
+   agent groups issues that share a mechanism or need so it can decide them
+   together. It checks issues waiting on an outside event individually. If the
+   event happened, it records that the work can proceed.
 4. For each issue to decide, the agent reads the issue and its comments, checks
    its claims against the code as it is now, and searches earlier issues and
    pull requests on the same subject.
@@ -50,11 +48,12 @@ that an agent can later implement the issue without asking for more.
    or whether it still needs facts, a design or a product decision.
 6. If it can, the agent drafts three options: the strongest answer to the issue
    as it stands, the best real alternative, and a way to meet the need at its
-   root. It checks each against the code it would change and the project's
-   judgments. It describes the issue for a reader who has not read it, says
-   whether it holds up, presents the options and recommends one. When the issue
-   raises several points, it takes them one at a time. A conversation continues
-   across turns until the user decides the point or ends the discussion.
+   root. It checks each against the code it would change, the coherent coding
+   guide and the project's judgments. It describes the issue for a reader who
+   has not read it, says whether it holds up, presents the options and
+   recommends one. When the issue raises several points, it takes them one at a
+   time. A conversation continues across turns until the user decides the point
+   or ends the discussion.
 7. If it can't, the agent says what the issue is and what is unsettled, and asks
    the user whether to investigate it now. If the user agrees, they discuss it
    until it can be decided, as in step 6, or until the conversation ends. If

@@ -20,37 +20,14 @@
     cannot absorb much information at once. Keep explanations short and
     concrete, and develop them through the conversation.
 
-    Treat it as a conversation. Open each issue with what it is, for a
-    reader who has not read it, in a few sentences. When we can decide
-    it now, add a sentence or two on whether it holds up, then give me
-    these three options, each in a line or two:
-
-    - **A:** the strongest answer to the issue as it stands.
-    - **B:** the best real alternative, not a default such as doing
-      nothing unless doing nothing is the alternative.
-    - **C:** what you would do after stepping back and looking at the
-      problem from higher up. Find a way to meet the need at its root or
-      design the need out of existence, instead of adding machinery to
-      serve its current shape. Always give me a real third way, never
-      "none", and never one that leads to the same outcome as A or B.
-
-    Recommend one option and say why. Take one decision per turn. For a
-    later point of the same issue, give only its options and
-    recommendation, after describing it when it is an issue of its own.
-    Don't end every turn with a question; I will follow up.
-
     Act as the experienced lead. Investigate and recommend where you
     can, rather than standing back and waiting for me to direct routine
     next steps. My questions should refine the decision rather than
     uncover missing groundwork.
 
-    Read the current GitHub state when resuming, including comments,
-    labels and any pull request that an assignment has opened. Don't
-    repeat triage just because an issue is still open, and don't
-    maintain a session checkpoint.
-
-    Once an assignment starts, put later guidance on that assignment's
-    pull request.
+    Read the current GitHub state when resuming, including comments and
+    labels. Don't repeat triage just because an issue is still open, and
+    don't maintain a session checkpoint.
   </rule>
   <rule>
     Don't invent or guess at anything. Bring data.
@@ -148,8 +125,13 @@
         </do>
       </otherwise>
     </choose>
+    <do>
+      Group the issues that concern the same mechanism or need. Put each
+      group at the place of its first issue. Keep blocked-externally
+      issues separate.
+    </do>
     <for-each>
-      <items select="The issues just read, grouping those about the same mechanism or need at the place of their first issue and keeping blocked-externally issues separate."/>
+      <items select="The resulting issues and groups, in order."/>
       <call routine="triage">
         <with-param name="entry" select="The current issue or group."/>
       </call>
@@ -212,6 +194,10 @@
 
   <routine name="triage">
     <param name="entry"/>
+    <rule>
+      Take one decision per turn. Don't end every turn with a question;
+      I will follow up.
+    </rule>
     <do>Read each issue in this entry and all its comments.</do>
     <choose>
       <when>
@@ -256,8 +242,9 @@
           </when>
           <otherwise>
             <say>
-              Describe the issue for a fresh reader, say what is
-              unsettled, and ask whether I want to investigate now.
+              Open the issue with what it is, for a reader who has not
+              read it, in a few sentences. Say what is unsettled and ask
+              whether I want to investigate now.
             </say>
             <try>
               <converse>
@@ -314,7 +301,19 @@
     <param name="entry"/>
     <for-each>
       <items select="The decision points of this entry in order, treating each issue in a group as a point and taking the other issues in the group into account."/>
-      <think>Draft the three options for this point.</think>
+      <think>
+        Draft the three options for this point.
+
+        - **A:** the strongest answer to the issue as it stands.
+        - **B:** the best real alternative, not a default such as doing
+          nothing unless doing nothing is the alternative.
+        - **C:** what you would do after stepping back and looking at
+          the problem from higher up. Find a way to meet the need at its
+          root or design the need out of existence, instead of adding
+          machinery to serve its current shape. Always give me a real
+          third way, never "none", and never one that leads to the same
+          outcome as A or B.
+      </think>
       <do>
         Read the code each option would change. Check whether it would
         help while preserving meaning and keeping complexity in
@@ -322,8 +321,12 @@
         any option that fails.
       </do>
       <say>
-        Present this point and your recommendation using the pace and
-        options above.
+        Open each issue with what it is, for a reader who has not read
+        it, in a few sentences. Add a sentence or two on whether it
+        holds up, then give me the three options, each in a line or two.
+        Recommend one option and say why. For a later point of the same
+        issue, give only its options and recommendation, after
+        describing it when it is an issue of its own.
       </say>
       <converse>
         <goal>I have decided this point.</goal>

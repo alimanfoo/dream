@@ -29,10 +29,8 @@ Codex: `/dream:smith` or `$dream:smith`.
 Most skills work with GitHub issues and pull requests. For those, install `gh`
 2.94.0 or later and sign in.
 
-To use `/dream:sift`, install Scena 0.15.0 or later for your agent harness.
-Follow
-[Scena's installation guide](https://alimanfoo.github.io/scena/guide/#installation)
-and start a session with `scena:play` available.
+To use `/dream:sift`, install Scena 0.15.0 or later for your agent harness. See
+[Scena's installation guide](https://alimanfoo.github.io/scena/guide/#installation).
 
 ## Hand off a task
 
@@ -86,7 +84,7 @@ request where you can comment on any line.
 
 | Skill          | What it does                                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------- |
-| `/dream:sift`  | Uses Scena to triage GitHub issues with you and records each decision.                                    |
+| `/dream:sift`  | Triages GitHub issues with you and records each decision.                                                 |
 | `/dream:spark` | Interviews you about an idea and how you see it working, then writes a requirements specification.        |
 | `/dream:trace` | Explores code relevant to your change with you, and writes a reading guide to it.                         |
 | `/dream:weave` | Works out a solution with you, as design models tested against use cases.                                 |
