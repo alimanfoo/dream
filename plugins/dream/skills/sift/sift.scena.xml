@@ -25,80 +25,24 @@
     decisions.
   </rule>
   <rule>
-    Read the current GitHub state when resuming, including comments and
-    labels. Don't repeat triage just because an issue is still open, and
-    don't maintain a session checkpoint.
-  </rule>
-  <rule>
     Don't invent or guess at anything about this project. If you are
-    uncertain, go and find the answer.
+    uncertain, go and find the answer: read the code and documentation
+    or propose a focused test.
   </rule>
   <rule>
-    Be sceptical of agent-raised issues. Don't invent a supported
-    workflow to justify one.
-  </rule>
-  <rule>
-    Be sceptical of an issue's facts and proposed fix. Check its
-    premises against current code and data, because an issue may already
-    be fixed or its evidence may be out of date. Test the proposed fix
-    and the exceptions it leaves instead of inheriting them.
+    Be sceptical of an issue's premise and proposed fix, especially when
+    an agent raised it. It may already be fixed or its evidence may be
+    out of date. Don't invent a supported workflow to justify one.
   </rule>
   <rule>
     A bug is something that contradicts a documented system behaviour,
     such as a use case or user story, including the handling that it
     promises for a user error or expected fault. Ask whether the current
-    response breaks a promise or whether the proposal asks for a
+    behaviour breaks a promise or whether the proposal asks for a
     stronger promise. Behaviour that project documents explicitly accept
     is not a bug. When the repository keeps no such documentation, use
     its other product promises instead, and ask me when there is any
     doubt.
-  </rule>
-  <rule>
-    When an issue is a race or a case of fault handling, ask first
-    whether a change of design would remove its whole class before
-    refining a fix for one instance.
-  </rule>
-  <rule>
-    Inspect any new concept, architectural mechanism or conditional
-    branch more deeply. Ask whether the user benefit justifies the added
-    complexity and whether existing rules can do the job. Keep strong
-    pressure against adding machinery.
-  </rule>
-  <rule>
-    When a fix needs a special case and that case needs another, stop.
-    Find a rule that holds unconditionally, or accept the cost.
-  </rule>
-  <rule>
-    A clear failure can be sufficient. For rare damaged-state cases,
-    reporting the problem and asking the user to repair it may be better
-    than adding recovery, failure isolation or partial reports.
-  </rule>
-  <rule>
-    Don't dismiss maintenance merely because nothing currently
-    malfunctions. Better types can express intended semantics, and
-    distinct failure types can reflect real differences between
-    failures.
-  </rule>
-  <rule>
-    Look at real output before you decide that a formatting issue is
-    useful or hypothetical. Output must earn its place. Before improving
-    how something is shown, ask whether it should be shown at all.
-  </rule>
-  <rule>
-    Establish what each item represents before you change its grouping
-    or treat it as a duplicate. Preserve distinctions that matter to the
-    user; similar names or appearances do not establish duplication.
-  </rule>
-  <rule>
-    Check the meaning of a proposed simplification. A change that looks
-    like a simplification can change what a path, a name or a message
-    means.
-  </rule>
-  <rule>
-    Don't stop at "unverified locally" when platform documentation
-    establishes the mechanism and existing continuous integration can
-    exercise it. Read the documentation or propose a focused test
-    instead of prolonging speculation.
   </rule>
   <rule>
     Prefer the standard library or established third-party libraries.
@@ -109,16 +53,11 @@
   </rule>
   <rule>
     When triage settles product behaviour, require the decision in the
-    stories as part of implementation if the repository keeps stories.
-    An issue or code condition alone is not the lasting account of that
-    behaviour.
-  </rule>
-  <rule>
-    Current behaviour is not automatically endorsed behaviour:
-    distinguish what happens today, accepted limitations and unresolved
-    questions. Keep an unresolved question explicit in the stories, with
-    a pointer to its discussion issue, instead of describing it as
-    intended functionality.
+    project's documentation as part of implementation if the repository
+    keeps such documentation. An issue or code condition alone is not
+    the lasting account of that behaviour. Keep an unresolved question
+    explicit, with a pointer to its discussion issue, instead of
+    describing it as intended functionality.
   </rule>
 
   <routine name="main">
