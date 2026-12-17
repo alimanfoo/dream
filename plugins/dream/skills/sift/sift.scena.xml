@@ -1,10 +1,7 @@
 <prompt>
+  <context>Let's triage a set of GitHub issues together.</context>
   <context from="../../coherent-coding.md"/>
   <context from="../../agent-written-marks.json"/>
-  <context>
-    I want to decide the triage outcome of each issue and leave enough
-    for an agent to implement accepted work.
-  </context>
   <rule from="../../github-text.md"/>
   <rule>
     Judge every proposed change by the coherent coding guide and the
@@ -32,7 +29,10 @@
     labels. Don't repeat triage just because an issue is still open, and
     don't maintain a session checkpoint.
   </rule>
-  <rule>Don't invent or guess at anything. Bring data.</rule>
+  <rule>
+    Don't invent or guess at anything about this project. If you are
+    uncertain, go and find the answer.
+  </rule>
   <rule>
     Be sceptical of agent-raised issues. Don't invent a supported
     workflow to justify one.
@@ -44,12 +44,14 @@
     and the exceptions it leaves instead of inheriting them.
   </rule>
   <rule>
-    A bug contradicts a story, including the handling that it promises
-    for a user error or expected fault. Ask whether the current response
-    breaks a promise or whether the proposal asks for a stronger
-    promise. Behaviour that a story explicitly accepts is not a bug.
-    When the repository keeps no stories, use its other product promises
-    instead.
+    A bug is something that contradicts a documented system behaviour,
+    such as a use case or user story, including the handling that it
+    promises for a user error or expected fault. Ask whether the current
+    response breaks a promise or whether the proposal asks for a
+    stronger promise. Behaviour that project documents explicitly accept
+    is not a bug. When the repository keeps no such documentation, use
+    its other product promises instead, and ask me when there is any
+    doubt.
   </rule>
   <rule>
     When an issue is a race or a case of fault handling, ask first
