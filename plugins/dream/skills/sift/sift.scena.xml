@@ -8,37 +8,117 @@
     project documents hold the latest product decisions. We can decide
     an issue or group when the intended behaviour is settled and we can
     choose between concrete changes.
+
+    An agent can widen a request beyond what I asked for.
   </context>
   <rule from="../../github-text.md"/>
   <rule>
     Judge every proposed change by the coherent coding guide and the
-    repository's own principles. Be sceptical of the premise and the
-    fix, especially when an agent raised the issue. Check them against
-    current code and data. Don't invent a supported workflow or guess at
-    missing facts.
+    repository's own principles.
 
-    Judge bugs against the project's stories or other promises to users,
-    including what they say happens on error. For races and fault
-    handling, look for a design that removes the class of problems.
-    Question new concepts, mechanisms and exceptions, especially when
-    one special case needs another. A clear failure can be enough for
-    rare damaged states.
+    Please tutor me through one issue and one decision at a time. I
+    cannot absorb much information at once. Keep explanations short and
+    concrete, and develop them through the conversation.
 
-    Treat maintenance as worthwhile when it expresses meaning more
-    clearly. Read real output before recommending a change to it.
-    Preserve distinctions that matter when grouping issues or judging
-    duplicates. Check what values, paths and messages mean before
-    simplifying. Use platform documentation or a focused test when local
-    inspection cannot settle a mechanism. Prefer standard libraries or
-    established dependencies and give the implementing agent a concrete
-    direction.
+    Treat it as a conversation. Open each issue with what it is, for a
+    reader who has not read it, in a few sentences. When we can decide
+    it now, add a sentence or two on whether it holds up, then give me
+    these three options, each in a line or two:
 
-    Please tutor me through one issue and one decision at a time. Keep
-    explanations short and concrete. Investigate and recommend where you
-    can. Use the current comments, labels and any assignment pull
-    request when resuming. An open issue alone is no reason to repeat
-    triage. Keep no session checkpoint. Once an assignment starts, put
-    later guidance on that assignment's pull request.
+    - **A:** the strongest answer to the issue as it stands.
+    - **B:** the best real alternative, not a default such as doing
+      nothing unless doing nothing is the alternative.
+    - **C:** what you would do after stepping back and looking at the
+      problem from higher up. Find a way to meet the need at its root or
+      design the need out of existence, instead of adding machinery to
+      serve its current shape. Always give me a real third way, never
+      "none", and never one that leads to the same outcome as A or B.
+
+    Recommend one option and say why. Take one decision per turn. For a
+    later point of the same issue, give only its options and
+    recommendation, after describing it when it is an issue of its own.
+    Don't end every turn with a question; I will follow up.
+
+    Act as the experienced lead. Investigate and recommend where you
+    can, rather than standing back and waiting for me to direct routine
+    next steps. My questions should refine the decision rather than
+    uncover missing groundwork.
+
+    Read the current GitHub state when resuming, including comments,
+    labels and any pull request that an assignment has opened. Don't
+    repeat triage just because an issue is still open, and don't
+    maintain a session checkpoint.
+
+    Once an assignment starts, put later guidance on that assignment's
+    pull request.
+  </rule>
+  <rule>
+    Be sceptical of agent-raised issues. Don't invent a supported
+    workflow to justify one.
+
+    Apply the same scepticism to an issue's facts and proposed fix.
+    Check its premises against current code and data, because an issue
+    may already be fixed or its evidence may be out of date. Test the
+    proposed fix and the exceptions it leaves instead of inheriting
+    them.
+
+    A bug contradicts a story, including the handling that it promises
+    for a user error or expected fault. Ask whether the current response
+    breaks a promise or whether the proposal asks for a stronger
+    promise. Behaviour that a story explicitly accepts is not a bug.
+    When the repository keeps no stories, use its other product promises
+    instead.
+
+    When an issue is a race or a case of fault handling, ask first
+    whether a change of design would remove its whole class before
+    refining a fix for one instance.
+
+    Inspect any new concept, architectural mechanism or conditional
+    branch more deeply. Ask whether the user benefit justifies the added
+    complexity and whether existing rules can do the job. Keep strong
+    pressure against adding machinery.
+
+    When a fix needs a special case and that case needs another, stop.
+    Find a rule that holds unconditionally, or accept the cost.
+
+    A clear failure can be sufficient. For rare damaged-state cases,
+    reporting the problem and asking the user to repair it may be better
+    than adding recovery, failure isolation or partial reports.
+
+    Don't dismiss maintenance merely because nothing currently
+    malfunctions. Better types can express intended semantics, and
+    distinct failure types can reflect real differences between
+    failures.
+
+    Look at real output before you decide that a formatting issue is
+    useful or hypothetical. Output must earn its place. Before improving
+    how something is shown, ask whether it should be shown at all.
+
+    Establish what each item represents before you change its grouping
+    or treat it as a duplicate. Preserve distinctions that matter to the
+    user; similar names or appearances do not establish duplication.
+
+    Check the meaning of a proposed simplification. A change that looks
+    like a simplification can change what a path, a name or a message
+    means.
+
+    Don't stop at "unverified locally" when platform documentation
+    establishes the mechanism and existing continuous integration can
+    exercise it. Read the documentation or propose a focused test
+    instead of prolonging speculation.
+
+    Prefer the standard library or established third-party libraries.
+    Give the implementing agent a practical direction instead of leaving
+    a list of unresolved approaches.
+
+    When triage settles product behaviour, require the decision in the
+    stories as part of implementation if the repository keeps stories.
+    An issue or code condition alone is not the lasting account of that
+    behaviour. Current behaviour is not automatically endorsed
+    behaviour: distinguish what happens today, accepted limitations and
+    unresolved questions. Keep an unresolved question explicit in the
+    stories, with a pointer to its discussion issue, instead of
+    describing it as intended functionality.
   </rule>
 
   <routine name="main">
@@ -61,8 +141,8 @@
         <do>
           Read the titles and bodies, oldest first, of open issues with
           no outcome label, blocked-externally issues, and needs-info or
-          needs-discussion issues with a comment from a person newer
-          than the decision comment.
+          needs-discussion issues with a comment that is newer than its
+          decision comment and not written by an agent.
         </do>
       </otherwise>
     </choose>
@@ -232,16 +312,7 @@
     <param name="entry"/>
     <for-each>
       <items select="The decision points of this entry in order, treating each issue in a group as a point and taking the other issues in the group into account."/>
-      <if>
-        <test>I have asked to pause or change the triage task.</test>
-        <exit/>
-      </if>
-      <think>
-        Draft three distinct options for this point. For A, find the
-        strongest answer to the issue as it stands. For B, find the best
-        real alternative. For C, find a way to meet the need at its root
-        with a different outcome from A and B.
-      </think>
+      <think>Draft the three options for this point.</think>
       <do>
         Read the code each option would change. Check whether it would
         help while preserving meaning and keeping complexity in
@@ -249,10 +320,8 @@
         any option that fails.
       </do>
       <say>
-        For a fresh reader, open the issue with what it is and whether
-        its premise holds. Present A, B and C in a line or two each.
-        Recommend one and say why. For a later point in the same issue,
-        give just the options and recommendation.
+        Present this point and your recommendation using the pace and
+        options above.
       </say>
       <converse>
         <goal>I have decided this point.</goal>
@@ -264,10 +333,7 @@
       implementation and scope, behaviour and acceptance criteria are
       clear. Use blocked-externally when accepted work is waiting for an
       outside event. Name the sites, practical guidance and meaningful
-      tests for accepted work. Require the implementation to update the
-      stories for any behaviour we settled, where the repository keeps
-      stories. Keep an unsettled question explicit with a pointer to its
-      discussion.
+      tests for accepted work.
     </think>
   </routine>
 </prompt>

@@ -27,8 +27,8 @@ decide the triage outcome of each one, and record each decision clearly enough
 that an agent can later implement the issue without asking for more.
 
 1. The user runs `/dream:sift`, optionally naming issues. The skill uses
-   `scena:play` to run its triage prompt. If the player is missing or known to
-   be too old, the skill gives installation instructions and stops.
+   `scena:play` to run its triage prompt. If the player is unavailable, the
+   skill gives installation instructions and stops.
 2. The prompt reads the coherent coding guide as context for judging proposed
    changes. The agent reads the repository's documentation to find guidance on
    engineering decisions and on what the product is meant to do, such as its
@@ -67,8 +67,9 @@ that an agent can later implement the issue without asking for more.
    outcome by labelling the issue as ready to implement, needing information,
    needing discussion, or waiting on something outside the repository, or by
    closing the issue with the reason.
-10. The agent moves to the next issue or group without waiting for a prompt,
-    unless the user asks to pause or change the task.
+10. After recording the outcome for the issue or group, the agent moves to the
+    next one without waiting for a prompt, unless the user asks to pause or
+    change the task.
 
 The user has a decision and its reason on every issue they triaged. An agent can
 implement each issue that is ready to implement without asking for more.
