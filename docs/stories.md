@@ -30,19 +30,19 @@ that an agent can later implement the issue without asking for more.
    is unavailable, the agent gives installation instructions and stops.
 2. The agent reads the repository's documentation to find guidance on
    engineering decisions and on what the product is meant to do, such as its
-   `AGENTS.md`, decision principles, stories and concepts. If the repository
-   needs outcome labels or a mapping, the agent asks for the user's approval
-   before creating labels or saving a mapping.
+   `AGENTS.md`, decision principles, stories and concepts. If any outcome label
+   is missing, the agent proposes an existing label to use for it or creating
+   it, and acts only on the user's approval.
 3. The agent reads the named issues in the order given, or the open issues in
    the queue, oldest first. The queue includes issues with no outcome, issues
    waiting on an outside event, and issues needing information or discussion
-   with a comment from a person since the decision. Before investigating, the
-   agent groups issues that share a mechanism or need so it can decide them
-   together. It checks issues waiting on an outside event individually. If the
-   event happened, it records that the work can proceed.
+   with a comment from a person since the decision. For an issue waiting on an
+   outside event, it checks only whether the event happened, and if it did,
+   records that the work can proceed.
 4. For each issue to decide, the agent reads the issue and its comments, checks
-   its claims against the code as it is now, and searches earlier issues and
-   pull requests on the same subject.
+   its claims against the code as it is now, and searches open and closed issues
+   and pull requests on the same subject, taking related open issues into
+   account.
 5. The agent judges whether the issue can be decided now: whether the intended
    behaviour is settled and what remains is a choice between concrete changes,
    or whether it still needs facts, a design or a product decision.
@@ -61,14 +61,14 @@ that an agent can later implement the issue without asking for more.
    facts or needs discussion for unresolved design or product decisions.
 8. The agent posts the decision on the issue. It writes the decision for the
    agent that will implement the issue, and names anything still missing or
-   undecided. It posts a separate decision on each issue in a group.
+   undecided.
 9. The agent labels the issue with its change type. It records the triage
    outcome by labelling the issue as ready to implement, needing information,
    needing discussion, or waiting on something outside the repository, or by
    closing the issue with the reason.
-10. After recording the outcome for the issue or group, the agent moves to the
-    next one without waiting for a prompt, unless the user asks to pause or
-    change the task.
+10. After recording the outcome for the issue, the agent moves to the next one
+    without waiting for a prompt, unless the user asks to pause or change the
+    task.
 
 The user has a decision and its reason on every issue they triaged. An agent can
 implement each issue that is ready to implement without asking for more.

@@ -8,9 +8,6 @@
     repository's own principles.
   </rule>
   <rule>
-    Please tutor me through one issue and one decision at a time.
-  </rule>
-  <rule>
     Keep explanations short and concrete, and develop them through the
     conversation. I cannot absorb much information at once.
   </rule>
@@ -58,211 +55,149 @@
   </rule>
 
   <routine name="main">
-    <param name="issues" select="An empty string"/>
+    <param name="issues">
+      Open issues, oldest first, with no outcome label, blocked-externally
+      issues, and needs-info or needs-discussion issues with a comment that
+      is newer than their decision comment and not written by an agent.
+    </param>
     <do>
-      Read the repository's AGENTS.md or CLAUDE.md and its
-      documentation. Find and read any decision principles, stories and
-      concept documents it keeps.
+      Read the repository's AGENTS.md or CLAUDE.md and its developer
+      documentation. Orientate yourself thoroughly to the project, its
+      purpose, product, architecture, intended behaviour, coding
+      conventions, testing, etc.
     </do>
     <call routine="set-up-outcome-labels"/>
-    <choose>
-      <when>
-        <test>I named issues in the issues parameter.</test>
-        <do>
-          Read the titles and bodies of the issues I named, in the order
-          I gave them.
-        </do>
-      </when>
-      <otherwise>
-        <do>
-          Read the titles and bodies, oldest first, of open issues with
-          no outcome label, blocked-externally issues, and needs-info or
-          needs-discussion issues with a comment that is newer than its
-          decision comment and not written by an agent.
-        </do>
-      </otherwise>
-    </choose>
-    <do>
-      Group the issues that concern the same mechanism or need. Put each
-      group at the place of its first issue. Keep blocked-externally
-      issues separate.
-    </do>
     <for-each>
-      <items select="The resulting issues and groups, in order."/>
-      <call routine="triage">
-        <with-param name="entry" select="The current issue or group."/>
+      <items select="issues"/>
+      <call routine="triage-issue">
+        <with-param name="issue" select="The current issue."/>
       </call>
-      <if>
-        <test>I have asked to pause or change the triage task.</test>
-        <exit/>
-      </if>
     </for-each>
   </routine>
 
   <routine name="set-up-outcome-labels">
-    <do>
-      Inspect the repository's labels and any outcome mapping in
-      AGENTS.md. Use needs-info, needs-discussion, ready-to-implement
-      and blocked-externally when all four exist, or use the stored
-      mapping.
-    </do>
+    <do>Inspect the repository's labels.</do>
     <if>
       <test>
-        Neither the four outcome labels nor a stored mapping is
-        available.
+        Any of needs-info, needs-discussion, ready-to-implement or
+        blocked-externally is missing from the repository's labels.
       </test>
       <say>
-        Ask me whether to create the missing labels or map the four
-        outcomes onto existing labels.
+        For each missing outcome, propose an existing label that serves
+        it, or creating the label, and ask me to approve.
       </say>
       <converse>
         <goal>
-          I have approved creating the missing labels or approved a
-          mapping to existing labels.
+          I have approved a label for each of the four outcomes.
         </goal>
       </converse>
-      <choose>
-        <when>
-          <test>I approved creating the missing labels.</test>
-          <do>
-            Create the missing labels and use the four outcome labels.
-          </do>
-        </when>
-        <otherwise>
-          <think>Use the approved mapping for this session.</think>
-          <say>
-            Ask whether I want to save the approved mapping in
-            AGENTS.md.
-          </say>
-          <converse>
-            <goal>I have decided whether to save the mapping.</goal>
-          </converse>
-          <if>
-            <test>I approved saving the mapping.</test>
-            <do>
-              Save the mapping in AGENTS.md using this one-line form.
-              "dream:sift outcome labels: needs-info=&lt;label&gt;; needs-discussion=&lt;label&gt;; ready-to-implement=&lt;label&gt;; blocked-externally=&lt;label&gt;."
-            </do>
-          </if>
-        </otherwise>
-      </choose>
+      <do>
+        Create any label I approved creating, and use the approved
+        labels for the four outcomes in this session.
+      </do>
     </if>
   </routine>
 
-  <routine name="triage">
-    <param name="entry"/>
-    <context>
-      We can decide this entry when the intended behaviour is settled
-      and we can choose between concrete changes.
-    </context>
-    <rule>Take one decision per turn.</rule>
-    <rule>Don't end every turn with a question; I will follow up.</rule>
-    <do>Read each issue in this entry and all its comments.</do>
+  <routine name="triage-issue">
+    <param name="issue"/>
+    <do>Read the issue and all its comments.</do>
+    <if>
+      <test>The issue is blocked-externally.</test>
+      <do>
+        If the event named in its decision comment has happened, comment
+        that it has, and replace blocked-externally with
+        ready-to-implement.
+      </do>
+      <return/>
+    </if>
+    <do>
+      Check the issue's premise against current code and real output.
+      Identify what a user would actually do and what the project
+      promises. Establish what the evidence shows about the behaviour
+      and its cause, and what remains unverified. Search open and closed
+      issues and pull requests on the same mechanism, and take related
+      open issues into account.
+    </do>
+    <if>
+      <test>
+        An agent put my request into its own words and I have not
+        confirmed the scope.
+      </test>
+      <say>
+        Ask me to confirm the scope before you refine the request.
+      </say>
+      <converse>
+        <context>
+          An agent can widen a request beyond what I asked for.
+        </context>
+        <goal>I have confirmed the scope of my request.</goal>
+      </converse>
+    </if>
     <choose>
       <when>
-        <test>This entry is a blocked-externally issue.</test>
-        <if>
-          <test>
-            The event named in the decision comment has not happened.
-          </test>
-          <return/>
-        </if>
-        <think>
-          Use ready-to-implement and carry forward the agreed action and
-          change type.
-        </think>
+        <test>
+          The intended behaviour is settled, and what remains is a
+          choice between concrete changes.
+        </test>
+        <call routine="decide-points">
+          <with-param name="issue" select="This issue."/>
+        </call>
       </when>
       <otherwise>
-        <do>
-          Check each issue's premise against current code and real
-          output. Identify what a user would actually do and what the
-          project promises. Establish what the evidence shows about the
-          behaviour and its cause, and what remains unverified. Search
-          closed issues and pull requests on the same mechanism.
-        </do>
-        <if>
-          <test>
-            An agent put my request into its own words and I have not
-            confirmed the scope.
-          </test>
-          <say>
-            Ask me to confirm the scope before you refine the request.
-          </say>
+        <say>
+          Open the issue with what it is, for a reader who has not read
+          it, in a few sentences. Say what is unsettled and ask whether
+          I want to investigate now.
+        </say>
+        <try>
           <converse>
-            <context>
-              An agent can widen a request beyond what I asked for.
-            </context>
-            <goal>I have confirmed the scope of my request.</goal>
+            <rule>
+              Investigate this issue only after I agree to do so.
+            </rule>
+            <rule>If I decline, that ends this conversation.</rule>
+            <goal>
+              I agreed to investigate, and the intended behaviour is now
+              settled.
+            </goal>
           </converse>
-        </if>
-        <choose>
-          <when>
-            <test>We can decide this entry now.</test>
-            <call routine="decide-points">
-              <with-param name="entry" select="This entry."/>
-            </call>
-          </when>
-          <otherwise>
-            <say>
-              Open the issue with what it is, for a reader who has not
-              read it, in a few sentences. Say what is unsettled and ask
-              whether I want to investigate now.
-            </say>
-            <try>
-              <converse>
-                <rule>
-                  Investigate this entry only after I agree to do so.
-                </rule>
-                <rule>If I decline, that ends this conversation.</rule>
-                <goal>
-                  I agreed to investigate and we can decide this entry
-                  now.
-                </goal>
-              </converse>
-              <call routine="decide-points">
-                <with-param name="entry" select="This entry."/>
-              </call>
-              <catch>
-                <test>
-                  The investigation conversation failed before its goal
-                  held.
-                </test>
-                <think>
-                  Use needs-info when facts are missing and
-                  needs-discussion when the issue still needs discussion
-                  or design.
-                </think>
-              </catch>
-            </try>
-          </otherwise>
-        </choose>
+          <call routine="decide-points">
+            <with-param name="issue" select="This issue."/>
+          </call>
+          <catch>
+            <test>
+              The investigation conversation failed before its goal
+              held.
+            </test>
+            <think>
+              Use needs-info when facts are missing and needs-discussion
+              when the issue still needs discussion or design.
+            </think>
+          </catch>
+        </try>
       </otherwise>
     </choose>
-    <for-each>
-      <items select="Each issue in this entry, in order."/>
-      <do>
-        Post one decision comment on this issue. Write for the agent who
-        will implement it. State the decision, why, the sites to change
-        and the scope, as far as the investigation establishes them. For
-        needs-info or needs-discussion, name exactly what is missing or
-        undecided. For blocked-externally, name the event and what to do
-        when it happens. Link the existing issue when this one is a
-        duplicate. End with the exact commentFooter from the shared
-        marks as a blockquote.
-      </do>
-      <do>
-        Apply the repository's change type label (bug, enhancement or
-        maintenance). If we decided against the work, close the issue
-        with the reason already recorded. Otherwise apply the one agreed
-        outcome to the open issue, replacing any previous outcome.
-      </do>
-    </for-each>
+    <do>
+      Post one decision comment on the issue. Write for the agent who
+      will implement it. State the decision, why, the sites to change
+      and the scope, as far as the investigation establishes them. For
+      needs-info or needs-discussion, name exactly what is missing or
+      undecided. For blocked-externally, name the event and what to do
+      when it happens. Link the existing issue when this one is a
+      duplicate. End with the exact commentFooter from the shared marks
+      as a blockquote.
+    </do>
+    <do>
+      Apply the repository's change type label (bug, enhancement or
+      maintenance). If we decided against the work, close the issue with
+      the reason already recorded. Otherwise apply the one agreed
+      outcome to the open issue, replacing any previous outcome.
+    </do>
   </routine>
 
   <routine name="decide-points">
-    <param name="entry"/>
+    <param name="issue"/>
     <for-each>
-      <items select="The decision points of this entry in order, treating each issue in a group as a point and taking the other issues in the group into account."/>
+      <items select="The points this issue raises, in order."/>
       <think>
         Draft the three options for this point.
 
@@ -283,24 +218,23 @@
         any option that fails.
       </do>
       <say>
-        Open each issue with what it is, for a reader who has not read
-        it, in a few sentences. Add a sentence or two on whether it
-        holds up, then give me the three options, each in a line or two.
-        Recommend one option and say why. For a later point of the same
-        issue, give only its options and recommendation, after
-        describing it when it is an issue of its own.
+        For the first point, open the issue with what it is, for a
+        reader who has not read it, in a few sentences, and add a
+        sentence or two on whether it holds up. Then give me the three
+        options, each in a line or two. Recommend one option and say
+        why.
       </say>
       <converse>
         <goal>I have decided this point.</goal>
       </converse>
     </for-each>
     <think>
-      Settle the change type and outcome for each issue from what I
-      decided. Use ready-to-implement only when I agreed to
-      implementation and scope, behaviour and acceptance criteria are
-      clear. Use blocked-externally when accepted work is waiting for an
-      outside event. Name the sites, practical guidance and meaningful
-      tests for accepted work.
+      Settle the issue's change type and outcome from what I decided.
+      Use ready-to-implement only when I agreed to implementation and
+      scope, behaviour and acceptance criteria are clear. Use
+      blocked-externally when accepted work is waiting for an outside
+      event. Name the sites, practical guidance and meaningful tests for
+      accepted work.
     </think>
   </routine>
 </prompt>
