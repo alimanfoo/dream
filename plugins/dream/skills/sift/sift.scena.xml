@@ -5,7 +5,9 @@
     I want to decide the triage outcome of each issue and leave enough
     for an agent to implement accepted work. The repository's own
     principles add to the coherent coding guide. GitHub and the current
-    project documents hold the latest product decisions.
+    project documents hold the latest product decisions. We can decide
+    an issue or group when the intended behaviour is settled and we can
+    choose between concrete changes.
   </context>
   <rule from="../../github-text.md"/>
   <rule>
@@ -16,8 +18,7 @@
     missing facts.
 
     Judge bugs against the project's stories or other promises to users,
-    including what they say happens on error. Look past a reported
-    instance for a rule that covers the family. For races and fault
+    including what they say happens on error. For races and fault
     handling, look for a design that removes the class of problems.
     Question new concepts, mechanisms and exceptions, especially when
     one special case needs another. A clear failure can be enough for
@@ -58,11 +59,10 @@
       </when>
       <otherwise>
         <do>
-          Read the titles and bodies of the open issues in my queue,
-          oldest first. Include issues with no outcome label,
-          blocked-externally issues, and needs-info or needs-discussion
-          issues with a comment from a person newer than the decision
-          comment.
+          Read the titles and bodies, oldest first, of open issues with
+          no outcome label, blocked-externally issues, and needs-info or
+          needs-discussion issues with a comment from a person newer
+          than the decision comment.
         </do>
       </otherwise>
     </choose>
@@ -134,12 +134,10 @@
     <choose>
       <when>
         <test>This entry is a blocked-externally issue.</test>
-        <do>
-          Check the decision comment's awaited event and verify whether
-          it has happened.
-        </do>
         <if>
-          <test>The awaited event has not happened.</test>
+          <test>
+            The event named in the decision comment has not happened.
+          </test>
           <return/>
         </if>
         <think>
@@ -169,11 +167,7 @@
         </if>
         <choose>
           <when>
-            <test>
-              We can decide this entry now because the intended
-              behaviour is settled and we can choose between concrete
-              changes.
-            </test>
+            <test>We can decide this entry now.</test>
             <call routine="decide-points">
               <with-param name="entry" select="This entry."/>
             </call>
@@ -186,38 +180,29 @@
             <try>
               <converse>
                 <rule>
-                  Investigate this entry only after I agree to do so.
+                  Investigate this entry only after I agree to do so. If
+                  I decline, that ends this conversation.
                 </rule>
                 <goal>
-                  I have declined to investigate, or I agreed and we now
-                  know enough to decide this entry.
+                  I agreed to investigate and we can decide this entry
+                  now.
                 </goal>
               </converse>
+              <call routine="decide-points">
+                <with-param name="entry" select="This entry."/>
+              </call>
               <catch>
-                <think>
-                  Identify what remains unsettled now that the
-                  conversation has ended.
-                </think>
-              </catch>
-            </try>
-            <choose>
-              <when>
                 <test>
-                  I agreed to investigate this entry and we now know
-                  enough to decide it.
+                  The investigation conversation failed before its goal
+                  held.
                 </test>
-                <call routine="decide-points">
-                  <with-param name="entry" select="This entry."/>
-                </call>
-              </when>
-              <otherwise>
                 <think>
                   Use needs-info when facts are missing and
                   needs-discussion when the issue still needs discussion
                   or design.
                 </think>
-              </otherwise>
-            </choose>
+              </catch>
+            </try>
           </otherwise>
         </choose>
       </otherwise>
