@@ -36,29 +36,28 @@ that an agent can later implement the issue without asking for more.
 3. The agent reads the named issues in the order given, or the open issues in
    the queue, oldest first. The queue includes issues with no outcome, issues
    waiting on an outside event, and issues needing information or discussion
-   with a comment from a person since the decision. For an issue waiting on an
-   outside event, it checks only whether the event happened, and if it did,
-   records that the work can proceed.
+   with a comment from a person since the decision. It skips an issue still
+   waiting on an outside event. Once the event has happened, it triages the
+   issue again, since the earlier decision may no longer hold.
 4. For each issue to decide, the agent reads the issue and its comments, checks
    its claims against the code as it is now, and searches open and closed issues
    and pull requests on the same subject, taking related open issues into
-   account.
+   account. It describes the issue for a reader who has not read it, and says
+   whether it holds up.
 5. The agent judges whether the issue can be decided now: whether the intended
    behaviour is settled and what remains is a choice between concrete changes,
    or whether it still needs facts, a design or a product decision.
 6. If it can, the agent drafts three options: the strongest answer to the issue
    as it stands, the best real alternative, and a way to meet the need at its
    root. It checks each against the code it would change, the coherent coding
-   guide and the project's judgments. It describes the issue for a reader who
-   has not read it, says whether it holds up, presents the options and
-   recommends one. When the issue raises several points, it takes them one at a
-   time. A conversation continues across turns until the user decides the point
-   or ends the discussion.
-7. If it can't, the agent says what the issue is and what is unsettled, and asks
-   the user whether to investigate it now. If the user agrees, they discuss it
-   until it can be decided, as in step 6, or until the conversation ends. If
-   they leave it undecided, the outcome is that it needs information for missing
-   facts or needs discussion for unresolved design or product decisions.
+   guide and the project's principles. It presents the options and recommends
+   one. A conversation continues across turns until the user has chosen what to
+   do and its scope is clear. If the issue holds more than one decision, the
+   agent can propose splitting it.
+7. If it can't, the agent says what is unsettled, and recommends that the issue
+   needs information for missing facts, or needs discussion for unresolved
+   design or product decisions. They discuss it until the user agrees the
+   outcome.
 8. The agent posts the decision on the issue. It writes the decision for the
    agent that will implement the issue, and names anything still missing or
    undecided.

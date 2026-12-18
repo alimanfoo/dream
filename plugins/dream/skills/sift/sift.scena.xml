@@ -29,7 +29,7 @@
   <rule>
     Be sceptical of an issue's premise and proposed fix, especially when
     an agent raised it. It may already be fixed or its evidence may be
-    out of date. Don't invent a supported workflow to justify one.
+    out of date. Don't invent a requirement or feature to justify one.
   </rule>
   <rule>
     A bug is something that contradicts a documented system behaviour,
@@ -41,18 +41,6 @@
     its other product promises instead, and ask me when there is any
     doubt.
   </rule>
-  <rule>
-    Give the implementing agent a practical direction instead of leaving
-    a list of unresolved approaches.
-  </rule>
-  <rule>
-    When triage settles product behaviour, require the decision in the
-    project's documentation as part of implementation if the repository
-    keeps such documentation. An issue or code condition alone is not
-    the lasting account of that behaviour. Keep an unresolved question
-    explicit, with a pointer to its discussion issue, instead of
-    describing it as intended functionality.
-  </rule>
 
   <routine name="main">
     <param name="issues">
@@ -62,9 +50,9 @@
     </param>
     <do>
       Read the repository's AGENTS.md or CLAUDE.md and its developer
-      documentation. Orientate yourself thoroughly to the project, its
-      purpose, product, architecture, intended behaviour, coding
-      conventions, testing, etc.
+      documentation in full. Orientate yourself thoroughly to the
+      project, its purpose, product, architecture, intended behaviour,
+      coding conventions, testing, etc.
     </do>
     <call routine="set-up-outcome-labels"/>
     <for-each>
@@ -84,7 +72,7 @@
       </test>
       <say>
         For each missing outcome, propose an existing label that serves
-        it, or creating the label, and ask me to approve.
+        it, or creating the label.
       </say>
       <converse>
         <goal>
@@ -102,124 +90,94 @@
     <param name="issue"/>
     <do>Read the issue and all its comments.</do>
     <if>
-      <test>The issue is blocked-externally.</test>
-      <do>
-        If the event named in its decision comment has happened, comment
-        that it has, and replace blocked-externally with
-        ready-to-implement.
-      </do>
+      <test>
+        The issue is blocked-externally, and the event named in its
+        decision comment has not happened.
+      </test>
       <return/>
     </if>
     <do>
-      Check the issue's premise against current code and real output.
-      Identify what a user would actually do and what the project
-      promises. Establish what the evidence shows about the behaviour
-      and its cause, and what remains unverified. Search open and closed
-      issues and pull requests on the same mechanism, and take related
-      open issues into account.
+      Check the issue's premise, and any earlier decision on it, against
+      current code and real output. Identify what a user would actually
+      do and what the project promises. Establish what the evidence
+      shows about the behaviour and its cause, and what remains
+      unverified. Search open and closed issues and pull requests on the
+      same mechanism, and take related open issues into account.
     </do>
+    <say>
+      Open the issue with what it is, for a reader who has not read it,
+      in a few sentences, and say whether its premise holds.
+    </say>
     <choose>
       <when>
         <test>
           The intended behaviour is settled, and what remains is a
           choice between concrete changes.
         </test>
-        <call routine="decide-points">
+        <call routine="decide-issue">
           <with-param name="issue" select="This issue."/>
         </call>
       </when>
       <otherwise>
         <say>
-          Open the issue with what it is, for a reader who has not read
-          it, in a few sentences. Say what is unsettled and ask whether
-          I want to investigate now.
+          Say exactly what is missing or undecided, and recommend
+          needs-info when facts are missing or needs-discussion when the
+          issue still needs discussion or design.
         </say>
-        <try>
-          <converse>
-            <rule>
-              Investigate this issue only after I agree to do so.
-            </rule>
-            <rule>If I decline, that ends this conversation.</rule>
-            <goal>
-              I agreed to investigate, and the intended behaviour is now
-              settled.
-            </goal>
-          </converse>
-          <call routine="decide-points">
-            <with-param name="issue" select="This issue."/>
-          </call>
-          <catch>
-            <test>
-              The investigation conversation failed before its goal
-              held.
-            </test>
-            <think>
-              Use needs-info when facts are missing and needs-discussion
-              when the issue still needs discussion or design.
-            </think>
-          </catch>
-        </try>
+        <converse>
+          <goal>We have agreed the outcome.</goal>
+        </converse>
       </otherwise>
     </choose>
+    <call routine="record-decision">
+      <with-param name="issue" select="This issue."/>
+    </call>
+  </routine>
+
+  <routine name="record-decision">
+    <param name="issue"/>
     <do>
-      Post one decision comment on the issue. Write for the agent who
-      will implement it. State the decision, why, the sites to change
-      and the scope, as far as the investigation establishes them. For
-      needs-info or needs-discussion, name exactly what is missing or
-      undecided. For blocked-externally, name the event and what to do
-      when it happens. Link the existing issue when this one is a
-      duplicate. End with the exact commentFooter from the shared marks
-      as a blockquote.
+      Post one decision comment on the issue: the decision, why, and
+      what you settled with it. Link the existing issue when this one is
+      a duplicate. End with the exact commentFooter from the shared
+      marks as a blockquote.
     </do>
     <do>
       Apply the repository's change type label (bug, enhancement or
       maintenance). If we decided against the work, close the issue with
-      the reason already recorded. Otherwise apply the one agreed
-      outcome to the open issue, replacing any previous outcome.
+      the reason already recorded. Otherwise replace any outcome label
+      on the open issue with the label for the agreed outcome.
     </do>
   </routine>
 
-  <routine name="decide-points">
+  <routine name="decide-issue">
     <param name="issue"/>
-    <for-each>
-      <items select="The points this issue raises, in order."/>
-      <think>
-        Draft the three options for this point.
+    <do>
+      Draft three options for what to do about the issue, reading the
+      code each would change, and drop any that the coherent coding
+      guide or the repository's principles rule out.
 
-        - **A:** the strongest answer to the issue as it stands.
-        - **B:** the best real alternative, not a default such as doing
-          nothing unless doing nothing is the alternative.
-        - **C:** what you would do after stepping back and looking at
-          the problem from higher up. Find a way to meet the need at its
-          root or design the need out of existence, instead of adding
-          machinery to serve its current shape. Always give me a real
-          third way, never "none", and never one that leads to the same
-          outcome as A or B.
-      </think>
-      <do>
-        Read the code each option would change. Check whether it would
-        help while preserving meaning and keeping complexity in
-        proportion. Check it against the judgments in force and replace
-        any option that fails.
-      </do>
-      <say>
-        For the first point, open the issue with what it is, for a
-        reader who has not read it, in a few sentences, and add a
-        sentence or two on whether it holds up. Then give me the three
-        options, each in a line or two. Recommend one option and say
-        why.
-      </say>
-      <converse>
-        <goal>I have decided this point.</goal>
-      </converse>
-    </for-each>
+      - **A:** the strongest answer to the issue as it stands.
+      - **B:** the best real alternative, not a default such as doing
+        nothing unless doing nothing is the alternative.
+      - **C:** meet the need at its root or design it out of existence,
+        instead of adding machinery to serve its current shape. Never
+        "none", and never one that leads to the same outcome as A or B.
+    </do>
+    <say>
+      Give me the three options, each in a line or two. Recommend one
+      and say why.
+    </say>
+    <converse>
+      <goal>We have chosen what to do, and its scope is clear.</goal>
+    </converse>
     <think>
-      Settle the issue's change type and outcome from what I decided.
-      Use ready-to-implement only when I agreed to implementation and
-      scope, behaviour and acceptance criteria are clear. Use
-      blocked-externally when accepted work is waiting for an outside
-      event. Name the sites, practical guidance and meaningful tests for
-      accepted work.
+      If I chose not to act, the issue is closed. If the work waits on
+      an outside event, it is blocked-externally: name the event and
+      what to do when it happens. Otherwise it is ready-to-implement.
+      For accepted work, settle the sites to change, a practical
+      direction rather than a list of unresolved approaches, and
+      meaningful tests.
     </think>
   </routine>
 </prompt>
