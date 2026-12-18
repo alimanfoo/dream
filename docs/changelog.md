@@ -5,6 +5,30 @@ for a user, and each name in dream's interface that it renamed or removed. A
 release's version follows the rules in [Versions](compatibility.md#versions) on
 the compatibility page.
 
+## 48.3.0 (2026-12-18)
+
+dream moves to the alimanfoo marketplace, in
+[`alimanfoo/marketplace`](https://github.com/alimanfoo/marketplace), which also
+offers scena and be. Install dream as `dream@alimanfoo`, with the commands under
+[Install](index.md#install). The `dream` marketplace in `alimanfoo/dream` is
+gone, so `dream@dream` receives no further releases. To move off it, follow
+[Moving from the old marketplaces](https://github.com/alimanfoo/marketplace#moving-from-the-old-marketplaces).
+([#1147](https://github.com/alimanfoo/dream/pull/1147))
+
+dream declares scena as a dependency. Claude Code installs scena with dream.
+Under Codex, install it too, with `codex plugin add scena@alimanfoo`.
+([#1147](https://github.com/alimanfoo/dream/pull/1147))
+
+When `scena:play` is unavailable, `dream:sift` gives you the command that
+installs scena under your agent harness.
+([#1147](https://github.com/alimanfoo/dream/pull/1147))
+
+This release removes the marketplace `dream` and the install ID `dream@dream`
+from [the interface](compatibility.md#the-interface). Their replacements, the
+marketplace `alimanfoo` and the install ID `dream@alimanfoo`, are defined by
+`alimanfoo/marketplace` and are not part of the interface. It renames and
+removes no other name. ([#1147](https://github.com/alimanfoo/dream/pull/1147))
+
 ## 48.2.0 (2026-12-18)
 
 `dream:sift` needs Scena 0.15.0 or later. Its triage is now a Scena prompt,
