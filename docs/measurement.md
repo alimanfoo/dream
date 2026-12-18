@@ -74,7 +74,7 @@ measurement's.
 
 ### Single responsibility and Size
 
-`git diff --stat v48.1.0 HEAD -- plugins/dream` shows that one pull request
+`git diff --stat v48.1.0 fbfa9b1c -- plugins/dream` shows that one pull request
 changed the plugin. Pull request #1140 moved `dream:sift`'s triage from
 `SKILL.md` into a Scena prompt, `skills/sift/sift.scena.xml`, and left
 `SKILL.md` as a launcher that checks for `scena:play` and plays the prompt. Both
@@ -85,10 +85,10 @@ carried forward. `dream:big` is long, but it is one procedure.
 
 The change is from the same commands run on a copy of the plugin at `v48.1.0`,
 which reproduce that measurement's 4,223 lines.
-`git diff --shortstat v48.1.0 HEAD -- plugins/dream` reports 2 files changed,
-210 insertions and 232 deletions, a net change of -22, all from #1140. The
-version that step 6 sets in the manifest changes one line in place, so it does
-not change the count.
+`git diff --shortstat v48.1.0 fbfa9b1c -- plugins/dream` reports 2 files
+changed, 210 insertions and 232 deletions, a net change of -22, all from #1140.
+The version that step 6 sets in the manifest changes one line in place, so it
+does not change the count.
 
 | File                                | Lines | Change | Purpose                                                                                                               |
 | ----------------------------------- | ----: | -----: | --------------------------------------------------------------------------------------------------------------------- |
