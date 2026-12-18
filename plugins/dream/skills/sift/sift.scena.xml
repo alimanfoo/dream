@@ -103,6 +103,12 @@
       unverified. Search open and closed issues and pull requests on the
       same mechanism, and take related open issues into account.
     </do>
+    <think>
+      Compose an introduction to the issue: its number, title and what
+      it asks for, explained in a short paragraph for a developer who
+      knows this repository but has not read the issue, then whether its
+      premise holds, in a sentence citing the decisive evidence.
+    </think>
     <choose>
       <when>
         <test>
@@ -115,17 +121,12 @@
       </when>
       <otherwise>
         <say>
-          Start with the issue's number, title and what it asks for.
-          Explain it well enough for a developer who knows this
-          repository but has not read the issue to understand the
-          problem and why it matters. Then say whether its premise
-          holds.
-
-          Recommend an outcome and the issue's change type. Recommend
-          closing when the premise doesn't hold or the issue duplicates
-          another, needs-info when facts are missing, or
-          needs-discussion when the issue still needs discussion or
-          design, and say exactly what is missing or undecided.
+          Give me the introduction, then recommend an outcome and the
+          issue's change type in a sentence or two. Recommend closing
+          when the premise doesn't hold or the issue duplicates another,
+          needs-info when facts are missing, or needs-discussion when
+          the issue still needs discussion or design, and say exactly
+          what is missing or undecided.
         </say>
         <converse>
           <goal>We have agreed the outcome.</goal>
@@ -164,15 +165,11 @@
         "none", and never one that leads to the same outcome as A or B.
     </think>
     <say>
-      Start with the issue's number, title and what it asks for. Explain
-      it well enough for a developer who knows this repository but has
-      not read the issue to understand the problem and why it matters.
-      Then say whether its premise holds.
-
-      Then give me the three options, each in a line or two. Recommend
-      one and say why, with its change type and the outcome it leads to:
-      closed if we don't act, blocked-externally if the work waits on an
-      outside event, otherwise ready-to-implement.
+      Give me the introduction, then the three options, each in one or
+      two sentences. Recommend one in a sentence or two, with its change
+      type and the outcome it leads to: closed if we don't act,
+      blocked-externally if the work waits on an outside event,
+      otherwise ready-to-implement.
     </say>
     <converse>
       <goal>We have chosen what to do and agreed its outcome.</goal>
