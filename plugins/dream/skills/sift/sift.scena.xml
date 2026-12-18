@@ -137,9 +137,15 @@
   <routine name="decide-issue">
     <param name="issue"/>
     <do>
-      Draft three options for what to do about the issue, reading the
-      code each would change, and drop any that the coherent coding
-      guide or the repository's principles rule out.
+      Explore how the issue could be addressed. Read the code it touches
+      and the code around it.
+    </do>
+    <think>
+      Generate candidate approaches, including ones that change the
+      design or remove code rather than add to it.
+    </think>
+    <think>
+      Analyse the candidates and choose three options.
 
       - **A:** the strongest answer to the issue as it stands.
       - **B:** the best real alternative, not a default such as doing
@@ -147,6 +153,12 @@
       - **C:** meet the need at its root or design it out of existence,
         instead of adding machinery to serve its current shape. Never
         "none", and never one that leads to the same outcome as A or B.
+    </think>
+    <do>
+      Review each option: read the code it would change, judge whether
+      it can be implemented as described and how much complexity it adds
+      or removes, and check it against the coherent coding guide and the
+      repository's principles.
     </do>
     <say>
       Give me the three options, each in a line or two. Recommend one
