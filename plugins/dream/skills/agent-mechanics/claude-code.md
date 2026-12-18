@@ -199,7 +199,9 @@ force-enable.
 The manifest is `.claude-plugin/plugin.json`, and `name` is its only required
 field. The manifest is optional, and a plugin without one takes its name from
 its marketplace entry, or from its directory when it is loaded with
-`--plugin-dir`.
+`--plugin-dir`. The manifest's `dependencies` lists other plugins that must be
+enabled for this one to work, and a bare name resolves in the plugin's own
+marketplace. Installing the plugin installs each missing dependency with it.
 
 ### What a plugin contributes
 

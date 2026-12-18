@@ -8,10 +8,6 @@ release's version number tells you what changed.
 dream's interface is what users and dreamcatcher rely on to stay the same:
 
 - the plugin's name, `dream`;
-- the marketplace that offers the plugin: the repository `alimanfoo/dream`, and
-  the marketplace's own name, `dream`, from `.claude-plugin/marketplace.json`.
-  With the plugin's name, they make the install ID `dream@dream`, which the
-  install commands and dreamcatcher use;
 - the name of each skill in the plugin, such as `dream:smith`;
 - the version of dreamcatcher's agent contract that dream meets;
 - the agent harnesses that dream runs on.
@@ -19,6 +15,9 @@ dream's interface is what users and dreamcatcher rely on to stay the same:
 These are not part of the interface, because a coding agent reads them, or
 because something else defines them:
 
+- the marketplace that offers the plugin, and the install ID it gives the
+  plugin, `dream@alimanfoo`. `alimanfoo/marketplace` defines both, and
+  [the install commands](index.md#install) name them;
 - what a skill tells the coding agent to do;
 - a skill's arguments. The one exact form, `GH123`, is defined by dreamcatcher's
   contract;
@@ -39,8 +38,8 @@ because something else defines them:
 A version has three parts, `major.minor.patch`. A release takes the highest part
 that any of its changes calls for.
 
-- **Major**: it renames or removes a skill, the plugin or the marketplace, moves
-  to a new version of dreamcatcher's contract, or drops an agent harness.
+- **Major**: it renames or removes a skill or the plugin, moves to a new version
+  of dreamcatcher's contract, or drops an agent harness.
 - **Minor**: it adds a skill or an agent harness, or changes what a skill does.
 - **Patch**: it makes a skill do what it was meant to, or rewords a skill
   without changing what it does.
@@ -48,7 +47,8 @@ that any of its changes calls for.
 ## Agent harnesses
 
 dream runs on Claude Code and Codex. Both agent harnesses read the same skill
-entry points.
+entry points. dream depends on the scena plugin, which `dream:sift` uses. Claude
+Code installs scena with dream; under Codex, scena is a separate install.
 
 ## dreamcatcher's contract
 

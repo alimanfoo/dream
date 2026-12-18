@@ -101,6 +101,7 @@ crates listed for it.
 
 - Claude Code documentation: [mcp](https://code.claude.com/docs/en/mcp),
   [plugins](https://code.claude.com/docs/en/plugins),
+  [plugins/dependencies](https://code.claude.com/docs/en/plugins/dependencies),
   [plugins/components](https://code.claude.com/docs/en/plugins/components),
   [plugins/loading](https://code.claude.com/docs/en/plugins/loading),
   [plugins/manifest-reference](https://code.claude.com/docs/en/plugins/manifest-reference),

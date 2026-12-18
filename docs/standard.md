@@ -201,7 +201,7 @@ pre-commit hooks:
 - `scripts/validate_skill.py`: every skill's frontmatter is valid, and its title
   heading is its name.
 - `scripts/validate_agent.py`: every subagent file's frontmatter is valid.
-- `claude plugin validate`: the plugin and marketplace manifests are valid.
+- `claude plugin validate`: the plugin manifest is valid.
 - `remark-validate-links`: every link between Markdown files resolves to a file
   and, where it names one, a heading.
 - `markdownlint-cli2` and Prettier: Markdown follows one set of style rules and

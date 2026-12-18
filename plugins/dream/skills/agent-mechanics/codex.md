@@ -132,7 +132,8 @@ managed.
 Codex recognises a `plugin.json` at the plugin's root that declares an Agent
 Plugins `$schema`, and otherwise reads, in order, `.codex-plugin/plugin.json`,
 `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` as a legacy
-manifest.
+manifest. It ignores manifest fields it does not know, such as `dependencies`,
+and has no plugin dependencies, so each plugin is installed on its own.
 
 ### What a plugin contributes
 

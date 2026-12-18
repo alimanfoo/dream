@@ -6,6 +6,7 @@
     "name": "Alistair Miles"
   },
   "skills": "./skills/",
+  "dependencies": ["scena"],
   "interface": {
     "displayName": "dream",
     "shortDescription": "Tools for developing and maintaining great code with minimal user input.",

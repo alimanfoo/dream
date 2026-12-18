@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: '20'
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      # The plugin manifests are validated by the CLI that users run, so the
+      # The plugin manifest is validated by the CLI that users run, so the
       # latest release is installed rather than a pinned one.
       - name: Install Claude Code CLI
         run: npm install -g @anthropic-ai/claude-code # zizmor: ignore[adhoc-packages]

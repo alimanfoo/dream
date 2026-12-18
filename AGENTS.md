@@ -227,12 +227,11 @@ the changelog alone; both change only at a release.
 
 ## Releases and the manifest
 
-Users install a release, not main: the plugin entry in
-`.claude-plugin/marketplace.json` is pinned to the latest release's tagged
-commit. Make a release only when the user asks for one, in a harness session
-with them, by following [the release checklist](docs/releasing.md). It sets the
-version by the rules on
-[the compatibility page](docs/compatibility.md#versions).
+Users install a release, not main: dream's entry in the marketplace in
+`alimanfoo/marketplace` is pinned to the latest release's tagged commit. Make a
+release only when the user asks for one, in a harness session with them, by
+following [the release checklist](docs/releasing.md). It sets the version by the
+rules on [the compatibility page](docs/compatibility.md#versions).
 
 The plugin's version lives only in `plugins/dream/.codex-plugin/plugin.json`.
 The version in `pyproject.toml` is a placeholder that `uv` requires; never

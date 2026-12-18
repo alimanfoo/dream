@@ -64,13 +64,6 @@ repos:
         files: ^plugins/dream/\.codex-plugin/plugin\.json$
         pass_filenames: false
 
-      - id: claude-marketplace-validate
-        name: claude plugin validate (marketplace manifest)
-        entry: claude plugin validate .
-        language: system
-        files: ^\.claude-plugin/marketplace\.json$
-        pass_filenames: false
-
       - id: validate-skill
         name: validate skill frontmatter and heading
         entry: python3 scripts/validate_skill.py
