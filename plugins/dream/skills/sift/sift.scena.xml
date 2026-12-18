@@ -55,12 +55,14 @@
       coding conventions, testing, etc.
     </do>
     <call routine="set-up-outcome-labels"/>
+    <say>Tell me how many issues are in scope.</say>
     <for-each>
       <items select="issues"/>
       <call routine="triage-issue">
         <with-param name="issue" select="The current issue."/>
       </call>
     </for-each>
+    <say>Summarise each issue we triaged and its outcome.</say>
   </routine>
 
   <routine name="set-up-outcome-labels">
@@ -94,6 +96,7 @@
         The issue is blocked-externally, and the blocking event named in
         its decision comment has not happened.
       </test>
+      <say>Say in one line that it is still waiting on that event.</say>
       <return/>
     </if>
     <do>
@@ -111,8 +114,8 @@
     <choose>
       <when>
         <test>
-          The intended behaviour is settled, and what remains is a
-          choice between concrete changes.
+          The premise holds, the intended behaviour is settled, and what
+          remains is a choice between concrete changes.
         </test>
         <call routine="decide-issue">
           <with-param name="issue" select="This issue."/>
@@ -120,9 +123,11 @@
       </when>
       <otherwise>
         <say>
-          Say exactly what is missing or undecided, and recommend
-          needs-info when facts are missing or needs-discussion when the
-          issue still needs discussion or design.
+          Recommend an outcome and the issue's change type. Recommend
+          closing when the premise doesn't hold or the issue duplicates
+          another, needs-info when facts are missing, or
+          needs-discussion when the issue still needs discussion or
+          design, and say exactly what is missing or undecided.
         </say>
         <converse>
           <goal>We have agreed the outcome.</goal>
@@ -141,11 +146,17 @@
       and the code around it.
     </do>
     <think>
-      Generate candidate approaches, including ones that change the
-      design or remove code rather than add to it.
+      Generate a handful of candidate approaches, including ones that
+      change the design or remove code rather than add to it.
     </think>
+    <do>
+      Review each candidate: read the code it would change, judge
+      whether it can be implemented as described and how much complexity
+      it adds or removes, and check it against the coherent coding guide
+      and the repository's principles.
+    </do>
     <think>
-      Analyse the candidates and choose three options.
+      Analyse the reviewed candidates and choose three options.
 
       - **A:** the strongest answer to the issue as it stands.
       - **B:** the best real alternative, not a default such as doing
@@ -154,17 +165,11 @@
         instead of adding machinery to serve its current shape. Never
         "none", and never one that leads to the same outcome as A or B.
     </think>
-    <do>
-      Review each option: read the code it would change, judge whether
-      it can be implemented as described and how much complexity it adds
-      or removes, and check it against the coherent coding guide and the
-      repository's principles.
-    </do>
     <say>
       Give me the three options, each in a line or two. Recommend one
-      and say why, and the outcome it leads to: closed if we don't act,
-      blocked-externally if the work waits on an outside event,
-      otherwise ready-to-implement.
+      and say why, with its change type and the outcome it leads to:
+      closed if we don't act, blocked-externally if the work waits on an
+      outside event, otherwise ready-to-implement.
     </say>
     <converse>
       <goal>We have chosen what to do and agreed its outcome.</goal>
@@ -188,5 +193,9 @@
       the reason already recorded. Otherwise replace any outcome label
       on the open issue with the label for the agreed outcome.
     </do>
+    <say>
+      Tell me in one line what you posted and the labels applied, with a
+      link to the issue.
+    </say>
   </routine>
 </prompt>
