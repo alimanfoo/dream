@@ -5,6 +5,33 @@ for a user, and each name in dream's interface that it renamed or removed. A
 release's version follows the rules in [Versions](compatibility.md#versions) on
 the compatibility page.
 
+## 48.2.0 (2026-12-18)
+
+`dream:sift` needs Scena 0.15.0 or later. Its triage is now a Scena prompt,
+which the skill plays with `scena:play`. If `scena:play` is unavailable, sift
+tells you how to install Scena for your agent harness, and stops. See
+[Install](index.md#install).
+([#1140](https://github.com/alimanfoo/dream/pull/1140))
+
+`dream:sift` takes issues one at a time, with one decision per issue. It no
+longer groups related issues to decide them together, and instead takes related
+open issues into account when it checks an issue's premise. It tells you how
+many issues are in scope, and ends by summarising each issue it triaged and its
+outcome. ([#1140](https://github.com/alimanfoo/dream/pull/1140))
+
+For an issue that can be decided now, `dream:sift` reviews a handful of
+candidate approaches against the code before it presents three options, and
+recommends one with its change type and the outcome it leads to. For an issue
+that can't, sift no longer offers to investigate it. It recommends closing the
+issue, or that it needs information or discussion, and says what is missing or
+undecided. ([#1140](https://github.com/alimanfoo/dream/pull/1140))
+
+`dream:sift` triages a `blocked-externally` issue again once the event it waits
+on has happened, since the earlier decision may no longer hold. When outcome
+labels are missing, it proposes existing labels or creating them, and uses the
+labels you approve for that session. It no longer writes a label mapping into
+`AGENTS.md`. ([#1140](https://github.com/alimanfoo/dream/pull/1140))
+
 ## 48.1.0 (2026-12-17)
 
 `dream:sift` takes each issue through an explicit sequence. It describes the
