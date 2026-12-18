@@ -43,8 +43,8 @@ that an agent can later implement the issue without asking for more.
 4. For each issue to decide, the agent reads the issue and its comments, checks
    its claims against the code as it is now, and searches open and closed issues
    and pull requests on the same subject, taking related open issues into
-   account. It describes the issue for a reader who has not read it, and says
-   whether it holds up.
+   account. It explains the issue well enough for a developer who knows the
+   repository but has not read the issue, and says whether it holds up.
 5. The agent judges whether the issue can be decided now: whether its premise
    holds, the intended behaviour is settled and what remains is a choice between
    concrete changes, or whether it still needs facts, a design or a product

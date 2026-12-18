@@ -8,10 +8,6 @@
     repository's own principles.
   </rule>
   <rule>
-    Keep explanations short and concrete, and develop them through the
-    conversation. I cannot absorb much information at once.
-  </rule>
-  <rule>
     Act as the experienced lead. Investigate and recommend where you
     can, rather than standing back and waiting for me to direct routine
     next steps. My questions should refine the decision rather than
@@ -107,10 +103,6 @@
       unverified. Search open and closed issues and pull requests on the
       same mechanism, and take related open issues into account.
     </do>
-    <say>
-      Describe the issue for a reader who has not read it, in a few
-      sentences, and say whether its premise holds.
-    </say>
     <choose>
       <when>
         <test>
@@ -123,6 +115,12 @@
       </when>
       <otherwise>
         <say>
+          Start with the issue's number, title and what it asks for.
+          Explain it well enough for a developer who knows this
+          repository but has not read the issue to understand the
+          problem and why it matters. Then say whether its premise
+          holds.
+
           Recommend an outcome and the issue's change type. Recommend
           closing when the premise doesn't hold or the issue duplicates
           another, needs-info when facts are missing, or
@@ -166,8 +164,13 @@
         "none", and never one that leads to the same outcome as A or B.
     </think>
     <say>
-      Give me the three options, each in a line or two. Recommend one
-      and say why, with its change type and the outcome it leads to:
+      Start with the issue's number, title and what it asks for. Explain
+      it well enough for a developer who knows this repository but has
+      not read the issue to understand the problem and why it matters.
+      Then say whether its premise holds.
+
+      Then give me the three options, each in a line or two. Recommend
+      one and say why, with its change type and the outcome it leads to:
       closed if we don't act, blocked-externally if the work waits on an
       outside event, otherwise ready-to-implement.
     </say>
