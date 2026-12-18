@@ -12,29 +12,29 @@ documents records what this reading found at `781b065d`; the release's
 consistency review found nothing to fix. Each measure is compared with the
 measurement for the last release, 48.2.0, tagged `v48.2.0`, whose figures are
 given in brackets. 48.3.0 is a minor release, because one pull request changes
-how dream installs and what `dream:sift` tells the user. It removes the
-marketplace and the install ID from the interface, which the compatibility page
-no longer counts as part of it.
+what `dream:sift` does: it tells the user the command that installs scena. The
+same pull request removes the marketplace and the install ID from the interface,
+which the compatibility page no longer counts as part of it.
 
 ## Results
 
-| Criterion             | Measured                                                                                                                                   | Status  |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------- |
-| Single responsibility | 0 of 27 files without a one-sentence purpose (0 of 27)                                                                                     | met     |
-| No orphaned files     | 0 unreferenced files; every shared file has at least 2 referring skills (at least 2)                                                       | met     |
-| One fact, one home    | 36 rules or facts stated in more than one file (36)                                                                                        | not met |
-| Size                  | 4,204 lines in the plugin (4,201), a change of +3                                                                                          | no bar  |
-| One vocabulary        | 0 uses in the plugin, 0 in the documentation, 0 open issues use retired terms (0, 0, 0)                                                    | met     |
-| True documents        | 0 statements that the plugin contradicts, at `781b065d` (0)                                                                                | met     |
-| Docs by purpose       | 0 misplaced pages, 0 links to a Development page (0, 0)                                                                                    | met     |
-| Versioned contract    | The compatibility page states all three; 48.3.0 is a minor release, as a change to how dream installs and to what one skill does calls for | met     |
-| Machine-checked rules | 0 rules missed twice by review that a small check could enforce (0)                                                                        | met     |
-| No suppressions       | 0 markers (0)                                                                                                                              | met     |
-| Current tracker       | 0 of 12 open issues out of date (0 of 12)                                                                                                  | met     |
-| Reviewed changes      | 2 of 2 pull requests answer every definition-of-done question (2 of 2)                                                                     | met     |
-| Rules not cases       | 1 special case not on the ledger; 0 ledger entries with an internal cause (1; 0)                                                           | not met |
-| Few concepts          | 0 concepts added since 48.2.0 (0)                                                                                                          | met     |
-| Symmetry              | 10 unshared or unmatched steps across the three pairs (10)                                                                                 | not met |
+| Criterion             | Measured                                                                                                         | Status  |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------- | ------- |
+| Single responsibility | 0 of 27 files without a one-sentence purpose (0 of 27)                                                           | met     |
+| No orphaned files     | 0 unreferenced files; every shared file has at least 2 referring skills (at least 2)                             | met     |
+| One fact, one home    | 36 rules or facts stated in more than one file (36)                                                              | not met |
+| Size                  | 4,204 lines in the plugin (4,201), a change of +3                                                                | no bar  |
+| One vocabulary        | 0 uses in the plugin, 0 in the documentation, 0 open issues use retired terms (0, 0, 0)                          | met     |
+| True documents        | 0 statements that the plugin contradicts, at `781b065d` (0)                                                      | met     |
+| Docs by purpose       | 0 misplaced pages, 0 links to a Development page (0, 0)                                                          | met     |
+| Versioned contract    | The compatibility page states all three; 48.3.0 is a minor release, as a change to what one skill does calls for | met     |
+| Machine-checked rules | 0 rules missed twice by review that a small check could enforce (0)                                              | met     |
+| No suppressions       | 0 markers (0)                                                                                                    | met     |
+| Current tracker       | 0 of 12 open issues out of date (0 of 12)                                                                        | met     |
+| Reviewed changes      | 2 of 2 pull requests answer every definition-of-done question (2 of 2)                                           | met     |
+| Rules not cases       | 1 special case not on the ledger; 0 ledger entries with an internal cause (1; 0)                                 | not met |
+| Few concepts          | 0 concepts added since 48.2.0 (0)                                                                                | met     |
+| Symmetry              | 10 unshared or unmatched steps across the three pairs (10)                                                       | not met |
 
 ## Shortfalls
 
@@ -240,10 +240,25 @@ counted.
 The searches under [Method](#method) find no retired term that names its concept
 in the plugin, the documentation or the 12 open issues. A search for the
 multi-word terms split across a line break finds none outside the changelog.
-Pull request #1147 adds no hit, and the remaining hits are those that 48.2.0
-found and judged to be other senses. Since 48.2.0, the open issues gained only
-the three pointer comments of that release, on #1083, #1142 and #1143, which add
-no hit.
+Pull request #1147 adds no hit.
+
+The remaining hits are other senses: "brief" as an adjective or a verb, in
+`dream:precedent-review`, `dream:scout`, `dream:coherent-coding`,
+`dream:coherence-review`, `assignment-boot.md`, `dream:big` and the 47.3.0
+changelog section; `children` in `dream:big`, the name of a field in
+dreamcatcher's input; the `specs/` folder in `specification-files.md`; "the
+spec" for an API in `coherent-coding.md`; "child process" in `codex.md`;
+"permission host" in `claude-code.md`; "host" as the example in `releasing.md`;
+"task" for a piece of work or a TODO item, as in step 10 of sift's story; "plan"
+for an implementation plan; and "design" for the solution being worked out or
+for designing, as in `dream:sift`'s prompt and in steps 5 and 7 of sift's story.
+The 47.1.0 section of the changelog names "requirements brief", "campaign plan"
+and "session type" as the terms that pull request #1106 replaced, which is not a
+use. In the open issues, the hits are a path in dreamcatcher's `specs/` folder
+in #1126, "brief" as an adjective in #1144, smith's step Plan in issue #1091,
+"design" for designing in #1048 and in #1091, "tasks" for work in hand in #1048,
+and `spec-files.md`, the earlier name of a file, in a comment on issue #1083.
+The pointer comments that the 48.2.0 release posted on three issues add no hit.
 
 ### True documents
 
@@ -275,8 +290,24 @@ in `alimanfoo/dream`, which no longer exists, until dreamcatcher's move to
 `alimanfoo/marketplace` is released. The plugin does not contradict the
 statement; dreamcatcher's release does, and its own change fixes it.
 
-Of the statements that 48.2.0 weighed and did not count, all still stand as it
-judged them, since #1147 changed nothing they concern.
+These statements, weighed and not counted at earlier releases, still stand as
+judged, since #1147 changed nothing they concern:
+
+- Step 6 of sift's story says that the agent can propose splitting an issue that
+  holds more than one decision. The prompt does not mention splitting, but
+  nothing in it rules a proposal out, and the conversation it opens leaves room
+  for one, so the story is not contradicted.
+- The story's "a comment from a person" and the prompt's comment "not written by
+  an agent" name the same comments: the agent tells an agent's comment by its
+  footer.
+- Step 14 of the campaign story on keeping the pull request current,
+  `dream:smith` as the standard's example of a long skill, "the user's account"
+  in step 4 of the campaign story, the smith and less stories' omission of the
+  session input comment, and saliency decay in `AGENTS.md`, each as 48.0.0
+  judged it.
+
+The sample session in `overrides/home.html` is unchanged, and shows a selection
+of smith's steps.
 
 ### Docs by purpose
 
@@ -296,11 +327,11 @@ dreamcatcher's agent contract under "dreamcatcher's contract". The comparison of
 skill names from step 1 of the checklist prints nothing. The manifest differs
 from `v48.2.0` only in the new `dependencies`. #1147 took the marketplace and
 the install ID out of the interface and out of the Major rule, and lists them
-among what `alimanfoo/marketplace` defines. It changes how dream installs and
-what `dream:sift` tells the user, which "Versions" makes minor changes. Its
-Names kept answer lists the marketplace and the install ID that leave the
-interface, and the changelog section lists them. 48.2.0 to 48.3.0 is a minor
-increment.
+among what `alimanfoo/marketplace` defines. It also changes what `dream:sift`
+does, which tells the user the command that installs scena, and "Versions" makes
+that a minor change. Its Names kept answer lists the marketplace and the install
+ID that leave the interface, and the changelog section lists them. 48.2.0 to
+48.3.0 is a minor increment.
 
 ### Machine-checked rules
 

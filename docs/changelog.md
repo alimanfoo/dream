@@ -27,7 +27,7 @@ This release removes the marketplace `dream` and the install ID `dream@dream`
 from [the interface](compatibility.md#the-interface). Their replacements, the
 marketplace `alimanfoo` and the install ID `dream@alimanfoo`, are defined by
 `alimanfoo/marketplace` and are not part of the interface. It renames and
-removes no other name.
+removes no other name. ([#1147](https://github.com/alimanfoo/dream/pull/1147))
 
 ## 48.2.0 (2026-12-18)
 
