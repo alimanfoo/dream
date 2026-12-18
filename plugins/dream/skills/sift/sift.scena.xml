@@ -91,8 +91,8 @@
     <do>Read the issue and all its comments.</do>
     <if>
       <test>
-        The issue is blocked-externally, and the event named in its
-        decision comment has not happened.
+        The issue is blocked-externally, and the blocking event named in
+        its decision comment has not happened.
       </test>
       <return/>
     </if>
@@ -105,8 +105,8 @@
       same mechanism, and take related open issues into account.
     </do>
     <say>
-      Open the issue with what it is, for a reader who has not read it,
-      in a few sentences, and say whether its premise holds.
+      Describe the issue for a reader who has not read it, in a few
+      sentences, and say whether its premise holds.
     </say>
     <choose>
       <when>
@@ -134,22 +134,6 @@
     </call>
   </routine>
 
-  <routine name="record-decision">
-    <param name="issue"/>
-    <do>
-      Post one decision comment on the issue: the decision, why, and
-      what you settled with it. Link the existing issue when this one is
-      a duplicate. End with the exact commentFooter from the shared
-      marks as a blockquote.
-    </do>
-    <do>
-      Apply the repository's change type label (bug, enhancement or
-      maintenance). If we decided against the work, close the issue with
-      the reason already recorded. Otherwise replace any outcome label
-      on the open issue with the label for the agreed outcome.
-    </do>
-  </routine>
-
   <routine name="decide-issue">
     <param name="issue"/>
     <do>
@@ -166,18 +150,31 @@
     </do>
     <say>
       Give me the three options, each in a line or two. Recommend one
-      and say why.
+      and say why, and the outcome it leads to: closed if we don't act,
+      blocked-externally if the work waits on an outside event,
+      otherwise ready-to-implement.
     </say>
     <converse>
-      <goal>We have chosen what to do, and its scope is clear.</goal>
+      <goal>We have chosen what to do and agreed its outcome.</goal>
     </converse>
-    <think>
-      If I chose not to act, the issue is closed. If the work waits on
-      an outside event, it is blocked-externally: name the event and
-      what to do when it happens. Otherwise it is ready-to-implement.
-      For accepted work, settle the sites to change, a practical
-      direction rather than a list of unresolved approaches, and
-      meaningful tests.
-    </think>
+  </routine>
+
+  <routine name="record-decision">
+    <param name="issue"/>
+    <do>
+      Post one decision comment on the issue: the decision, why, and
+      what you settled with it. For accepted work, give the sites to
+      change, a practical direction rather than a list of unresolved
+      approaches, and meaningful tests. For blocked-externally, name the
+      event and what to do when it happens. Link the existing issue when
+      this one is a duplicate. End with the exact commentFooter from the
+      shared marks as a blockquote.
+    </do>
+    <do>
+      Apply the repository's change type label (bug, enhancement or
+      maintenance). If we decided against the work, close the issue with
+      the reason already recorded. Otherwise replace any outcome label
+      on the open issue with the label for the agreed outcome.
+    </do>
   </routine>
 </prompt>

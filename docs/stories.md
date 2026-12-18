@@ -50,10 +50,10 @@ that an agent can later implement the issue without asking for more.
 6. If it can, the agent drafts three options: the strongest answer to the issue
    as it stands, the best real alternative, and a way to meet the need at its
    root. It checks each against the code it would change, the coherent coding
-   guide and the project's principles. It presents the options and recommends
-   one. A conversation continues across turns until the user has chosen what to
-   do and its scope is clear. If the issue holds more than one decision, the
-   agent can propose splitting it.
+   guide and the project's principles. It presents the options, and recommends
+   one and the outcome it leads to. A conversation continues across turns until
+   the user has chosen what to do and agreed its outcome. If the issue holds
+   more than one decision, the agent can propose splitting it.
 7. If it can't, the agent says what is unsettled, and recommends that the issue
    needs information for missing facts, or needs discussion for unresolved
    design or product decisions. They discuss it until the user agrees the
