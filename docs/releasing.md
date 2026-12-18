@@ -9,10 +9,10 @@ for dream names the tagged commit of a release by its `sha`. Both agent
 harnesses install the commit that the entry names, so a release reaches no user
 until the entry names it.
 
-A release takes two pull requests, because a commit cannot contain its own hash.
-The release pull request, in dream, sets the version and adds the changelog
-section, and its merge commit is the commit that is tagged. A pull request in
-`alimanfoo/marketplace` then sets dream's `sha` to that commit.
+A release takes two pull requests: the release pull request in dream, which sets
+the version and adds the changelog section and whose merge commit is the commit
+that is tagged, and then one in `alimanfoo/marketplace` that sets dream's `sha`
+to that commit.
 
 A coding agent runs each release in a harness session with the user, when the
 user asks for one. dreamcatcher does not run releases. The agent performs every
