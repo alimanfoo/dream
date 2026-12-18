@@ -1,0 +1,201 @@
+<prompt>
+  <context>Let's triage a set of GitHub issues together.</context>
+  <context from="../../coherent-coding.md"/>
+  <context from="../../agent-written-marks.json"/>
+  <rule from="../../github-text.md"/>
+  <rule>
+    Judge every proposed change by the coherent coding guide and the
+    repository's own principles.
+  </rule>
+  <rule>
+    Act as the experienced lead. Investigate and recommend where you
+    can, rather than standing back and waiting for me to direct routine
+    next steps. My questions should refine the decision rather than
+    uncover missing groundwork.
+  </rule>
+  <rule>
+    Use GitHub and the current project documents for the latest product
+    decisions.
+  </rule>
+  <rule>
+    Don't invent or guess at anything about this project. If you are
+    uncertain, go and find the answer: read the code and documentation
+    or propose a focused test.
+  </rule>
+  <rule>
+    Be sceptical of an issue's premise and proposed fix, especially when
+    an agent raised it. It may already be fixed or its evidence may be
+    out of date. Don't invent a requirement or feature to justify one.
+  </rule>
+  <rule>
+    A bug is something that contradicts a documented system behaviour,
+    such as a use case or user story, including the handling that it
+    promises for a user error or expected fault. Ask whether the current
+    behaviour breaks a promise or whether the proposal asks for a
+    stronger promise. Behaviour that project documents explicitly accept
+    is not a bug. When the repository keeps no such documentation, use
+    its other product promises instead, and ask me when there is any
+    doubt.
+  </rule>
+
+  <routine name="main">
+    <param name="issues">
+      Open issues, oldest first, with no outcome label, blocked-externally
+      issues, and needs-info or needs-discussion issues with a comment that
+      is newer than their decision comment and not written by an agent.
+    </param>
+    <do>
+      Read the repository's AGENTS.md or CLAUDE.md and its developer
+      documentation in full. Orientate yourself thoroughly to the
+      project, its purpose, product, architecture, intended behaviour,
+      coding conventions, testing, etc.
+    </do>
+    <call routine="set-up-outcome-labels"/>
+    <say>Tell me how many issues are in scope.</say>
+    <for-each>
+      <items select="issues"/>
+      <call routine="triage-issue">
+        <with-param name="issue" select="The current issue."/>
+      </call>
+    </for-each>
+    <say>Summarise each issue we triaged and its outcome.</say>
+  </routine>
+
+  <routine name="set-up-outcome-labels">
+    <do>Inspect the repository's labels.</do>
+    <if>
+      <test>
+        Any of needs-info, needs-discussion, ready-to-implement or
+        blocked-externally is missing from the repository's labels.
+      </test>
+      <say>
+        For each missing outcome, propose an existing label that serves
+        it, or creating the label.
+      </say>
+      <converse>
+        <goal>
+          I have approved a label for each of the four outcomes.
+        </goal>
+      </converse>
+      <do>
+        Create any label I approved creating, and use the approved
+        labels for the four outcomes in this session.
+      </do>
+    </if>
+  </routine>
+
+  <routine name="triage-issue">
+    <param name="issue"/>
+    <do>Read the issue and all its comments.</do>
+    <if>
+      <test>
+        The issue is blocked-externally, and the blocking event named in
+        its decision comment has not happened.
+      </test>
+      <say>Say in one line that it is still waiting on that event.</say>
+      <return/>
+    </if>
+    <do>
+      Check the issue's premise, and any earlier decision on it, against
+      current code and real output. Identify what a user would actually
+      do and what the project promises. Establish what the evidence
+      shows about the behaviour and its cause, and what remains
+      unverified. Search open and closed issues and pull requests on the
+      same mechanism, and take related open issues into account.
+    </do>
+    <think>
+      Compose an introduction to the issue: its number, title and what
+      it asks for, explained in a short paragraph for a developer who
+      knows this repository but has not read the issue, then whether its
+      premise holds, in a sentence citing the decisive evidence.
+    </think>
+    <choose>
+      <when>
+        <test>
+          The premise holds, the intended behaviour is settled, and what
+          remains is a choice between concrete changes.
+        </test>
+        <call routine="decide-issue">
+          <with-param name="issue" select="This issue."/>
+        </call>
+      </when>
+      <otherwise>
+        <say>
+          Give me the introduction, then recommend an outcome and the
+          issue's change type in a sentence or two. Recommend closing
+          when the premise doesn't hold or the issue duplicates another,
+          needs-info when facts are missing, or needs-discussion when
+          the issue still needs discussion or design, and say exactly
+          what is missing or undecided.
+        </say>
+        <converse>
+          <goal>We have agreed the outcome.</goal>
+        </converse>
+      </otherwise>
+    </choose>
+    <call routine="record-decision">
+      <with-param name="issue" select="This issue."/>
+    </call>
+  </routine>
+
+  <routine name="decide-issue">
+    <param name="issue"/>
+    <do>
+      Explore how the issue could be addressed. Read the code it touches
+      and the code around it.
+    </do>
+    <think>
+      Generate a handful of candidate approaches, including ones that
+      change the design or remove code rather than add to it.
+    </think>
+    <do>
+      Review each candidate: read the code it would change, judge
+      whether it can be implemented as described and how much complexity
+      it adds or removes, and check it against the coherent coding guide
+      and the repository's principles.
+    </do>
+    <think>
+      Analyse the reviewed candidates and choose three options.
+
+      - **A:** the strongest answer to the issue as it stands.
+      - **B:** the best real alternative, not a default such as doing
+        nothing unless doing nothing is the alternative.
+      - **C:** meet the need at its root or design it out of existence,
+        instead of adding machinery to serve its current shape. Never
+        "none", and never one that leads to the same outcome as A or B.
+    </think>
+    <say>
+      Give me the introduction, then the three options, each in one or
+      two sentences. Recommend one in a sentence or two, with its change
+      type and the outcome it leads to: closed if we don't act,
+      blocked-externally if the work waits on an outside event,
+      otherwise ready-to-implement.
+    </say>
+    <converse>
+      <goal>We have chosen what to do and agreed its outcome.</goal>
+    </converse>
+  </routine>
+
+  <routine name="record-decision">
+    <param name="issue"/>
+    <do>
+      Post one decision comment on the issue: the decision, why, and
+      what you settled with it. For accepted work, give the sites to
+      change, a practical direction rather than a list of unresolved
+      approaches, and meaningful tests. For blocked-externally, name the
+      event and what to do when it happens. Link the existing issue when
+      this one is a duplicate. End with the exact commentFooter from the
+      shared marks as a blockquote.
+    </do>
+    <do>
+      Apply the repository's change type label (bug, enhancement or
+      maintenance). If we decided against the work, close the issue with
+      the reason already recorded. Otherwise replace any outcome label
+      on the open issue with the label for the agreed outcome.
+    </do>
+    <say>
+      Tell me in one line what you posted and the labels applied, with a
+      link to the issue.
+    </say>
+  </routine>
+</prompt>

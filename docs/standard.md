@@ -206,6 +206,8 @@ pre-commit hooks:
   and, where it names one, a heading.
 - `markdownlint-cli2` and Prettier: Markdown follows one set of style rules and
   one layout.
+- `scena-format` and `scena-check`: Scena prompts follow the language's layout
+  and grammar, and the files they reference can be read.
 - `scripts/check_invisible_chars.py`: no text file contains an invisible
   character.
 - `uncoded sync`: the documentation index is current.

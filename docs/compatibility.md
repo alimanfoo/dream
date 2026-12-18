@@ -24,9 +24,9 @@ because something else defines them:
   contract;
 - how the specification skills hand over to each other. Each starts from
   whatever it is given, and any of them can be skipped;
-- the triage outcome labels that `dream:sift` uses, and the line in a
-  repository's `AGENTS.md` that maps them. Sift adapts to whatever labels a
-  repository has;
+- the triage outcome labels that `dream:sift` uses. Sift asks the user which
+  existing labels to use, or whether to create them, when a repository lacks
+  them;
 - the `> written by an agent` footer;
 - a parent issue, its sub-issues and the links that say which blocks which.
   dreamcatcher gives that graph its meaning. The user can write it directly or
@@ -47,7 +47,8 @@ that any of its changes calls for.
 
 ## Agent harnesses
 
-dream runs on Claude Code and Codex. Each skill is one file that both read.
+dream runs on Claude Code and Codex. Both agent harnesses read the same skill
+entry points.
 
 ## dreamcatcher's contract
 

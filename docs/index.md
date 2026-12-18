@@ -29,6 +29,9 @@ Codex: `/dream:smith` or `$dream:smith`.
 Most skills work with GitHub issues and pull requests. For those, install `gh`
 2.94.0 or later and sign in.
 
+To use `/dream:sift`, install Scena 0.15.0 or later for your agent harness. See
+[Scena's installation guide](https://alimanfoo.github.io/scena/guide/#installation).
+
 ## Hand off a task
 
 Give one of these skills a task, and it carries the task to a pull request on
