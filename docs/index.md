@@ -13,24 +13,26 @@ lede:
 
 ## Install
 
-```text title="Claude Code"
-/plugin marketplace add alimanfoo/dream
-/plugin install dream@dream
+```bash title="Claude Code"
+claude plugin marketplace add alimanfoo/marketplace
+claude plugin install dream@alimanfoo
 ```
 
 ```bash title="Codex"
-codex plugin marketplace add alimanfoo/dream
-codex plugin add dream@dream
+codex plugin marketplace add alimanfoo/marketplace
+codex plugin add dream@alimanfoo
+codex plugin add scena@alimanfoo
 ```
+
+Claude Code installs scena, which `/dream:sift` needs, with dream. Codex needs
+it installed separately. If you installed dream as `dream@dream`, first follow
+[Moving from the old marketplaces](https://github.com/alimanfoo/marketplace#moving-from-the-old-marketplaces).
 
 Call a skill by name, with a leading slash under Claude Code and a `$` under
 Codex: `/dream:smith` or `$dream:smith`.
 
 Most skills work with GitHub issues and pull requests. For those, install `gh`
 2.94.0 or later and sign in.
-
-To use `/dream:sift`, install Scena 0.15.0 or later for your agent harness. See
-[Scena's installation guide](https://alimanfoo.github.io/scena/guide/#installation).
 
 ## Hand off a task
 

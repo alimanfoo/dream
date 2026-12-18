@@ -8,10 +8,9 @@ argument-hint: "[issue...]"
 
 # dream:sift
 
-If `scena:play` is unavailable, tell me how to install Scena 0.15.0 or later for
-this harness using
-[Scena's installation guide](https://alimanfoo.github.io/scena/guide/#installation)
-and stop.
+If `scena:play` is unavailable, tell me to install Scena 0.15.0 or later with
+`claude plugin install scena@alimanfoo` under Claude Code or
+`codex plugin add scena@alimanfoo` under Codex, and stop.
 
 Use `scena:play` to play [sift.scena.xml](sift.scena.xml). Resolve the path
 relative to this skill's folder and pass the absolute path. If I supplied issue

@@ -3,27 +3,24 @@
 A release of dream is a commit on main, tagged `v<version>`, whose
 `plugins/dream/.codex-plugin/plugin.json` sets the plugin's `version` and whose
 [changelog](changelog.md) has a section for that version. A GitHub release is
-published from the tag. The plugin entry in main's
-`.claude-plugin/marketplace.json` is a `git-subdir` source whose `sha` names the
-tagged commit of the latest release. Both agent harnesses read the marketplace
-from main and install the commit that the entry names, so the changes merged to
-main after a release reach no user until the entry names a later release.
+published from the tag. Users install dream from the marketplace in
+[`alimanfoo/marketplace`](https://github.com/alimanfoo/marketplace), whose entry
+for dream names the tagged commit of a release by its `sha`. Both agent
+harnesses install the commit that the entry names, so a release reaches no user
+until the entry names it.
 
-A release takes two pull requests, because a commit cannot contain its own hash.
-The release pull request sets the version and adds the changelog section, and
-its merge commit is the commit that is tagged. A second pull request then sets
-the entry's `sha` to that commit.
+A release takes two pull requests: the release pull request in dream, which sets
+the version and adds the changelog section and whose merge commit is the commit
+that is tagged, and then one in `alimanfoo/marketplace` that sets dream's `sha`
+to that commit.
 
 A coding agent runs each release in a harness session with the user, when the
 user asks for one. dreamcatcher does not run releases. The agent performs every
-step in order, including the tag, the GitHub release and the second pull
-request, which follow the merge of the first.
+step in order, including the tag, the GitHub release and the marketplace pull
+request, which follow the merge of the release pull request.
 
 The last release is the one with the highest `v<version>` tag, and the steps
-compare main against that tag. The first release has no earlier tag. It skips
-those comparisons, its changelog section says that it is the first release made
-by this process, and its second pull request replaces the entry's relative-path
-source with the `git-subdir` source that step 8 pins.
+compare main against that tag.
 
 The release pull request's branch starts from the current main, and every step
 before the merge in step 7 that changes the repository commits to it.
@@ -51,14 +48,11 @@ diff <(git grep -h '^name:' v<last> -- 'plugins/dream/skills/*/SKILL.md' | sort)
      <(git grep -h '^name:' HEAD -- 'plugins/dream/skills/*/SKILL.md' | sort)
 ```
 
-The plugin's name, the marketplace's name and repository, the version of
-dreamcatcher's agent contract and the agent harnesses are in these files. The
-entry's `sha` in `.claude-plugin/marketplace.json` changes at every release, and
-that change is not a change to the interface.
+The plugin's name, the version of dreamcatcher's agent contract and the agent
+harnesses are in these files:
 
 ```bash
-git diff v<last> HEAD -- plugins/dream/.codex-plugin/plugin.json \
-  .claude-plugin/marketplace.json docs/compatibility.md
+git diff v<last> HEAD -- plugins/dream/.codex-plugin/plugin.json docs/compatibility.md
 ```
 
 ## 2. Run the consistency review
@@ -128,11 +122,12 @@ Open the release pull request and merge it with a merge commit. Tag that merge
 commit `v<version>`, push the tag, and publish a GitHub release from the tag,
 with the changelog section as its notes.
 
-## 8. Pin the marketplace entry
+## 8. Pin the release in the marketplace
 
-Open a pull request whose only change sets the `sha` of the plugin entry in
-`.claude-plugin/marketplace.json` to the full 40-character hash of the tagged
-commit, which `git rev-parse 'v<version>^{commit}'` prints, and merge it. Until
-it merges, the entry names the last release, and no user receives the new one.
-Once it merges, Codex installs the release at a user's next session, and Claude
-Code installs it when the plugin is next updated.
+Clone `alimanfoo/marketplace` into a temporary directory, and from there open a
+pull request that pins the release, as its README's
+[Pinning a release](https://github.com/alimanfoo/marketplace#pinning-a-release)
+describes. Merge it when its checks pass. Until it merges, the entry names the
+last release, and no user receives the new one. Once it merges, Codex installs
+the release at a user's next session, and Claude Code installs it when the
+plugin is next updated.
