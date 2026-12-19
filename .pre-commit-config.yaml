@@ -20,7 +20,7 @@ repos:
         exclude: &markdown_non_source (^CLAUDE\.md$|^\.(claude|agents)/skills/uncoded-)
 
   - repo: https://github.com/alimanfoo/scena
-    rev: v0.15.0
+    rev: v0.16.0
     hooks:
       - id: scena-format
       - id: scena-check

@@ -8,7 +8,7 @@ argument-hint: "[issue...]"
 
 # dream:sift
 
-If `scena:play` is unavailable, tell me to install Scena 0.15.0 or later with
+If `scena:play` is unavailable, tell me to install Scena 0.16.0 or later with
 `claude plugin install scena@alimanfoo` under Claude Code or
 `codex plugin add scena@alimanfoo` under Codex, and stop.
 
