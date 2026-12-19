@@ -45,7 +45,7 @@ nav:
       - compatibility.md
       - changelog.md
   - Development:
-      - concepts.md
+      - semantics.md
       - stories.md
       - standard.md
       - measurement.md

@@ -431,8 +431,8 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   loop's list with `find plugins/dream -type f`, so that a file added since the
   last measurement joins it.
 
-- **One vocabulary.** Search for each retired term on the concepts page's
-  "Replaces:" lines, then read each hit. "design", "plan" and "task" have other
+- **One vocabulary.** Search for each retired term under "Replaced words" on the
+  semantics page, then read each hit. "design", "plan" and "task" have other
   senses, so search for them as whole words and judge each line. The third
   search finds a multi-word term split across a line break:
 
@@ -485,7 +485,7 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   the plugin. For the version, run the skill-name comparison and the diff of the
   interface's files from step 1 of the checklist.
 
-- **Few concepts.** Count the entries under "Definitions" on the concepts page,
+- **Few concepts.** Count the entries under "Definitions" on the semantics page,
   and list the commits that changed it since the last release:
 
   ```bash

@@ -13,8 +13,8 @@ an application that allows coding agents to be steered via GitHub.
 This page records what dream is meant to do, for the people and agents who
 change it. Each story gives the user's goal, then the steps in order, each
 saying who acts, then what the user has at the end. The stories use the words
-that [dream's concepts page](concepts.md) and
-[dreamcatcher's concepts page](https://alimanfoo.github.io/dreamcatcher/concepts/)
+that [dream's semantics page](semantics.md) and
+[dreamcatcher's semantics page](https://alimanfoo.github.io/dreamcatcher/semantics/)
 define, without defining them again.
 
 ## Decide what to build
