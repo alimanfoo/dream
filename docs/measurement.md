@@ -4,42 +4,41 @@ This page holds the latest measurement of dream against
 [the standard](standard.md). Step 3 of [the release checklist](releasing.md)
 replaces it before each release. Earlier measurements are in Git history.
 
-Measured on 2026-12-18 for the 48.3.0 release. The plugin and the documentation
-were read on the release branch, which starts from `781b065d`, and whose working
+Measured on 2026-12-19 for the 48.3.1 release. The plugin and the documentation
+were read on the release branch, which starts from `f2f38e31`, and whose working
 tree differs from that commit only in the version in the manifest and the new
 changelog section, which step 6 set while this measurement was taken. True
-documents records what this reading found at `781b065d`; the release's
+documents records what this reading found at `f2f38e31`; the release's
 consistency review found nothing to fix. Each measure is compared with the
-measurement for the last release, 48.2.0, tagged `v48.2.0`, whose figures are
-given in brackets. 48.3.0 is a minor release, because one pull request changes
-what `dream:sift` does: it tells the user the command that installs scena. The
-same pull request removes the marketplace and the install ID from the interface,
-which the compatibility page no longer counts as part of it.
+measurement for the last release, 48.3.0, tagged `v48.3.0`, whose figures are
+given in brackets. 48.3.1 is a patch release: its one pull request moves
+`dream:sift`'s prompt to Scena 0.16.0, which renames the `goal` of a `converse`
+to `until`, without changing what sift does.
 
 ## Results
 
-| Criterion             | Measured                                                                                                         | Status  |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------- | ------- |
-| Single responsibility | 0 of 27 files without a one-sentence purpose (0 of 27)                                                           | met     |
-| No orphaned files     | 0 unreferenced files; every shared file has at least 2 referring skills (at least 2)                             | met     |
-| One fact, one home    | 36 rules or facts stated in more than one file (36)                                                              | not met |
-| Size                  | 4,204 lines in the plugin (4,201), a change of +3                                                                | no bar  |
-| One vocabulary        | 0 uses in the plugin, 0 in the documentation, 0 open issues use retired terms (0, 0, 0)                          | met     |
-| True documents        | 0 statements that the plugin contradicts, at `781b065d` (0)                                                      | met     |
-| Docs by purpose       | 0 misplaced pages, 0 links to a Development page (0, 0)                                                          | met     |
-| Versioned contract    | The compatibility page states all three; 48.3.0 is a minor release, as a change to what one skill does calls for | met     |
-| Machine-checked rules | 0 rules missed twice by review that a small check could enforce (0)                                              | met     |
-| No suppressions       | 0 markers (0)                                                                                                    | met     |
-| Current tracker       | 0 of 12 open issues out of date (0 of 12)                                                                        | met     |
-| Reviewed changes      | 2 of 2 pull requests answer every definition-of-done question (2 of 2)                                           | met     |
-| Rules not cases       | 1 special case not on the ledger; 0 ledger entries with an internal cause (1; 0)                                 | not met |
-| Few concepts          | 0 concepts added since 48.2.0 (0)                                                                                | met     |
-| Symmetry              | 10 unshared or unmatched steps across the three pairs (10)                                                       | not met |
+| Criterion             | Measured                                                                                                  | Status  |
+| --------------------- | --------------------------------------------------------------------------------------------------------- | ------- |
+| Single responsibility | 0 of 27 files without a one-sentence purpose (0 of 27)                                                    | met     |
+| No orphaned files     | 0 unreferenced files; every shared file has at least 2 referring skills (at least 2)                      | met     |
+| One fact, one home    | 36 rules or facts stated in more than one file (36)                                                       | not met |
+| Size                  | 4,204 lines in the plugin (4,204), a change of 0                                                          | no bar  |
+| One vocabulary        | 0 uses in the plugin, 0 in the documentation, 0 open issues use retired terms (0, 0, 0)                   | met     |
+| True documents        | 0 statements that the plugin contradicts, at `f2f38e31` (0)                                               | met     |
+| Docs by purpose       | 0 misplaced pages, 0 links to a Development page (0, 0)                                                   | met     |
+| Versioned contract    | The compatibility page states all three; 48.3.1 is a patch release, as a rewording of one skill calls for | met     |
+| Machine-checked rules | 0 rules missed twice by review that a small check could enforce (0)                                       | met     |
+| No suppressions       | 0 markers (0)                                                                                             | met     |
+| Current tracker       | 0 of 12 open issues out of date (0 of 12)                                                                 | met     |
+| Reviewed changes      | 1 of 1 pull request answers every definition-of-done question (2 of 2)                                    | met     |
+| Rules not cases       | 1 special case not on the ledger; 0 ledger entries with an internal cause (1; 0)                          | not met |
+| Few concepts          | 0 concepts added since 48.3.0 (0)                                                                         | met     |
+| Symmetry              | 10 unshared or unmatched steps across the three pairs (10)                                                | not met |
 
 ## Shortfalls
 
 Each shortfall is filed as an issue unless an open issue already covers it. The
-three are those of 48.2.0, with the same counts and the same issues.
+three are those of 48.3.0, with the same counts and the same issues.
 
 1. **One fact, one home.** 36 rules or facts are stated in more than one skill,
    subagent file or shared file. The list is under
@@ -74,33 +73,31 @@ three are those of 48.2.0, with the same counts and the same issues.
 
 ### Single responsibility and Size
 
-`git diff --stat v48.2.0 781b065d -- plugins/dream` shows that one pull request,
-pull request #1147, changed the plugin, in four files. It added
-`"dependencies": ["scena"]` to the manifest; added one sentence on plugin
-dependencies to the Plugins section of `claude-code.md` and one to that of
-`codex.md`; and made `dream:sift`'s launcher name the command that installs
-scena under each agent harness, in place of a link to Scena's installation
-guide. Each changed file was read whole, and keeps its purpose. Every other file
-is unchanged since `v48.2.0`, and its 48.2.0 finding was confirmed and carried
+`git diff --stat v48.3.0 f2f38e31 -- plugins/dream` shows that one pull request,
+pull request #1150, changed the plugin, in the two files of `dream:sift`. It
+renamed the `goal` of each of the prompt's three `converse` elements to `until`,
+and raised the minimum Scena version that the launcher names from 0.15.0 to
+0.16.0. Both files were read whole, and keep their purpose. Every other file is
+unchanged since `v48.3.0`, and its 48.3.0 finding was confirmed and carried
 forward. `dream:big` is long, but it is one procedure.
 
-The change is from the same commands run on a copy of the plugin at `v48.2.0`,
-which reproduce that measurement's 4,201 lines.
-`git diff --shortstat v48.2.0 781b065d -- plugins/dream` reports 4 files
-changed, 9 insertions and 6 deletions, a net change of +3. The version that step
+The change is from the same commands run on a copy of the plugin at `v48.3.0`,
+which reproduce that measurement's 4,204 lines.
+`git diff --shortstat v48.3.0 f2f38e31 -- plugins/dream` reports 2 files
+changed, 5 insertions and 5 deletions, a net change of 0. The version that step
 6 sets in the manifest changes one line in place, so it does not change the
 count.
 
 | File                                | Lines | Change | Purpose                                                                                                               |
 | ----------------------------------- | ----: | -----: | --------------------------------------------------------------------------------------------------------------------- |
-| `skills/agent-mechanics/` (3 files) |   989 |     +3 | Explains how a coding agent works under Claude Code and Codex.                                                        |
+| `skills/agent-mechanics/` (3 files) |   989 |      0 | Explains how a coding agent works under Claude Code and Codex.                                                        |
 | `coherent-coding.md`                |   359 |      0 | States the coherent coding guide.                                                                                     |
 | `skills/weave/`                     |   326 |      0 | Works out a solution with the user in design models, and writes a design specification.                               |
 | `skills/big/`                       |   319 |      0 | Leads a dreamcatcher campaign, from its sub-issues' pull requests to the user's merge of the campaign's pull request. |
 | `skills/spark/`                     |   286 |      0 | Talks an idea through with the user and writes a requirements specification.                                          |
 | `skills/trace/`                     |   259 |      0 | Tours the code relevant to a change with the user, and writes a checked reading guide.                                |
 | `skills/quest/`                     |   256 |      0 | Breaks a design specification into a roadmap of stages, and its sub-issues.                                           |
-| `skills/sift/` (2 files)            |   219 |     -1 | Triages issues with the user, one decision at a time.                                                                 |
+| `skills/sift/` (2 files)            |   219 |      0 | Triages issues with the user, one decision at a time.                                                                 |
 | `assignment-boot.md`                |   172 |      0 | States the boot sequence that `dream:smith` and `dream:less` run before their own work.                               |
 | `skills/plan/`                      |   116 |      0 | Writes an implementation plan.                                                                                        |
 | `agents/precedent-reviewer.md`      |   102 |      0 | Reviews a change against the user's past review comments.                                                             |
@@ -116,16 +113,16 @@ count.
 | `subagent-waiting.md`               |    26 |      0 | Says how to wait for launched subagents under each agent harness.                                                     |
 | `skills/coherent-coding/`           |    25 |      0 | Loads the coherent coding guide.                                                                                      |
 | `collect.md`                        |    19 |      0 | Says how to file and list the issues for work left out of scope, once the pull request merges.                        |
-| `.codex-plugin/plugin.json`         |    18 |     +1 | The manifest. `.claude-plugin/plugin.json` is a symlink to it and is not counted twice.                               |
+| `.codex-plugin/plugin.json`         |    18 |      0 | The manifest. `.claude-plugin/plugin.json` is a symlink to it and is not counted twice.                               |
 | `github-text.md`                    |    15 |      0 | Says how to lay out text that GitHub renders, and how to pass it to `gh`.                                             |
 | `branch-bases.md`                   |    11 |      0 | Says how to find the default branch and the review base.                                                              |
 | `agent-written-marks.json`          |     7 |      0 | Holds the comment footer and the commit trailers.                                                                     |
-| **Plugin total**                    | 4,204 |     +3 |                                                                                                                       |
+| **Plugin total**                    | 4,204 |      0 |                                                                                                                       |
 
 ### No orphaned files
 
-The plugin holds the same 30 files as at 48.2.0, and the referrers are as at
-48.2.0: #1147 added and removed no reference. Counting only skills and subagent
+The plugin holds the same 30 files as at 48.3.0, and the referrers are as at
+48.3.0: #1150 added and removed no reference. Counting only skills and subagent
 files, `agent-written-marks.json` is referenced from 6 skills, `branch-bases.md`
 from 4, `coherent-coding.md` from 5, `github-text.md` from 7,
 `specification-files.md` from 4, `subagent-waiting.md` from 7,
@@ -149,10 +146,9 @@ shared file, such as sift's `<rule from="../../github-text.md"/>`, is a
 reference. The closing "Use only when explicitly invoked." in every skill's
 description is frontmatter that each skill needs for itself, and is not counted.
 
-The groups are carried forward from 48.2.0, since #1147's text states nothing
-that another file of the plugin states. The install commands in sift's launcher
-appear nowhere else in the plugin. The guide to agent mechanics states plugin
-dependencies once for each agent harness, in the file for that harness.
+The groups are carried forward from 48.3.0, since #1150's text states nothing
+that another file of the plugin states. The minimum Scena version appears only
+in sift's launcher.
 
 The 36:
 
@@ -181,7 +177,7 @@ The 36:
   is no clean match. `collect.md` states it again, because `dream:big`, which
   also follows `collect.md`, does not run the boot sequence. Issue #1142 covers
   it.
-- **The review skills, 6.** As at 48.2.0, since none of the files has changed:
+- **The review skills, 6.** As at 48.3.0, since none of the files has changed:
   the default target, Read the diff, keeping only the findings the code
   confirms, and Rank and output, in `dream:code-review`,
   `dream:coherence-review` and `dream:precedent-review`; how to launch a
@@ -204,7 +200,7 @@ The 36:
   request and the sub-issues' pull requests". "Turn output" in
   `assignment-boot.md` keeps it to usually one sentence per turn because the
   user interacts via GitHub. Issue #1144 covers it.
-- **The skills in the user's voice, 13.** As at 48.2.0, since `dream:spark`,
+- **The skills in the user's voice, 13.** As at 48.3.0, since `dream:spark`,
   `dream:trace`, `dream:weave` and `dream:quest` are unchanged: one thing per
   turn, with no recap; how to sound like a person; no flattery; how to start
   from the seed; reading the documentation that governs the code, and checking
@@ -231,7 +227,7 @@ The 36:
   each write their draft to a temporary file outside the repo. Issue #1143
   covers it.
 
-As at 48.2.0, the rule to ask the user on GitHub rather than in the session, in
+As at 48.3.0, the rule to ask the user on GitHub rather than in the session, in
 `assignment-boot.md`'s "Autonomy" and `dream:big`'s "Write to the user", is not
 counted.
 
@@ -240,7 +236,7 @@ counted.
 The searches under [Method](#method) find no retired term that names its concept
 in the plugin, the documentation or the 12 open issues. A search for the
 multi-word terms split across a line break finds none outside the changelog.
-Pull request #1147 adds no hit.
+Pull request #1150 adds no hit.
 
 The remaining hits are other senses: "brief" as an adjective or a verb, in
 `dream:precedent-review`, `dream:scout`, `dream:coherent-coding`,
@@ -263,35 +259,24 @@ The pointer comments that the 48.2.0 release posted on three issues add no hit.
 ### True documents
 
 Every statement of the concepts page, the stories, the standard, the
-compatibility page, the home page and `AGENTS.md` that concerns installing
-dream, scena, the marketplace or the release was read against the plugin and the
-release checklist at `781b065d`, and the rest of each document, unchanged since
-`v48.2.0`, was confirmed against the changed files. None is contradicted. #1147
-changed the compatibility page's interface, its Major rule and its Agent
-harnesses section, the home page's install commands, the standard's line for
-`claude plugin validate`, and `AGENTS.md`'s "Releases and the manifest". Each
-agrees with the plugin:
+compatibility page, the home page and `AGENTS.md` that concerns `dream:sift` or
+scena was read against the plugin at `f2f38e31`, and the rest of each document,
+unchanged since `v48.3.0`, was confirmed against the changed files. None is
+contradicted. #1150 changed none of these documents, and they agree with it:
 
-- The home page and the compatibility page say that Claude Code installs scena
-  with dream, which the manifest's `dependencies` declares, and that under Codex
-  scena is a separate install, as `codex.md` says. The home page's Codex block
-  installs `scena@alimanfoo`.
+- The compatibility page and the home page say that `dream:sift` needs scena,
+  and name no version of it, so the launcher's new minimum does not contradict
+  them.
 - Step 1 of sift's story, "If a required plugin is unavailable, the agent gives
-  installation instructions and stops", agrees with the launcher, which now
-  names the command.
-- The standard's `claude plugin validate` checks the plugin manifest only, as
-  the remaining hook does, since the marketplace manifest and its hook are gone.
-- The compatibility page names no marketplace in the interface, and the release
-  checklist's step 1 no longer compares one.
+  installation instructions and stops", agrees with the launcher, whose install
+  commands are unchanged, as is the ledger's entry for them.
 
-One statement was weighed and not counted: the home page's "`dreamcatcher init`
-installs this plugin". dreamcatcher's released `init` still adds the marketplace
-in `alimanfoo/dream`, which no longer exists, until dreamcatcher's move to
-`alimanfoo/marketplace` is released. The plugin does not contradict the
-statement; dreamcatcher's release does, and its own change fixes it.
+The home page's "`dreamcatcher init` installs this plugin", weighed and not
+counted at 48.3.0, now holds without qualification: dreamcatcher 11.2.0 installs
+dream and scena from `alimanfoo/marketplace`.
 
 These statements, weighed and not counted at earlier releases, still stand as
-judged, since #1147 changed nothing they concern:
+judged, since #1150 changed nothing they concern:
 
 - Step 6 of sift's story says that the agent can propose splitting an issue that
   holds more than one decision. The prompt does not mention splitting, but
@@ -311,64 +296,54 @@ of smith's steps.
 
 ### Docs by purpose
 
-The navigation in `mkdocs.yml`, the README and `overrides/home.html` are
-unchanged since 48.2.0. The home page now links to the README of
-`alimanfoo/marketplace`, an external page, in place of Scena's installation
-guide. The compatibility page gained a link to the home page's install commands.
-The changelog gained only the 48.3.0 section in the release's working tree,
-which links to the marketplace's repository and README, the home page, the
-compatibility page and a pull request. No page links to a Development page.
+The navigation in `mkdocs.yml`, the README, the home page and
+`overrides/home.html` are unchanged since 48.3.0. The changelog gained only the
+48.3.1 section in the release's working tree, which links to a pull request and
+to Scena's changelog. No page links to a Development page.
 
 ### Versioned contract
 
 The compatibility page states the interface under "The interface", the rules for
 a major, minor and patch release under "Versions", and version 2 of
 dreamcatcher's agent contract under "dreamcatcher's contract". The comparison of
-skill names from step 1 of the checklist prints nothing. The manifest differs
-from `v48.2.0` only in the new `dependencies`. #1147 took the marketplace and
-the install ID out of the interface and out of the Major rule, and lists them
-among what `alimanfoo/marketplace` defines. It also changes what `dream:sift`
-does, which tells the user the command that installs scena, and "Versions" makes
-that a minor change. Its Names kept answer lists the marketplace and the install
-ID that leave the interface, and the changelog section lists them. 48.2.0 to
-48.3.0 is a minor increment.
+skill names from step 1 of the checklist prints nothing, and the manifest and
+the compatibility page are unchanged since `v48.3.0`, apart from the version
+that step 6 sets. #1150 renames an element in `dream:sift`'s prompt to follow
+Scena 0.16.0, and raises the minimum Scena version its launcher names. What sift
+does is unchanged, and "Versions" makes a rewording of a skill without a change
+to what it does a patch. The interface does not include the version of scena
+that a skill needs. 48.3.0 to 48.3.1 is a patch increment.
 
 ### Machine-checked rules
 
 The hooks in `.pre-commit-config.yaml` are those the standard lists, plus
-`zizmor`, which covers the workflows. Since 48.2.0, #1147 removed the
-`claude-marketplace-validate` hook with the marketplace manifest, and changed
-the standard's list to match. Among the pull requests since 48.2.0, no rule was
+`zizmor`, which covers the workflows. Since 48.3.0, #1150 moved the scena hooks
+from `v0.15.0` to `v0.16.0`. Among the pull requests since 48.3.0, no rule was
 missed by review more than once.
 
 ### Current tracker
 
 The issue sweep read all 12 open issues with their comments, the same issues as
-at 48.2.0. None uses a term that a "Replaces:" line on the concepts page retires
+at 48.3.0. None uses a term that a "Replaces:" line on the concepts page retires
 for the concept it names. None asks only for work already done, concerns a skill
-the plugin no longer has, or asks for behaviour a story excludes. None concerns
-the marketplace or how dream installs.
+the plugin no longer has, or asks for behaviour a story excludes. None mentions
+the `goal` element or a version of Scena.
 
 ### Reviewed changes
 
-The window is the pull requests merged since `v48.2.0`, in order of merge: pull
-requests #1146 and #1147. No commit reached main without a merge. Each says what
-it changes and why, links what it relates to, #1145 for #1146 and the roadmap,
-design and spike in `alimanfoo/marketplace` for #1147, and answers all eleven
-definition-of-done questions by title under a "Definition of done" heading, each
-with its evidence. Each Line count answer matches the merged change: nothing
-under `plugins/dream` for #1146, and 4 files changed, 9 insertions and 6
-deletions for #1147.
+The window is the pull requests merged since `v48.3.0`: pull request #1150. No
+commit reached main without a merge. It says what it changes and why, links
+issue #1149, and answers all eleven definition-of-done questions by title under
+a "Definition of done" heading, each with its evidence. Its Line count answer, 5
+insertions and 5 deletions, matches the merged change.
 
 ### Rules not cases
 
-The ledger has 4 entries, one more than at 48.2.0: #1147 added `dream:sift`'s
-launcher, which names a different command to install scena under each agent
-harness, caused by each agent harness having its own command to install a
-plugin. Each entry is caused by a difference between the agent harnesses, and
-each still matches the plugin. The guide to agent mechanics is not searched for
-special cases, because the agent harnesses are its subject. One special case
-elsewhere in the plugin is not on the ledger:
+The ledger has 4 entries, as at 48.3.0. Each entry is caused by a difference
+between the agent harnesses, and each still matches the plugin: #1150 left the
+install commands in sift's launcher unchanged. The guide to agent mechanics is
+not searched for special cases, because the agent harnesses are its subject. One
+special case elsewhere in the plugin is not on the ledger:
 
 - `assignment-boot.md`, which `dream:smith` and `dream:less` share, and
   `dream:spark`, `dream:trace`, `dream:weave` and `dream:quest` name
@@ -377,13 +352,13 @@ elsewhere in the plugin is not on the ledger:
 
 ### Few concepts
 
-The concepts page has 27 entries, and no commit has changed it since `v48.2.0`.
+The concepts page has 27 entries, and no commit has changed it since `v48.3.0`.
 No concept was added.
 
 ### Symmetry
 
 `dream:smith`, `dream:less`, `dream:code-review`, `dream:coherence-review` and
-the shared files are unchanged since `v48.2.0`, so the findings for the first
+the shared files are unchanged since `v48.3.0`, so the findings for the first
 two pairs are carried forward:
 
 - **`dream:smith` and `dream:less`.** Five steps do the same thing in both and
@@ -396,10 +371,8 @@ two pairs are carried forward:
 - **The two agent harnesses.** Each launch step and `subagent-waiting.md` give
   both agent harnesses corresponding instructions, and `dream:big`'s commit
   trailer reads the value for either harness. Sift's launcher gives the install
-  command for each agent harness in one sentence. #1147 added one sentence on
-  plugin dependencies under Plugins in each of `claude-code.md` and `codex.md`,
-  and each still adds to a heading of `SKILL.md` only what is specific to its
-  agent harness.
+  command for each agent harness in one sentence. #1150 changed no text that
+  applies under one agent harness.
 
 ## Method
 

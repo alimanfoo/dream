@@ -5,6 +5,15 @@ for a user, and each name in dream's interface that it renamed or removed. A
 release's version follows the rules in [Versions](compatibility.md#versions) on
 the compatibility page.
 
+## 48.3.1 (2026-12-19)
+
+`dream:sift` needs Scena 0.16.0 or later. Its prompt uses Scena 0.16.0's `until`
+element of a `converse`, which replaces `goal`, and its triage is unchanged.
+Claude Code installs the new scena with dream. Under Codex, update scena when
+you update dream. See
+[Scena's changelog](https://github.com/alimanfoo/scena/releases/tag/v0.16.0).
+([#1150](https://github.com/alimanfoo/dream/pull/1150))
+
 ## 48.3.0 (2026-12-18)
 
 dream moves to the alimanfoo marketplace, in
