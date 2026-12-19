@@ -3,7 +3,7 @@
 This page defines the engineering standards that dream adheres to. It sets out
 the criteria the project is held to, how each is measured, and what enforces it.
 It is one of three enduring documents. The other two are
-[the concepts page](concepts.md), which defines the terms for dream's domain,
+[the semantics page](semantics.md), which defines the terms for dream's domain,
 and [the stories](stories.md), which specify dream's intended behaviour as
 scenarios. Each story gives the user's goal, the steps that the user and the
 agents take, and the outcome. The page is adapted from
@@ -125,8 +125,9 @@ and at every release.
 
 #### One vocabulary
 
-Each concept defined on [the concepts page](concepts.md) is referred to by the
-term defined there, and never by a term that its "Replaces:" line retires.
+Each concept defined on [the semantics page](semantics.md) is referred to by the
+term defined there, and never by a term that it retires under
+[Replaced words](semantics.md#replaced-words).
 
 - Measure: the number of places in the plugin, the documentation and the open
   issues that use a retired term for the concept it names.
@@ -271,15 +272,15 @@ is its external cause.
 
 #### Few concepts
 
-The concepts page defines no concept that a combination of its existing concepts
-can express.
+The semantics page defines no concept that a combination of its existing
+concepts can express.
 
-- Measure: the number of concepts added to the concepts page without a
+- Measure: the number of concepts added to the semantics page without a
   specification showing that no combination of the existing concepts expresses
   them.
 - Bar: zero. Removing a concept needs no justification.
 - Check: review, through the definition of done's
-  [Concepts' words](#definition-of-done) question. The specification is itself
+  [Defined words](#definition-of-done) question. The specification is itself
   committed in a pull request, so review reads the justification with the
   change.
 
@@ -294,7 +295,7 @@ instructions for the two agent harnesses, Claude Code and Codex.
 - Measure: the number of steps that one member of a pair has and the other
   lacks, plus the number of steps that do the same thing in both members but are
   written out in each rather than shared.
-- Bar: zero, except where the concepts page or the stories state the difference
+- Bar: zero, except where the semantics page or the stories state the difference
   between the two members.
 - Check: review, comparing each pair step by step, starting from their headings
   in the documentation index.
@@ -311,9 +312,9 @@ questions, or can give the reason a question does not apply.
 3. **Files justified.** Does every file it adds or changes meet
    [Single responsibility](#single-responsibility), and every file it adds meet
    [No orphaned files](#no-orphaned-files)?
-4. **Concepts' words.** Is every domain term it introduces defined on the
-   concepts page, or added to it in the same pull request, and does it avoid
-   every term the concepts page retires?
+4. **Defined words.** Is every domain term it introduces defined on the
+   semantics page, or added to it in the same pull request, and does it avoid
+   every term the semantics page retires?
 5. **Documents still true.** Does every document that
    [True documents](#true-documents) covers still agree with the plugin?
 6. **Every copy changed.** Does it change every other place that states a fact

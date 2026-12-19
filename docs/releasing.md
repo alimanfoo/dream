@@ -86,8 +86,8 @@ The issue sweep brings the open issues to the bar of
 [Current tracker](standard.md#current-tracker). It changes issues on GitHub, not
 the release branch.
 
-Search the open issues for each term that a "Replaces:" line on
-[the concepts page](concepts.md) retires, such as "host". A retired term is a
+Search the open issues for each term that "Replaced words" on
+[the semantics page](semantics.md) retires, such as "host". A retired term is a
 finding only where it names the concept whose entry retires it. Edit each issue
 that uses one so that it uses the concept's term. Close each issue that asks for
 work already done on main, concerns a skill the plugin no longer has, or asks

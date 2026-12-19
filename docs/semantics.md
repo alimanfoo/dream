@@ -1,12 +1,19 @@
-# Concepts
+# Semantics
 
-This page names the things dream deals with and says what the words mean. It
-defines the domain that dream works in, not dream itself.
+This page sets out dream's common language: the terms for the software, its
+purpose and the domain it is used in, and what each term means. Everything else
+builds on it. The code, the documentation, the skills, the specifications and
+the issues use its terms with its meanings. A change that needs a new term, or a
+new meaning for one, updates this page in the same pull request. Where anything
+else disagrees with this page, it is wrong and is corrected to match.
 
-Each entry uses only words defined before it. An entry ends with the words that
-its concept replaces, where it replaces any, in a line that begins "Replaces:".
-A replaced word is not used for its concept in the skills, the documents or the
-issues.
+Each term has its own entry, which uses only terms defined before it.
+[Replaced words](#replaced-words), at the end of the page, lists the words that
+each term replaces. A replaced word is not used for its term's concept.
+
+This page names the things dream deals with and says what the words mean. Most
+of them belong to the domain that dream works in: agent harnesses, skills,
+issues, pull requests and specifications.
 
 ## Definitions
 
@@ -17,8 +24,6 @@ on software. Each time it calls the model, the model's output can ask for a
 tool, such as reading a file, running a command or editing code. The agent
 harness runs the tool and calls the model again. Claude Code and Codex are agent
 harnesses.
-
-Replaces: "host".
 
 ### Coding agent
 
@@ -77,8 +82,6 @@ A **subagent file** is a Markdown file that defines a kind of subagent. Its
 frontmatter holds a name and a description, and its body holds the instructions
 the subagent starts from.
 
-Replaces: "agent prompt", "named agent".
-
 ### Plugin
 
 A **plugin** is a directory of components, such as skills, subagent files and
@@ -102,8 +105,6 @@ A **sub-issue** is an issue that GitHub links beneath another issue, its
 **parent issue**. A parent issue can have many sub-issues, and a sub-issue can
 be a parent issue in turn.
 
-Replaces: "child", "child issue".
-
 ### Pull request
 
 A **pull request** is a GitHub pull request on the repository: a proposal to
@@ -121,8 +122,6 @@ would merge into.
 An **implementation plan** is an ordered list of **implementation steps** that
 delivers a change in one pull request. Each implementation step is one idea and
 one commit.
-
-Replaces: "task", for an implementation step.
 
 ### Review and finding
 
@@ -145,15 +144,11 @@ a piece of work before it is built. For example, a requirements specification, a
 reading guide, a design specification or a roadmap. The specifications for one
 piece of work are kept together in a **specification folder**.
 
-Replaces: "spec", for a specification.
-
 ### Requirements specification
 
 A **requirements specification** describes what the user wants and why, without
 a solution. It records the motivation, the stories of how the user sees things
 working, the constraints a solution must work within, and what is still open.
-
-Replaces: "requirements brief", "brief".
 
 ### Reading guide
 
@@ -172,16 +167,12 @@ It may also say which parts of the existing software the solution changes or
 removes, which alternatives were rejected and why, and which questions remain
 open.
 
-Replaces: "design", for a design specification.
-
 ### Roadmap and stage
 
 A **roadmap** is a specification that breaks a piece of work too large for one
 pull request into ordered **stages**, each delivered by one pull request. It
 describes what each stage will deliver, how to tell it is done, what it leaves
 for later, and which earlier stages it needs.
-
-Replaces: "plan" and "campaign plan", for a roadmap.
 
 ### Issue triage and triage outcome
 
@@ -196,8 +187,6 @@ adds a capability that doesn't exist yet. **Maintenance** improves coherence,
 naming or structure, without changing behaviour. A **bug fix** repairs incorrect
 behaviour.
 
-Replaces: "issue type", "session type", "category".
-
 ### dreamcatcher
 
 **dreamcatcher** is a program that dispatches coding agents to work autonomously
@@ -206,5 +195,26 @@ dream's skills are designed to be compatible with it, so dreamcatcher can use
 them to drive and direct that work. Words for what dreamcatcher does, such as
 dispatch label, dispatch route, agent assignment, issue conversation, campaign
 and agent round, mean what
-[dreamcatcher's concepts page](https://alimanfoo.github.io/dreamcatcher/concepts/)
+[dreamcatcher's semantics page](https://alimanfoo.github.io/dreamcatcher/semantics/)
 says they mean.
+
+## Replaced words
+
+Each item names a term and the words it replaces.
+
+- This page: "concepts page".
+- [Agent harness](#agent-harness): "host".
+- [Subagent file](#subagent-file): "agent prompt", "named agent".
+- [Sub-issue and parent issue](#sub-issue-and-parent-issue): "child", "child
+  issue".
+- [Implementation plan and implementation step](#implementation-plan-and-implementation-step):
+  "task", for an implementation step.
+- [Specification and specification folder](#specification-and-specification-folder):
+  "spec", for a specification.
+- [Requirements specification](#requirements-specification): "requirements
+  brief", "brief".
+- [Design specification](#design-specification): "design", for a design
+  specification.
+- [Roadmap and stage](#roadmap-and-stage): "plan" and "campaign plan", for a
+  roadmap.
+- [Change type](#change-type): "issue type", "session type", "category".

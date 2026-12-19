@@ -17,7 +17,7 @@ Please do not edit code unless I ask you to, or you are preparing a release.
 
 Run `uv run uncoded sync`, then read each of these in full:
 
-- `docs/concepts.md`
+- `docs/semantics.md`
 - `docs/stories.md`
 - `docs/standard.md`
 - `docs/compatibility.md`

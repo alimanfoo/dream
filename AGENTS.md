@@ -29,7 +29,7 @@ Three documents define dream's vocabulary, its intended behaviour and its
 quality criteria. Read them before you work. A pull request that changes
 behaviour one of them describes updates that document too.
 
-- [`docs/concepts.md`](docs/concepts.md): the vocabulary.
+- [`docs/semantics.md`](docs/semantics.md): the vocabulary.
 - [`docs/stories.md`](docs/stories.md): the intended behaviour.
 - [`docs/standard.md`](docs/standard.md): the quality criteria and the
   definition of done.
