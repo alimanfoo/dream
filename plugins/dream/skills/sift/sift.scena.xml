@@ -73,9 +73,9 @@
         it, or creating the label.
       </say>
       <converse>
-        <goal>
+        <until>
           I have approved a label for each of the four outcomes.
-        </goal>
+        </until>
       </converse>
       <do>
         Create any label I approved creating, and use the approved
@@ -129,7 +129,7 @@
           what is missing or undecided.
         </say>
         <converse>
-          <goal>We have agreed the outcome.</goal>
+          <until>We have agreed the outcome.</until>
         </converse>
       </otherwise>
     </choose>
@@ -172,7 +172,7 @@
       otherwise ready-to-implement.
     </say>
     <converse>
-      <goal>We have chosen what to do and agreed its outcome.</goal>
+      <until>We have chosen what to do and agreed its outcome.</until>
     </converse>
   </routine>
 
