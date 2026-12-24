@@ -47,7 +47,7 @@ A pre-commit hook builds the site in strict mode when `docs/`, `overrides/` or
 `.github/workflows/docs.yml` uses. The lint job runs every hook and is required
 on main, so a broken site can then no longer be merged. The docs workflow stays
 as it is. The standard's list of the hooks gains the new one, so that it stays
-true until stage 6 moves it.
+true until stage 6 removes it.
 
 **Done when.** Every hook passes, the new one included. The diff of each moved
 document shows only paths and links changing, apart from the two headings, the
@@ -225,8 +225,8 @@ The question: what does a machine hold for us, and what is left to review?
 says where the checks are defined, when they run, and what prevents their being
 bypassed: main takes only pull requests whose lint job has passed,
 administrators included, and that job runs every hook over every file. The
-standard's list of what each hook enforces moves here, brought up to date, and
-the standard links to it. "Checks" goes from `AGENTS.md`.
+standard's list of what each hook enforces goes, because the configuration
+already says it and the list had fallen behind. "Checks" goes from `AGENTS.md`.
 
 **Done when.** The document agrees with `.pre-commit-config.yaml`, the workflows
 and the protection that `gh api repos/alimanfoo/dream/branches/main/protection`
@@ -235,9 +235,8 @@ reports.
 **Leaves for later.** New checks. Machine-checked rules in the standard says
 when one is earned.
 
-**Needs.** Stage 1, for the site hook that it describes. Stage 2, for the
-statement that its entry joins. Stage 5, which takes the formatting conventions
-out of "Checks" before the rest of it goes.
+**Needs.** Stage 2, for the statement that its entry joins. Stage 5, which takes
+the formatting conventions out of "Checks" before the rest of it goes.
 
 ## Stage 7: Release and changelog
 

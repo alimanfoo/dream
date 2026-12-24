@@ -48,8 +48,8 @@ failure.
 
 Three mechanisms serve as checks:
 
-- **Automated checks**: the pre-commit hooks, which CI runs on every pull
-  request and on every push to main.
+- **Automated checks**: the hooks that [the checks page](checks.md) describes,
+  which run on every pull request.
 - **Review**: a reviewer's reading of a pull request before it merges, including
   its answers to the [definition of done](#definition-of-done).
 - **Release checks**: the consistency review, the issue sweep and the
@@ -188,27 +188,6 @@ provided a small check can enforce the rule with no false positives.
   enforces.
 - Bar: zero.
 - Check: review of each violation that an earlier review missed.
-
-The automated checks that apply to the plugin and its documentation are these
-pre-commit hooks:
-
-- `pre-commit-hooks`: no trailing whitespace, a final newline in every file, no
-  merge conflict markers, no large added files, and valid JSON and YAML.
-- `scripts/validate_skill.py`: every skill's frontmatter is valid, and its title
-  heading is its name.
-- `scripts/validate_agent.py`: every subagent file's frontmatter is valid.
-- `claude plugin validate`: the plugin manifest is valid.
-- `remark-validate-links`: every link between Markdown files resolves to a file
-  and, where it names one, a heading.
-- `markdownlint-cli2` and Prettier: Markdown follows one set of style rules and
-  one layout.
-- `scena-format` and `scena-check`: Scena prompts follow the language's layout
-  and grammar, and the files they reference can be read.
-- `scripts/check_invisible_chars.py`: no text file contains an invisible
-  character.
-- `uncoded sync`: the documentation index is current.
-- `mkdocs build --strict`: the documentation site builds, with every page in its
-  navigation.
 
 #### No suppressions
 

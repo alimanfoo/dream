@@ -19,6 +19,7 @@ take these steps:
    - [docs/development/vocabulary.md](docs/development/vocabulary.md)
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/standard.md](docs/development/standard.md)
+   - [docs/development/checks.md](docs/development/checks.md)
    - [docs/development/special-cases.md](docs/development/special-cases.md)
    - [docs/compatibility.md](docs/compatibility.md)
 
@@ -180,15 +181,6 @@ Two further rules govern an instruction's content:
   prescriptive template. Do not add structure, such as mandatory closing
   sections, worked examples or taxonomies, unless the bare rule leaves a real
   ambiguity.
-
-## Checks
-
-There is no test suite. The checks are the [pre-commit](https://pre-commit.com/)
-hooks in `.pre-commit-config.yaml`, which CI (`.github/workflows/lint.yml`) runs
-on every pull request and every push to main. Run them all with
-`uvx pre-commit run --all-files`. The standard's
-[Machine-checked rules](docs/development/standard.md#machine-checked-rules) says
-what each enforces.
 
 ## Releases and the manifest
 
