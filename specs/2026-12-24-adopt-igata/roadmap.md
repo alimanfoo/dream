@@ -159,8 +159,8 @@ definition of done relies on. It replaces the list under "The enduring
 documents". The statement records leaving the measurement out as an adaptation
 of recommendation 2. A later stage that adds a document adds it to the list.
 
-The maintainer skill's Boot follows on from `AGENTS.md`, as scena's does, rather
-than listing documents of its own.
+The maintainer skill loses its Boot section, because `AGENTS.md` has the session
+booted before the skill is run.
 
 An issue on Igata reports that dream has now made the same adaptation as scena.
 alimanfoo/igata#43 says the recommendation can be revised if other projects find

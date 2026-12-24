@@ -13,11 +13,6 @@ cut releases.
 
 Please do not edit code unless I ask you to, or you are preparing a release.
 
-## Boot
-
-Once you have done what `AGENTS.md` asks at the start of a harness session, tell
-me you're ready and stand by.
-
 ## Activities
 
 ### Scope, design and plan a new feature
