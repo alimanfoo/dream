@@ -46,7 +46,7 @@ nav:
       - changelog.md
   - Development:
       - development/practices.md
-      - development/concepts.md
+      - development/vocabulary.md
       - development/behaviour.md
       - development/standard.md
       - development/measurement.md

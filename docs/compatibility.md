@@ -10,7 +10,7 @@ dream's interface is what users and dreamcatcher rely on to stay the same:
 - the plugin's name, `dream`;
 - the name of each skill in the plugin, such as `dream:smith`;
 - the version of dreamcatcher's agent contract that dream meets;
-- the agent harnesses that dream runs on.
+- the harnesses that dream runs on.
 
 These are not part of the interface, because a coding agent reads them, or
 because something else defines them:
@@ -39,16 +39,16 @@ A version has three parts, `major.minor.patch`. A release takes the highest part
 that any of its changes calls for.
 
 - **Major**: it renames or removes a skill or the plugin, moves to a new version
-  of dreamcatcher's contract, or drops an agent harness.
-- **Minor**: it adds a skill or an agent harness, or changes what a skill does.
+  of dreamcatcher's contract, or drops a harness.
+- **Minor**: it adds a skill or a harness, or changes what a skill does.
 - **Patch**: it makes a skill do what it was meant to, or rewords a skill
   without changing what it does.
 
-## Agent harnesses
+## Harnesses
 
-dream runs on Claude Code and Codex. Both agent harnesses read the same skill
-entry points. dream depends on the scena plugin, which `dream:sift` uses. Claude
-Code installs scena with dream; under Codex, scena is a separate install.
+dream runs on Claude Code and Codex. Both harnesses read the same skill entry
+points. dream depends on the scena plugin, which `dream:sift` uses. Claude Code
+installs scena with dream; under Codex, scena is a separate install.
 
 ## dreamcatcher's contract
 

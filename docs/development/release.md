@@ -5,19 +5,19 @@ A release of dream is a commit on main, tagged `v<version>`, whose
 [changelog](../changelog.md) has a section for that version. A GitHub release is
 published from the tag. Users install dream from the marketplace in
 [`alimanfoo/marketplace`](https://github.com/alimanfoo/marketplace), whose entry
-for dream names the tagged commit of a release by its `sha`. Both agent
-harnesses install the commit that the entry names, so a release reaches no user
-until the entry names it.
+for dream names the tagged commit of a release by its `sha`. Both harnesses
+install the commit that the entry names, so a release reaches no user until the
+entry names it.
 
 A release takes two pull requests: the release pull request in dream, which sets
 the version and adds the changelog section and whose merge commit is the commit
 that is tagged, and then one in `alimanfoo/marketplace` that sets dream's `sha`
 to that commit.
 
-A coding agent runs each release in a harness session with the user, when the
-user asks for one. dreamcatcher does not run releases. The agent performs every
-step in order, including the tag, the GitHub release and the marketplace pull
-request, which follow the merge of the release pull request.
+A coding agent runs each release in a session with the user, when the user asks
+for one. dreamcatcher does not run releases. The agent performs every step in
+order, including the tag, the GitHub release and the marketplace pull request,
+which follow the merge of the release pull request.
 
 The last release is the one with the highest `v<version>` tag, and the steps
 compare main against that tag.
@@ -48,7 +48,7 @@ diff <(git grep -h '^name:' v<last> -- 'plugins/dream/skills/*/SKILL.md' | sort)
      <(git grep -h '^name:' HEAD -- 'plugins/dream/skills/*/SKILL.md' | sort)
 ```
 
-The plugin's name, the version of dreamcatcher's agent contract and the agent
+The plugin's name, the version of dreamcatcher's agent contract and the
 harnesses are in these files:
 
 ```bash
@@ -86,12 +86,13 @@ The issue sweep brings the open issues to the bar of
 [Current tracker](standard.md#current-tracker). It changes issues on GitHub, not
 the release branch.
 
-Search the open issues for each term that a "Replaces:" line on
-[the concepts page](concepts.md) retires, such as "host". A retired term is a
-finding only where it names the concept whose entry retires it. Edit each issue
-that uses one so that it uses the concept's term. Close each issue that asks for
-work already done on main, concerns a skill the plugin no longer has, or asks
-for behaviour that a story excludes, with a comment that gives the reason.
+Search the open issues for each of the
+[deprecated terms](vocabulary.md#deprecated-terms) in the vocabulary, such as
+"host". A deprecated term is a finding only where it names the concept that it
+is deprecated for. Edit each issue that uses one so that it uses the concept's
+term. Close each issue that asks for work already done on main, concerns a skill
+the plugin no longer has, or asks for behaviour that a story excludes, with a
+comment that gives the reason.
 
 ## 5. File the findings
 
@@ -110,8 +111,8 @@ interface that the release renames or removes, with the name that replaces it,
 if any.
 
 Set `version` in `plugins/dream/.codex-plugin/plugin.json`, which
-`plugins/dream/.claude-plugin/plugin.json` links to. Both agent harnesses detect
-an update by a change in this field. Claude Code replaces its cached copy of a
+`plugins/dream/.claude-plugin/plugin.json` links to. Both harnesses detect an
+update by a change in this field. Claude Code replaces its cached copy of a
 plugin only when the version it computes, which is this field when it is set,
 differs from the installed version. Codex reinstalls a plugin only when its
 version changes.

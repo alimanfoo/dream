@@ -32,6 +32,13 @@ practice:
   [Issue 1153](https://github.com/alimanfoo/dream/issues/1153) is to add them,
   together with dreamcatcher's.
 
+## Keep a Vocabulary
+
+[The vocabulary](vocabulary.md) defines the concepts of dream's domain and the
+terms for them. It adopts Igata's
+[Keep a Vocabulary](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/keep-a-vocabulary.md)
+practice.
+
 ## Engineering standard
 
 [The standard](standard.md) sets the criteria that dream is held to, how each is

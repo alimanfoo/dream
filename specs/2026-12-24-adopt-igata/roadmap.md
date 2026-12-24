@@ -110,7 +110,9 @@ term in a sentence. Explanation of how a thing works goes, once the guide in
 Each term is checked against its use in the plugin and the documentation. A term
 that hardly anything uses is dropped. Where people use another word for the
 concept, that word becomes the term: "harness session" is the defined term, but
-nearly everything says "session". Where
+nearly everything says "session". "Agent harness", "review lens" and
+"implementation step" give way in the same way to "harness", "lens" and "step".
+Terms that are Git's or GitHub's own, such as pull request, need no entry. Where
 [Igata's vocabulary](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/development/vocabulary.md)
 has a term for the same concept, dream takes it.
 

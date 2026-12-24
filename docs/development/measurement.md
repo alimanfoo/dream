@@ -412,8 +412,8 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   diff <(h plugins/dream/skills/code-review/SKILL.md) <(h plugins/dream/skills/coherence-review/SKILL.md)
   ````
 
-  To find text that applies under one agent harness, search outside the guide to
-  agent mechanics:
+  To find text that applies under one harness, search outside the guide to agent
+  mechanics:
 
   ```bash
   grep -rn -i -e 'claude code' -e 'codex' -e 'AskUserQuestion' -e 'harness' plugins/dream | grep -v '^plugins/dream/skills/agent-mechanics/'
@@ -431,15 +431,15 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   loop's list with `find plugins/dream -type f`, so that a file added since the
   last measurement joins it.
 
-- **One vocabulary.** Search for each retired term on the concepts page's
-  "Replaces:" lines, then read each hit. "design", "plan" and "task" have other
-  senses, so search for them as whole words and judge each line. The third
-  search finds a multi-word term split across a line break:
+- **One vocabulary.** Search for each deprecated term in the vocabulary, then
+  read each hit. "design", "plan" and "task" have other senses, so search for
+  them as whole words and judge each line. The third search finds a multi-word
+  term split across a line break:
 
   ```bash
-  rg -niP '\bhosts?\b|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan|issue type|session type|\bcategor' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/concepts.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
-  rg -niw 'design|plans?|tasks?' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/concepts.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
-  rg -niUP 'requirements\s+brief|session\s+type|issue\s+type|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/concepts.md' -g '!docs/development/measurement.md'
+  rg -niP '\bhosts?\b|agent harness|harness session|review lens|implementation step|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan|issue type|session type|\bcategor' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
+  rg -niw 'design|plans?|tasks?' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
+  rg -niUP 'agent\s+harness|harness\s+session|review\s+lens|implementation\s+step|requirements\s+brief|session\s+type|issue\s+type|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md'
   ```
 
   Search the body and every comment of each open issue, fetched as under Current
@@ -485,9 +485,9 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   the plugin. For the version, run the skill-name comparison and the diff of the
   interface's files from step 1 of the checklist.
 
-- **Few concepts.** Count the entries under "Definitions" on the concepts page,
-  and list the commits that changed it since the last release:
+- **Few concepts.** Count the entries in the vocabulary above "Deprecated
+  terms", and list the commits that changed it since the last release:
 
   ```bash
-  git log --oneline --follow v<last>..HEAD -- docs/development/concepts.md
+  git log --oneline v<last>..HEAD -- docs/development/vocabulary.md
   ```

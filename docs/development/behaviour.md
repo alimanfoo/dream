@@ -6,14 +6,14 @@ building or reviewing a change. Other skills guide an agent and the user through
 interactive work, such as capturing requirements, exploring design options, or
 triaging issues.
 
-Most skills are designed to be run directly by the user within a harness session
-in Claude Code or Codex. Some skills are designed to be used under dreamcatcher,
-an application that allows coding agents to be steered via GitHub.
+Most skills are designed to be run directly by the user within a session in
+Claude Code or Codex. Some skills are designed to be used under dreamcatcher, an
+application that allows coding agents to be steered via GitHub.
 
 This page records what dream is meant to do, for the people and agents who
 change it. Each story gives the user's goal, then the steps in order, each
 saying who acts, then what the user has at the end. The stories use the words
-that [dream's concepts page](concepts.md) and
+that [dream's vocabulary](vocabulary.md) and
 [dreamcatcher's concepts page](https://alimanfoo.github.io/dreamcatcher/concepts/)
 define, without defining them again.
 
@@ -388,9 +388,9 @@ that matter most for what the change does.
 1. The user runs `/dream:code-review`.
 2. The agent reads the changes on the branch since it branched from the pull
    request's base branch, and the code it needs for context.
-3. The agent picks review lenses that fit the change. One is always correctness
-   bugs. It chooses the others for what the change does, such as races and
-   ordering for concurrent code, or malformed input for a parser.
+3. The agent picks lenses that fit the change. One is always correctness bugs.
+   It chooses the others for what the change does, such as races and ordering
+   for concurrent code, or malformed input for a parser.
 4. The agent has one subagent apply each lens.
 5. The agent combines the subagents' findings, drops duplicates, reads the code
    each finding cites, and keeps only the findings it can confirm.
@@ -408,9 +408,9 @@ for each problem that takes out more code than it puts in.
 1. The user runs `/dream:coherence-review`.
 2. The agent reads the changes on the branch since it branched from the pull
    request's base branch, and the code it needs for context.
-3. The agent has subagents review the change, each through a review lens drawn
-   from the coherent coding guide, such as whether each fact and each concept
-   has one home.
+3. The agent has subagents review the change, each through a lens drawn from the
+   coherent coding guide, such as whether each fact and each concept has one
+   home.
 4. Each subagent proposes, for each finding, a fix that takes out more code than
    it puts in. It drops any finding it can't fix that way.
 5. The agent combines the subagents' findings, and drops duplicates. It reads
@@ -565,15 +565,15 @@ run any of these skills directly, as these stories describe.
 ### An agent writes an implementation plan for a change
 
 The user has a change to make in one pull request. They want it divided into
-implementation steps, each one idea and one commit, before anyone writes code.
+steps, each one idea and one commit, before anyone writes code.
 
 1. The user runs `/dream:plan` with a description of the change they want.
 2. The agent identifies from the description the intended result, how the code
    that the change touches works and is organised, and whether the change must
    keep behaviour the same or change it.
-3. The agent drafts the implementation steps. Each step states its goal, a
-   criterion that decides which work belongs in it, and examples of that work.
-   Whoever implements the step applies the criterion, and finds every instance
+3. The agent drafts the steps. Each step states its goal, a criterion that
+   decides which work belongs in it, and examples of that work. Whoever
+   implements the step applies the criterion, and finds every instance
    themselves.
 4. Where the shape of the code that a step changes would make the step harder,
    the agent adds a step ahead of it that restructures that code without
