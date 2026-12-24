@@ -8,8 +8,11 @@ guide.
 At the start of each harness session, before you answer anyone or do any work,
 take these steps:
 
-1. Run `uv run uncoded sync`, to update the index of the documentation.
-2. Run `uvx pre-commit install`, so that the hooks run on every commit.
+1. Run `uv run uncoded sync`, to update the documentation index and the skill
+   that it generates.
+2. Run `uvx pre-commit install -f`, so that the hooks run on every commit. With
+   `-f`, harness sessions that install them at the same moment do not break
+   them.
 3. Load the `uncoded-doc-navigation` skill.
 4. Read these documents in full, and follow them. The first states the practices
    that every change follows.

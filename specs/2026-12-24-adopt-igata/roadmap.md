@@ -143,7 +143,8 @@ The question: what must every session read, and what can wait?
 one numbered list of steps, in the form of scena's:
 
 1. run `uv run uncoded sync`;
-2. run `uvx pre-commit install`;
+2. run `uvx pre-commit install -f`, because without `-f`, harness sessions that
+   start at the same moment can break the hook for every worktree;
 3. load the `uncoded-doc-navigation` skill;
 4. read the listed documents in full, the statement of practices first.
 
