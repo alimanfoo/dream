@@ -22,6 +22,10 @@ kept, how it is written and which documents are maintained. It adapts Igata's
 [Define Documentation Conventions](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/define-documentation-conventions.md)
 practice:
 
+- **Requirement 2**, to write each document in its register. Some of the
+  developer documentation is stiffer than the guide asks.
+  [Issue 1174](https://github.com/alimanfoo/dream/issues/1174) is to put that
+  right.
 - **Recommendation 2**, to keep developer documentation in `docs/development/`.
   The records of planned work are developer documentation, but are kept in
   `specs/`. They do not describe dream as it is, and their place shows that.
