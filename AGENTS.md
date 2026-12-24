@@ -19,7 +19,6 @@ take these steps:
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/standard.md](docs/development/standard.md)
    - [docs/development/special-cases.md](docs/development/special-cases.md)
-   - [docs/development/release.md](docs/development/release.md)
    - [docs/compatibility.md](docs/compatibility.md)
 
 After your context is compacted, take the steps again before you go on.

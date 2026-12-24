@@ -54,10 +54,11 @@ and again after its context is compacted. They adapt Igata's
 practice:
 
 - **Recommendation 2**, to include reading the maintained developer
-  documentation in full. The steps leave out the [measurement](measurement.md),
-  which is long and which only a release needs, and the
-  [sources for the guide to agent mechanics](agent-mechanics-sources.md), a list
-  of links that only a change to that guide needs.
+  documentation in full. The steps leave out three documents, each needed only
+  for one task: the [release checklist](release.md) and the
+  [measurement](measurement.md), for a release, and the
+  [sources for the guide to agent mechanics](agent-mechanics-sources.md), for a
+  change to that guide.
 
 ## Engineering standard
 

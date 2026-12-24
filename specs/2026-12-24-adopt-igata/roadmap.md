@@ -151,14 +151,14 @@ It then says to take the steps again after compaction. `git pull origin main`
 goes. It is in none of the user's other projects, and after compaction it would
 merge main into a branch in the middle of its work.
 
-The list holds every maintained document in `docs/development/` except two: the
-measurement, which is long and which only a release needs, and the agent
-mechanics sources, a list of links that only a change to that guide needs. scena
-leaves out its measurement too. The stories stay in for every session. The list
-also holds `docs/compatibility.md`, which the maintainer skill reads today and
-the definition of done relies on. It replaces the list under "The enduring
-documents". The statement records leaving the two out as an adaptation of
-recommendation 2. A later stage that adds a document adds it to the list.
+The list holds every maintained document in `docs/development/` except three,
+each needed only for one task: the release checklist and the measurement, for a
+release, and the agent mechanics sources, for a change to that guide. The
+stories stay in for every session. The list also holds `docs/compatibility.md`,
+which the maintainer skill reads today and the definition of done relies on. It
+replaces the list under "The enduring documents". The statement records leaving
+the three out as an adaptation of recommendation 2. A later stage that adds a
+document adds it to the list.
 
 The maintainer skill loses its Boot section, because `AGENTS.md` has the session
 booted before the skill is run.
