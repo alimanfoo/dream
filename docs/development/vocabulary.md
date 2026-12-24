@@ -5,7 +5,7 @@ gives each one term. The plugin, the documentation and the issues use these
 terms with these meanings. A change that needs a new term, or a new meaning for
 one, adds it here.
 
-Where nothing else could be meant, a term may be shortened: coding agent to
+Where nothing else could be meant, five terms may be shortened: coding agent to
 "agent", agent harness to "harness", harness session to "session",
 implementation step to "step" and review lens to "lens".
 

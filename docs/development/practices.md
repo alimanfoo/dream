@@ -35,9 +35,14 @@ practice:
 ## Keep a Vocabulary
 
 [The vocabulary](vocabulary.md) defines the concepts of dream's domain and the
-terms for them. It adopts Igata's
+terms for them. It adapts Igata's
 [Keep a Vocabulary](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/keep-a-vocabulary.md)
-practice.
+practice:
+
+- **Requirement 2**, to give each concept one term. Five terms have a short form
+  as well, which the vocabulary gives. The full term is there to be
+  unmistakable, and would weigh down every sentence where the short form already
+  is.
 
 ## Engineering standard
 
