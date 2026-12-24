@@ -75,6 +75,13 @@ practice:
   [sources for the guide to agent mechanics](agent-mechanics-sources.md), for a
   change to that guide.
 
+## Add Automated Checks
+
+[The checks page](checks.md) says what dream's automated checks cover, when they
+run and what stops them being bypassed. It adopts Igata's
+[Add Automated Checks](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/add-automated-checks.md)
+practice.
+
 ## Engineering standard
 
 [The standard](standard.md) sets the criteria that dream is held to, how each is
@@ -110,8 +117,6 @@ changelog alone; both change only at a release.
 - [how the plugin is changed](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#changing-the-plugin),
   and
   [how instructions for coding agents are written](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#writing-instructions-for-coding-agents);
-- [which checks run, and when](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#checks);
-
 - [when a release is made, and where its version is set](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#releases-and-the-manifest).
   [The release checklist](release.md) gives the steps.
 

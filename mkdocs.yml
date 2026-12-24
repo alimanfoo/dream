@@ -51,6 +51,7 @@ nav:
       - development/vocabulary.md
       - development/behaviour.md
       - development/standard.md
+      - development/checks.md
       - development/measurement.md
       - development/release.md
       - development/special-cases.md
