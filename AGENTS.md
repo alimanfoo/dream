@@ -36,7 +36,7 @@ Three documents define dream's vocabulary, its intended behaviour and its
 quality criteria. Read them before you work. A pull request that changes
 behaviour one of them describes updates that document too.
 
-- [`docs/development/concepts.md`](docs/development/concepts.md): the
+- [`docs/development/vocabulary.md`](docs/development/vocabulary.md): the
   vocabulary.
 - [`docs/development/behaviour.md`](docs/development/behaviour.md): the intended
   behaviour.

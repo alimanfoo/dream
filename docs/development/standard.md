@@ -3,8 +3,8 @@
 This page defines the engineering standards that dream adheres to. It sets out
 the criteria the project is held to, how each is measured, and what enforces it.
 It is one of three enduring documents. The other two are
-[the concepts page](concepts.md), which defines the terms for dream's domain,
-and [the stories](behaviour.md), which specify dream's intended behaviour as
+[the vocabulary](vocabulary.md), which defines the terms for dream's domain, and
+[the stories](behaviour.md), which specify dream's intended behaviour as
 scenarios. Each story gives the user's goal, the steps that the user and the
 agents take, and the outcome. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
@@ -125,11 +125,12 @@ and at every release.
 
 #### One vocabulary
 
-Each concept defined on [the concepts page](concepts.md) is referred to by the
-term defined there, and never by a term that its "Replaces:" line retires.
+Each concept that [the vocabulary](vocabulary.md) defines is referred to by its
+term, and never by one of the
+[deprecated terms](vocabulary.md#deprecated-terms).
 
 - Measure: the number of places in the plugin, the documentation and the open
-  issues that use a retired term for the concept it names.
+  issues that use a deprecated term for the concept it names.
 - Bar: zero.
 - Check: review of each pull request that refers to a concept, and the issue
   sweep before each release.
@@ -232,7 +233,7 @@ No lint or formatting rule is disabled for part of a file or for a single file.
 The open issues on GitHub are consistent with the current plugin and its
 documents.
 
-- Measure: the number of open issues that use a retired term, ask for work
+- Measure: the number of open issues that use a deprecated term, ask for work
   already done, concern a skill the plugin no longer has, or ask for behaviour
   that a story excludes.
 - Bar: zero.
@@ -274,10 +275,10 @@ cause.
 
 #### Few concepts
 
-The concepts page defines no concept that a combination of its existing concepts
+The vocabulary defines no concept that a combination of its existing concepts
 can express.
 
-- Measure: the number of concepts added to the concepts page without a
+- Measure: the number of concepts added to the vocabulary without a
   specification showing that no combination of the existing concepts expresses
   them.
 - Bar: zero. Removing a concept needs no justification.
@@ -297,7 +298,7 @@ instructions for the two agent harnesses, Claude Code and Codex.
 - Measure: the number of steps that one member of a pair has and the other
   lacks, plus the number of steps that do the same thing in both members but are
   written out in each rather than shared.
-- Bar: zero, except where the concepts page or the stories state the difference
+- Bar: zero, except where the vocabulary or the stories state the difference
   between the two members.
 - Check: review, comparing each pair step by step, starting from their headings
   in the documentation index.
@@ -314,9 +315,9 @@ questions, or can give the reason a question does not apply.
 3. **Files justified.** Does every file it adds or changes meet
    [Single responsibility](#single-responsibility), and every file it adds meet
    [No orphaned files](#no-orphaned-files)?
-4. **Concepts' words.** Is every domain term it introduces defined on the
-   concepts page, or added to it in the same pull request, and does it avoid
-   every term the concepts page retires?
+4. **Concepts' words.** Is every domain term it introduces defined in the
+   vocabulary, or added to it in the same pull request, and does it avoid every
+   deprecated term?
 5. **Documents still true.** Does every document that
    [True documents](#true-documents) covers still agree with the plugin?
 6. **Every copy changed.** Does it change every other place that states a fact
