@@ -23,6 +23,13 @@ Before you search, read or edit Markdown, load the `uncoded-doc-navigation`
 skill. It points you to `.uncoded/docs.yaml`, an index of every Markdown file
 and its headings.
 
+## The statement of practices
+
+Read [`docs/development/practices.md`](docs/development/practices.md) first,
+before the documents below. It lists each practice that every change to dream
+follows, the rules for pull requests among them, and links to where each is
+stated.
+
 ## The enduring documents
 
 Three documents define dream's vocabulary, its intended behaviour and its
@@ -213,19 +220,6 @@ Preview the site locally:
 ```bash
 uvx --with-requirements docs/requirements.txt mkdocs serve
 ```
-
-## Pull requests
-
-Answer [the definition of done](docs/development/standard.md#definition-of-done)
-in every pull request description, as the standard specifies. Keep the rest of
-the description short and current: say what the pull request does and why, and
-leave line-by-line detail to the diff. Update the description whenever a later
-commit changes what the pull request does.
-
-Say what the pull request changes for a user, and whether it renames or removes
-a name in [the interface](docs/compatibility.md#the-interface): the next
-release's changelog is written from these descriptions. Leave the version and
-the changelog alone; both change only at a release.
 
 ## Releases and the manifest
 

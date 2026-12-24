@@ -70,10 +70,12 @@ Practices. It lists only what dream follows on the day it merges, and each later
 stage adds its own entry. It starts with:
 
 - State Your Development Practices itself;
-- Describe Product Behaviour, which the stories follow except for recommendation
-  3: they say little about users' errors or expected faults. The entry records
-  that as an adaptation until alimanfoo/dream#1153 is done, and says that
-  behaviour of the plugin which contradicts the stories is a defect;
+- Describe Product Behaviour, which the stories follow except for two
+  recommendations, each recorded as an adaptation. For recommendation 2, they
+  say where an agent uses subagents, because a user chooses between skills by
+  how thoroughly each works. For recommendation 3, they say little about users'
+  errors or expected faults, until alimanfoo/dream#1153 is done. The entry also
+  says that behaviour of the plugin which contradicts the stories is a defect;
 - dream's own practices: the standard and its measurement, the ledger of special
   cases, the compatibility page, and the rules for pull requests, which move
   here from `AGENTS.md`;
