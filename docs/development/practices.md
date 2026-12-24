@@ -15,6 +15,21 @@ This document adopts Igata's
 [State Your Development Practices](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-development-practices.md)
 practice.
 
+## Define Documentation Conventions
+
+[The documentation guide](documentation.md) says where each kind of document is
+kept, how it is written and which documents are maintained. It adapts Igata's
+[Define Documentation Conventions](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/define-documentation-conventions.md)
+practice:
+
+- **Requirement 2**, to write each document in its register. Some of the
+  developer documentation is stiffer than the guide asks.
+  [Issue 1174](https://github.com/alimanfoo/dream/issues/1174) is to put that
+  right.
+- **Recommendation 2**, to keep developer documentation in `docs/development/`.
+  The records of planned work are developer documentation, but are kept in
+  `specs/`. They do not describe dream as it is, and their place shows that.
+
 ## Describe Product Behaviour
 
 [The stories](behaviour.md) describe what dream is meant to do for its users.
@@ -91,14 +106,12 @@ changelog alone; both change only at a release.
 
 `AGENTS.md` states these practices:
 
-- [which documents define dream's terms, behaviour and quality criteria](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#the-enduring-documents),
-  and that a change keeps them true;
 - [how a proposed change is judged](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge);
 - [how the plugin is changed](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#changing-the-plugin),
   and
   [how instructions for coding agents are written](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#writing-instructions-for-coding-agents);
 - [which checks run, and when](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#checks);
-- [how the documentation site is kept](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#documentation-site);
+
 - [when a release is made, and where its version is set](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#releases-and-the-manifest).
   [The release checklist](release.md) gives the steps.
 

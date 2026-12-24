@@ -207,13 +207,13 @@ refers to the guide for where things go. The README links to the start of each
 kind of documentation, as Igata recommends, so that criterion no longer forbids
 it.
 
-The pages are read against the register and corrected where they fall short, the
-home page first, since it is the one with something to sell.
+The home page's opening and the README are rewritten in the register.
 
-**Done when.** Every document is in the place and register that the guide gives
-it, and "enduring documents" is found only in records.
+**Done when.** Every document is in the place that the guide gives it, and
+"enduring documents" is found only in records.
 
-**Leaves for later.** The register of the plugin's own text.
+**Leaves for later.** The register of the other pages, which is
+alimanfoo/dream#1174, after the adoption. The register of the plugin's own text.
 
 **Needs.** Stage 2, for the statement that its entry joins.
 

@@ -15,6 +15,7 @@ take these steps:
 4. Read these documents in full, and follow them. The first states the practices
    that every change follows.
    - [docs/development/practices.md](docs/development/practices.md)
+   - [docs/development/documentation.md](docs/development/documentation.md)
    - [docs/development/vocabulary.md](docs/development/vocabulary.md)
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/standard.md](docs/development/standard.md)
@@ -28,13 +29,6 @@ After your context is compacted, take the steps again before you go on.
 Users install only `plugins/dream`; everything else supports its development.
 Rules here govern development. Rules that the installed skills follow belong in
 the plugin.
-
-## The enduring documents
-
-Three documents define dream's [vocabulary](docs/development/vocabulary.md), its
-[intended behaviour](docs/development/behaviour.md) and its
-[quality criteria](docs/development/standard.md). A pull request that changes
-behaviour one of them describes updates that document too.
 
 ## Design rationale
 
@@ -65,7 +59,7 @@ and reactivity would otherwise drop.
 
 ## How we judge
 
-Apply these judgments, alongside the enduring documents and the design
+Apply these judgments, alongside the maintained documents and the design
 rationale, whenever you weigh a proposed change. Each records a lesson from past
 triage; add one only with the user's approval.
 
@@ -195,24 +189,6 @@ on every pull request and every push to main. Run them all with
 `uvx pre-commit run --all-files`. The standard's
 [Machine-checked rules](docs/development/standard.md#machine-checked-rules) says
 what each enforces.
-
-Prettier formats Markdown at 80 columns, and `uncoded sync` regenerates
-`.uncoded/docs.yaml` and the `uncoded-doc-navigation` skill. Don't hand-wrap
-Markdown, and don't hand-edit the generated files.
-
-## Documentation site
-
-Add every new page to the navigation in `mkdocs.yml`. When you add, remove or
-change what a skill does, update `docs/index.md`. Keep each skill to one table
-row, so the table shows the whole plugin at a glance. When `dream:smith` changes
-the steps it reports, update the sample session in `overrides/home.html` to
-match.
-
-Preview the site locally:
-
-```bash
-uvx --with-requirements docs/requirements.txt mkdocs serve
-```
 
 ## Releases and the manifest
 
