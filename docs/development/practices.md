@@ -24,9 +24,9 @@ Igata's
 practice:
 
 - **Recommendation 2**, to leave out how the product works inside. The stories
-  say which work an agent gives to subagents, and what `dream:less` leaves out
-  that `dream:smith` does. Both tell a user how thoroughly the work is done and
-  checked, which is much of what a skill offers them.
+  say which work a coding agent gives to subagents, and what `dream:less` leaves
+  out that `dream:smith` does. Both tell a user how thoroughly the work is done
+  and checked, which is much of what a skill offers them.
 - **Recommendation 3**, to describe the errors that users make and the faults
   that are expected. The stories say little about either.
   [Issue 1153](https://github.com/alimanfoo/dream/issues/1153) is to add them,
@@ -39,10 +39,11 @@ terms for them. It adapts Igata's
 [Keep a Vocabulary](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/keep-a-vocabulary.md)
 practice:
 
-- **Requirement 2**, to give each concept one term. Five terms have a short form
-  as well, which the vocabulary gives. The full term is there to be
-  unmistakable, and would weigh down every sentence where the short form already
-  is.
+- **Requirement 5**, to use the vocabulary's terms. Much of the plugin and the
+  documentation still shortens five of them, such as "agent harness" to
+  "harness". New text writes them in full, and
+  [issue 1171](https://github.com/alimanfoo/dream/issues/1171) is to correct the
+  rest.
 
 ## Engineering standard
 
@@ -75,7 +76,7 @@ changelog alone; both change only at a release.
 
 `AGENTS.md` states these practices:
 
-- [how a session starts](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#starting-a-session);
+- [how a harness session starts](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#starting-a-session);
 - [which documents define dream's terms, behaviour and quality criteria](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#the-enduring-documents),
   and that a change keeps them true;
 - [how a proposed change is judged](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge);
@@ -88,5 +89,5 @@ changelog alone; both change only at a release.
   [The release checklist](release.md) gives the steps.
 
 [The maintainer skill](https://github.com/alimanfoo/dream/blob/main/.claude/skills/maintainer/SKILL.md)
-states how the user and an agent plan features, triage issues, dispatch work and
-review it.
+states how the user and a coding agent plan features, triage issues, dispatch
+work and review it.

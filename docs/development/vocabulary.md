@@ -5,9 +5,7 @@ gives each one term. The plugin, the documentation and the issues use these
 terms with these meanings. A change that needs a new term, or a new meaning for
 one, adds it here.
 
-Where nothing else could be meant, five terms may be shortened: coding agent to
-"agent", agent harness to "harness", harness session to "session",
-implementation step to "step" and review lens to "lens".
+Write each term in full, so that a search can check its use.
 
 Git's and GitHub's own terms, such as pull request, keep the meanings that they
 have there. Words for what dreamcatcher does, such as dispatch label, dispatch
@@ -40,7 +38,7 @@ A conversation between a user and a coding agent, with a context of its own.
 ## turn
 
 A coding agent's whole response to one input, from when the input arrives until
-the agent answers without asking for another tool.
+the coding agent answers without asking for another tool.
 
 ## skill
 

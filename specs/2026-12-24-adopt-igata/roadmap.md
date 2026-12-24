@@ -110,22 +110,25 @@ term in a sentence. Explanation of how a thing works goes, once the guide in
 Each term is checked against its use in the plugin and the documentation. A term
 that hardly anything uses is dropped. A longer term is kept where a shorter one
 could be taken for something else, as "harness session" and "implementation
-step" are, and the vocabulary says when the short form will do. Terms that are
-Git's or GitHub's own, such as pull request, need no entry. Where
+step" are. The short forms are not allowed, so that a search can check the use
+of a term. Terms that are Git's or GitHub's own, such as pull request, need no
+entry. Where
 [Igata's vocabulary](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/development/vocabulary.md)
 has a term for the same concept, dream takes it.
 
 The "Replaces:" lines become one list of deprecated terms at the end. Everything
 that reads those lines, or names the concepts page, follows: the stories, the
 standard, the release checklist, the measurement's Method, `AGENTS.md` and the
-maintainer skill. A term that changes is changed wherever the plugin and the
-documentation use it. The statement of practices gains its entry.
+maintainer skill. The statement of practices gains its entry.
 
 **Done when.** Each definition can replace its term, none is circular, and a
-search finds no deprecated term used for its concept outside records.
+search finds no deprecated term used for its concept outside records. The
+statement records the short forms that are still in use as an adaptation.
 
-**Leaves for later.** Terms for the types of change, beyond trimming what is
-there. Igata has yet to write its triage practice, which will define them.
+**Leaves for later.** Writing the terms in full where dream still shortens them,
+which is alimanfoo/dream#1171, after the adoption. Terms for the types of
+change, beyond trimming what is there. Igata has yet to write its triage
+practice, which will define them.
 
 **Needs.** Stage 2, for the statement that its entry joins. Nothing later needs
 this stage, but it comes this early so that the later documents are written in
