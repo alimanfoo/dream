@@ -3,7 +3,21 @@
 This page records each release of dream, newest first: what the release changed
 for a user, and each name in dream's interface that it renamed or removed. A
 release's version follows the rules in [Versions](compatibility.md#versions) on
-the compatibility page.
+the compatibility page. A change under "Unreleased" reaches you in the next
+release, unless it's a change to this site, which is already live.
+
+## Unreleased
+
+### Added
+
+- The documentation site has a page for the security policy.
+
+### Changed
+
+- The documentation site's pages for people who develop dream have moved to
+  addresses under `/development/`. There, `concepts` is now `vocabulary`,
+  `stories` is `behaviour` and `releasing` is `release`. The old addresses don't
+  redirect.
 
 ## 48.3.1 (2026-12-19)
 

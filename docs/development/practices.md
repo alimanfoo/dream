@@ -82,6 +82,30 @@ when they run and what stops them being bypassed. It adopts Igata's
 [Add Automated Checks](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/add-automated-checks.md)
 practice.
 
+## Document Your Release Process
+
+[The release checklist](release.md) says how a release of dream is made. It
+adopts Igata's
+[Document Your Release Process](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/document-your-release-process.md)
+practice. Make a release only when the user asks for one.
+
+## Keep a Changelog
+
+[The changelog](../changelog.md) records each change to dream that a user would
+notice. It adopts Igata's
+[Keep a Changelog](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/keep-a-changelog.md)
+practice. The sections up to 48.3.1 were written before it, and stay as they
+are.
+
+If your pull request changes something that a user would notice, add an entry
+for it under "Unreleased", which comes first, and under the heading for its
+kind: Added, Changed, Deprecated, Removed, Fixed or Security. Add the section or
+the heading if it isn't there. Write for someone who uses dream: say what's
+different for them, and what they need to do about it, if anything. If the
+change renames or removes a name in
+[the interface](../compatibility.md#the-interface), give the name and what
+replaces it.
+
 ## Engineering standard
 
 [The standard](standard.md) sets the criteria that dream is held to, how each is
@@ -104,10 +128,11 @@ short and current: say what the pull request does and why, and leave
 line-by-line detail to the diff. Update the description whenever a later commit
 changes what the pull request does.
 
-Say what the pull request changes for a user, and whether it renames or removes
-a name in [the interface](../compatibility.md#the-interface): the next release's
-changelog is written from these descriptions. Leave the version and the
-changelog alone; both change only at a release.
+Say whether the pull request renames or removes a name in
+[the interface](../compatibility.md#the-interface): the next release's version
+is chosen from these descriptions. What it changes for a user goes in
+[the changelog](#keep-a-changelog). Leave the version alone, because only a
+release changes it.
 
 ## Practices stated elsewhere
 
@@ -116,9 +141,7 @@ changelog alone; both change only at a release.
 - [how a proposed change is judged](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge);
 - [how the plugin is changed](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#changing-the-plugin),
   and
-  [how instructions for coding agents are written](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#writing-instructions-for-coding-agents);
-- [when a release is made, and where its version is set](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#releases-and-the-manifest).
-  [The release checklist](release.md) gives the steps.
+  [how instructions for coding agents are written](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#writing-instructions-for-coding-agents).
 
 [The maintainer skill](https://github.com/alimanfoo/dream/blob/main/.claude/skills/maintainer/SKILL.md)
 states how the user and a coding agent plan features, triage issues, dispatch

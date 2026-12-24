@@ -300,13 +300,16 @@ questions, or can give the reason a question does not apply.
 8. **Names kept.** Does it leave unchanged every name in the interface that
    [the compatibility page](../compatibility.md) defines? If not, does its
    description list each name it renames or removes?
-9. **Contract still met.** If it changes `dream:smith`, `dream:less`,
-   `dream:big` or `dream:scout`, does the skill still meet the version of
-   dreamcatcher's agent contract that the compatibility page names, read against
-   the contract itself?
-10. **Cases on the ledger.** Is every special case it adds recorded on the
+9. **Changelog entry.** If it changes something that a user would notice, does
+   it add an entry to the changelog, as
+   [Keep a Changelog](practices.md#keep-a-changelog) says?
+10. **Contract still met.** If it changes `dream:smith`, `dream:less`,
+    `dream:big` or `dream:scout`, does the skill still meet the version of
+    dreamcatcher's agent contract that the compatibility page names, read
+    against the contract itself?
+11. **Cases on the ledger.** Is every special case it adds recorded on the
     ledger with its external cause?
-11. **Line count.** Does it state the lines it adds to and removes from the
+12. **Line count.** Does it state the lines it adds to and removes from the
     plugin, as `git diff --shortstat` reports them for `plugins/dream` against
     its base branch? If it is a bug fix or maintenance change that grows the
     plugin, does it say why?

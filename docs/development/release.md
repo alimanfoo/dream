@@ -9,8 +9,8 @@ for dream names the tagged commit of a release by its `sha`. Both agent
 harnesses install the commit that the entry names, so a release reaches no user
 until the entry names it.
 
-A release takes two pull requests: the release pull request in dream, which sets
-the version and adds the changelog section and whose merge commit is the commit
+A release takes two pull requests: the release pull request in dream, which
+completes the changelog and sets the version, and whose merge commit is the one
 that is tagged, and then one in `alimanfoo/marketplace` that sets dream's `sha`
 to that commit.
 
@@ -102,26 +102,29 @@ reports it. Findings and shortfalls do not hold a release back. A failing check
 does: the release pull request merges only when every pre-commit hook and every
 required CI check passes on it.
 
-## 6. Write the changelog and set the version
+## 6. Complete the changelog and set the version
 
-Add a section to the top of the changelog, headed by the version and the date of
-the release. Write it from the pull requests read in step 1. It says what
-changed for a user, links each pull request, and lists each name in the
-interface that the release renames or removes, with the name that replaces it,
-if any.
+Check the changelog's entries under "Unreleased" against the pull requests read
+in step 1. If a change that a user would notice has no entry, add one, by the
+rules in [Keep a Changelog](practices.md#keep-a-changelog). Correct any entry
+that a later pull request has made wrong. Then replace the heading "Unreleased"
+with the version and the date of the release, in the form
+`## <version> - <yyyy-mm-dd>`.
 
 Set `version` in `plugins/dream/.codex-plugin/plugin.json`, which
 `plugins/dream/.claude-plugin/plugin.json` links to. Both agent harnesses detect
 an update by a change in this field. Claude Code replaces its cached copy of a
 plugin only when the version it computes, which is this field when it is set,
 differs from the installed version. Codex reinstalls a plugin only when its
-version changes.
+version changes. The version in `pyproject.toml` is a placeholder that `uv`
+requires, and never changes.
 
 ## 7. Merge, tag and publish
 
 Open the release pull request and merge it with a merge commit. Tag that merge
 commit `v<version>`, push the tag, and publish a GitHub release from the tag,
-with the changelog section as its notes.
+with the changelog section as its notes, followed by the list of pull requests
+that GitHub generates.
 
 ## 8. Pin the release in the marketplace
 
