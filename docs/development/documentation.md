@@ -25,11 +25,12 @@ leads to both.
 All of dream's documentation is written as one experienced British developer
 would explain something to another, in British English.
 
-British spelling is the least of it. Say what a thing does, and leave the reader
-to judge whether it is any good. Say what it does not do, and where it is likely
-to let them down. Understate rather than oversell: a reader who knows the
-subject will trust a plain account, and discount an enthusiastic one. Use a
-plain word where there is one, and a technical term where it is the exact one.
+British spelling is the least of it. If you wouldn't say it to a colleague,
+don't write it. Say what a thing does, and leave the reader to judge whether it
+is any good. Say what it does not do, and where it is likely to let them down.
+Understate rather than oversell: a reader who knows the subject will trust a
+plain account, and discount an enthusiastic one. Use a plain word where there is
+one, and a technical term where it is the exact one.
 
 ## Maintained documents
 

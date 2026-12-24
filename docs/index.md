@@ -6,9 +6,9 @@ hide:
   - toc
 headline: Skills for building software with coding agents
 lede:
-  Give a coding agent a task, and it plans, builds and reviews the change on a
-  pull request. Or work through the requirements and the design with it first.
-  It can still get things wrong, so the last review is yours.
+  Give a coding agent a task and get back a pull request that's been planned,
+  built and reviewed. Or work through the requirements and design with it first.
+  It does make mistakes, so read the pull request before you merge it.
 ---
 
 ## Install
