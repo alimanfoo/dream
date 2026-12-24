@@ -1,0 +1,80 @@
+# Development practices
+
+Every change to dream follows these practices. This document is dream's
+statement of practices: it lists each practice that dream follows, and links to
+where each is stated. Read it before any other developer document.
+
+Some of the practices are taken from
+[Igata](https://github.com/alimanfoo/igata/tree/v0.5.0), version 0.5.0. dream
+adopts each of those with its recommendations, except where a change is stated
+here with its reason. The rest are dream's own.
+
+## State Your Development Practices
+
+This document adopts Igata's
+[State Your Development Practices](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-development-practices.md)
+practice.
+
+## Describe Product Behaviour
+
+[The stories](behaviour.md) describe what dream is meant to do for its users.
+Behaviour of the plugin that contradicts a story is a defect. The stories adapt
+Igata's
+[Describe Product Behaviour](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/describe-product-behaviour.md)
+practice:
+
+- **Recommendation 2**, to leave out how the product works inside. The stories
+  say which work an agent gives to subagents, and what `dream:less` leaves out
+  that `dream:smith` does. Both tell a user how thoroughly the work is done and
+  checked, which is much of what a skill offers them.
+- **Recommendation 3**, to describe the errors that users make and the faults
+  that are expected. The stories say little about either.
+  [Issue 1153](https://github.com/alimanfoo/dream/issues/1153) is to add them,
+  together with dreamcatcher's.
+
+## Engineering standard
+
+[The standard](standard.md) sets the criteria that dream is held to, how each is
+measured and what enforces it, and the definition of done for a pull request.
+Before each release, dream is [measured](measurement.md) against it.
+[The ledger of special cases](special-cases.md) records each special case that
+the standard allows, with its cause.
+
+## Compatibility
+
+[The compatibility page](../compatibility.md) defines dream's interface, which
+is what stays the same from one release to the next, and how a release's version
+follows from its changes.
+
+## Pull requests
+
+Answer [the definition of done](standard.md#definition-of-done) in every pull
+request description, as the standard specifies. Keep the rest of the description
+short and current: say what the pull request does and why, and leave
+line-by-line detail to the diff. Update the description whenever a later commit
+changes what the pull request does.
+
+Say what the pull request changes for a user, and whether it renames or removes
+a name in [the interface](../compatibility.md#the-interface): the next release's
+changelog is written from these descriptions. Leave the version and the
+changelog alone; both change only at a release.
+
+## Practices stated elsewhere
+
+`AGENTS.md` states these practices:
+
+- [how a session starts](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#starting-a-session);
+- [which documents define dream's terms, behaviour and quality criteria](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#the-enduring-documents),
+  and that a change keeps them true;
+- [how a proposed change is judged](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge);
+- [how the plugin is changed](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#changing-the-plugin),
+  and
+  [how instructions for coding agents are written](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#writing-instructions-for-coding-agents);
+- [which checks run, and when](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#checks);
+- [how the documentation site is kept](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#documentation-site);
+- [when a release is made, and where its version is set](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#releases-and-the-manifest).
+  [The release checklist](release.md) gives the steps.
+
+[The maintainer skill](https://github.com/alimanfoo/dream/blob/main/.claude/skills/maintainer/SKILL.md)
+states how the user and an agent plan features, triage issues, dispatch work and
+review it.
