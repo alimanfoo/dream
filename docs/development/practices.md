@@ -128,9 +128,7 @@ short and current: say what the pull request does and why, and leave
 line-by-line detail to the diff. Update the description whenever a later commit
 changes what the pull request does.
 
-Say whether the pull request renames or removes a name in
-[the interface](../compatibility.md#the-interface): the next release's version
-is chosen from these descriptions. What it changes for a user goes in
+What the pull request changes for a user goes in
 [the changelog](#keep-a-changelog). Leave the version alone, because only a
 release changes it.
 
