@@ -77,8 +77,8 @@ practice:
 
 ## Add Automated Checks
 
-[The checks page](checks.md) says what dream's automated checks cover, when they
-run and what stops them being bypassed. It adopts Igata's
+[The checks page](checks.md) says where dream's automated checks are defined,
+when they run and what stops them being bypassed. It adopts Igata's
 [Add Automated Checks](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/add-automated-checks.md)
 practice.
 

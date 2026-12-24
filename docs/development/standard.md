@@ -48,8 +48,8 @@ failure.
 
 Three mechanisms serve as checks:
 
-- **Automated checks**: the hooks that [the checks page](checks.md) lists, which
-  run on every pull request.
+- **Automated checks**: the hooks that [the checks page](checks.md) describes,
+  which run on every pull request.
 - **Review**: a reviewer's reading of a pull request before it merges, including
   its answers to the [definition of done](#definition-of-done).
 - **Release checks**: the consistency review, the issue sweep and the
@@ -188,9 +188,6 @@ provided a small check can enforce the rule with no false positives.
   enforces.
 - Bar: zero.
 - Check: review of each violation that an earlier review missed.
-
-[The checks page](checks.md#what-they-check) lists the rules that the automated
-checks enforce.
 
 #### No suppressions
 

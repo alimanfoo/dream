@@ -225,8 +225,8 @@ The question: what does a machine hold for us, and what is left to review?
 says where the checks are defined, when they run, and what prevents their being
 bypassed: main takes only pull requests whose lint job has passed,
 administrators included, and that job runs every hook over every file. The
-standard's list of what each hook enforces moves here, brought up to date, and
-the standard links to it. "Checks" goes from `AGENTS.md`.
+standard's list of what each hook enforces goes, because the configuration
+already says it and the list had fallen behind. "Checks" goes from `AGENTS.md`.
 
 **Done when.** The document agrees with `.pre-commit-config.yaml`, the workflows
 and the protection that `gh api repos/alimanfoo/dream/branches/main/protection`
