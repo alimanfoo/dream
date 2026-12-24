@@ -1,4 +1,4 @@
-# Releasing
+# Release
 
 A release of dream is a commit on main, tagged `v<version>`, whose
 `plugins/dream/.codex-plugin/plugin.json` sets the plugin's `version` and whose
