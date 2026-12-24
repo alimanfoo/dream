@@ -1,8 +1,27 @@
 # Developing dream
 
 dream is a plugin of skills for Claude Code and Codex. This is its contributor
-guide: what to read before you work, and the conventions this repository
-follows.
+guide.
+
+## Boot sequence
+
+At the start of each harness session, before you answer anyone or do any work,
+take these steps:
+
+1. Run `uv run uncoded sync`, to update the documentation index and the skill
+   that it generates.
+2. If the commit hooks are not installed, run `uvx pre-commit install`.
+3. Load the `uncoded-doc-navigation` skill.
+4. Read these documents in full, and follow them. The first states the practices
+   that every change follows.
+   - [docs/development/practices.md](docs/development/practices.md)
+   - [docs/development/vocabulary.md](docs/development/vocabulary.md)
+   - [docs/development/behaviour.md](docs/development/behaviour.md)
+   - [docs/development/standard.md](docs/development/standard.md)
+   - [docs/development/special-cases.md](docs/development/special-cases.md)
+   - [docs/compatibility.md](docs/compatibility.md)
+
+After your context is compacted, take the steps again before you go on.
 
 ## The repository
 
@@ -10,38 +29,12 @@ Users install only `plugins/dream`; everything else supports its development.
 Rules here govern development. Rules that the installed skills follow belong in
 the plugin.
 
-## Starting a session
-
-At the start of each session, update from main and install the pre-commit hooks:
-
-```bash
-git pull origin main
-uvx pre-commit install
-```
-
-Before you search, read or edit Markdown, load the `uncoded-doc-navigation`
-skill. It points you to `.uncoded/docs.yaml`, an index of every Markdown file
-and its headings.
-
-## The statement of practices
-
-Read [`docs/development/practices.md`](docs/development/practices.md) first,
-before the documents below. It lists each practice that every change to dream
-follows, the rules for pull requests among them, and links to where each is
-stated.
-
 ## The enduring documents
 
-Three documents define dream's vocabulary, its intended behaviour and its
-quality criteria. Read them before you work. A pull request that changes
+Three documents define dream's [vocabulary](docs/development/vocabulary.md), its
+[intended behaviour](docs/development/behaviour.md) and its
+[quality criteria](docs/development/standard.md). A pull request that changes
 behaviour one of them describes updates that document too.
-
-- [`docs/development/vocabulary.md`](docs/development/vocabulary.md): the
-  vocabulary.
-- [`docs/development/behaviour.md`](docs/development/behaviour.md): the intended
-  behaviour.
-- [`docs/development/standard.md`](docs/development/standard.md): the quality
-  criteria and the definition of done.
 
 ## Design rationale
 

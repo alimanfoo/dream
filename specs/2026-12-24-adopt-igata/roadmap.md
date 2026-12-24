@@ -143,7 +143,7 @@ The question: what must every session read, and what can wait?
 one numbered list of steps, in the form of scena's:
 
 1. run `uv run uncoded sync`;
-2. run `uvx pre-commit install`;
+2. run `uvx pre-commit install`, if the commit hooks are not installed;
 3. load the `uncoded-doc-navigation` skill;
 4. read the listed documents in full, the statement of practices first.
 
@@ -152,16 +152,16 @@ goes. It is in none of the user's other projects, and after compaction it would
 merge main into a branch in the middle of its work.
 
 The list holds every maintained document in `docs/development/` except three,
-each of which has a moment of its own: the measurement and the release
-checklist, which a release needs, and the agent mechanics sources, which a
-change to that guide needs. The stories stay in for every session. The list also
-holds `docs/compatibility.md`, which the maintainer skill reads today and the
-definition of done relies on. It replaces the list under "The enduring
-documents". The statement records leaving the three out as an adaptation of
-recommendation 2. A later stage that adds a document adds it to the list.
+each needed only for one task: the release checklist and the measurement, for a
+release, and the agent mechanics sources, for a change to that guide. The
+stories stay in for every session. The list also holds `docs/compatibility.md`,
+which the maintainer skill reads today and the definition of done relies on. It
+replaces the list under "The enduring documents". The statement records leaving
+the three out as an adaptation of recommendation 2. A later stage that adds a
+document adds it to the list.
 
-The maintainer skill's Boot follows on from `AGENTS.md`, as scena's does, rather
-than listing documents of its own.
+The maintainer skill loses its Boot section, because `AGENTS.md` has the session
+booted before the skill is run.
 
 An issue on Igata reports that dream has now made the same adaptation as scena.
 alimanfoo/igata#43 says the recommendation can be revised if other projects find

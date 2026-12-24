@@ -45,6 +45,21 @@ practice:
   [issue 1171](https://github.com/alimanfoo/dream/issues/1171) is to correct the
   rest.
 
+## Define an Agent Boot Sequence
+
+[`AGENTS.md`](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#boot-sequence)
+states the steps that a coding agent takes at the start of each harness session,
+and again after its context is compacted. They adapt Igata's
+[Define an Agent Boot Sequence](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/define-an-agent-boot-sequence.md)
+practice:
+
+- **Recommendation 2**, to include reading the maintained developer
+  documentation in full. The steps leave out three documents, each needed only
+  for one task: the [release checklist](release.md) and the
+  [measurement](measurement.md), for a release, and the
+  [sources for the guide to agent mechanics](agent-mechanics-sources.md), for a
+  change to that guide.
+
 ## Engineering standard
 
 [The standard](standard.md) sets the criteria that dream is held to, how each is
@@ -76,7 +91,6 @@ changelog alone; both change only at a release.
 
 `AGENTS.md` states these practices:
 
-- [how a harness session starts](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#starting-a-session);
 - [which documents define dream's terms, behaviour and quality criteria](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#the-enduring-documents),
   and that a change keeps them true;
 - [how a proposed change is judged](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge);
