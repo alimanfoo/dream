@@ -27,5 +27,5 @@ request, and a pull request can't be merged until its lint job has passed. That
 goes for administrators too.
 
 A pull request can still weaken the checks themselves, by taking out a hook or
-excluding a file from one. Nothing stops that but review, so look hard at any
-change to `.pre-commit-config.yaml`, `lint.yml` or `scripts/`.
+loosening a rule. Only review stops that, so look hard at any change to the
+hooks, their settings or the lint job.
