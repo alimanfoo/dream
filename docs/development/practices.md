@@ -24,8 +24,9 @@ Igata's
 practice:
 
 - **Recommendation 2**, to leave out how the product works inside. The stories
-  say where an agent uses subagents, and how the work of similar skills differs,
-  because a user chooses between skills by how thoroughly each one works.
+  say which work an agent gives to subagents, and what `dream:less` leaves out
+  that `dream:smith` does. Both tell a user how thoroughly the work is done and
+  checked, which is much of what a skill offers them.
 - **Recommendation 3**, to describe the errors that users make and the faults
   that are expected. The stories say little about either.
   [Issue 1153](https://github.com/alimanfoo/dream/issues/1153) is to add them,
