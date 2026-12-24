@@ -44,8 +44,10 @@ nav:
   - Reference:
       - compatibility.md
       - changelog.md
+      - SECURITY.md
   - Development:
       - development/practices.md
+      - development/documentation.md
       - development/vocabulary.md
       - development/behaviour.md
       - development/standard.md

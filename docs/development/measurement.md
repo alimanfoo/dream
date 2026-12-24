@@ -454,11 +454,11 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   The only hits are the standard's own description of the measure, and this
   line.
 
-- **Docs by purpose.** Read the `nav` in `mkdocs.yml`, and list the links on the
-  home page, the Reference pages and the README:
+- **Docs by purpose.** Read the `nav` in `mkdocs.yml`, read each document
+  against the register, and list the links in the user documentation:
 
   ```bash
-  grep -no '](\([^)]*\))' docs/index.md docs/compatibility.md docs/changelog.md README.md
+  grep -no '](\([^)]*\))' docs/index.md docs/compatibility.md docs/changelog.md docs/SECURITY.md
   grep -no 'href="[^"]*"' overrides/home.html
   ```
 
@@ -480,10 +480,10 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   Read each description with `gh pr view <N> --json title,author,body`, and
   check it for each of the definition of done's eleven titles in bold.
 
-- **True documents and Versioned contract.** Read each document named in True
-  documents whole, and check each statement it makes about the plugin against
-  the plugin. For the version, run the skill-name comparison and the diff of the
-  interface's files from step 1 of the checklist.
+- **True documents and Versioned contract.** Read each maintained document
+  whole, and check each statement it makes about the plugin against the plugin.
+  For the version, run the skill-name comparison and the diff of the interface's
+  files from step 1 of the checklist.
 
 - **Few concepts.** Count the entries in the vocabulary above "Deprecated
   terms", and list the commits that changed it since the last release:

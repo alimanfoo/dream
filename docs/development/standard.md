@@ -2,11 +2,11 @@
 
 This page defines the engineering standards that dream adheres to. It sets out
 the criteria the project is held to, how each is measured, and what enforces it.
-It is one of three enduring documents. The other two are
-[the vocabulary](vocabulary.md), which defines the terms for dream's domain, and
-[the stories](behaviour.md), which specify dream's intended behaviour as
-scenarios. Each story gives the user's goal, the steps that the user and the
-agents take, and the outcome. The page is adapted from
+It relies on two other documents: [the vocabulary](vocabulary.md), which defines
+the terms for dream's domain, and [the stories](behaviour.md), which specify
+dream's intended behaviour as scenarios. Each story gives the user's goal, the
+steps that the user and the agents take, and the outcome. The page is adapted
+from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
 
 The standard covers the plugin and its documentation. The plugin is the
@@ -137,9 +137,8 @@ term, and never by one of the
 
 #### True documents
 
-The documents that describe the plugin agree with its current behaviour. They
-are the three enduring documents, the compatibility page, the home page and
-`AGENTS.md`.
+The [maintained documents](documentation.md#maintained-documents) agree with the
+plugin's current behaviour.
 
 - Measure: the number of statements in those documents that the plugin
   contradicts.
@@ -151,16 +150,13 @@ are the three enduring documents, the compatibility page, the home page and
 
 #### Docs by purpose
 
-The documentation site is organised by audience into three sections. The home
-page tells a user how to install dream and what each skill does, in one table
-row per skill. Pages under Reference state what stays the same between releases
-and what each release changed. Pages under Development are for the people and
-coding agents who change dream. The README is a short introduction that links to
-the site.
+Each document is in the location that
+[the documentation guide](documentation.md#locations) gives its kind, and is
+written in the guide's [register](documentation.md#register).
 
-- Measure: the number of pages placed in a section for a different audience,
-  plus the number of links from the home page, the Reference pages or the README
-  to a Development page.
+- Measure: the number of documents in a location for a different kind, plus the
+  number of links from the user documentation to the developer documentation,
+  plus the number of documents with a passage that departs from the register.
 - Bar: zero.
 - Check: review of the site navigation in `mkdocs.yml` and of the documentation
   index, `.uncoded/docs.yaml`, which lists every Markdown file and its headings.
@@ -353,8 +349,8 @@ criterion.
 
 ## Measurement
 
-Before each release, every criterion is measured and the enduring documents are
-read against the plugin. The results replace the previous ones in
+Before each release, every criterion is measured and the maintained documents
+are read against the plugin. The results replace the previous ones in
 `docs/development/measurement.md`, which records how each measure was taken so
 that the next measurement can repeat it. The first release creates that page.
 Each shortfall is filed as an issue unless an open issue already covers it. A

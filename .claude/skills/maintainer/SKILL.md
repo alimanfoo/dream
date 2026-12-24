@@ -26,10 +26,10 @@ as a campaign.
 
 ### Triage issues
 
-Run `dream:sift`. Judge each issue by the enduring documents, "Design rationale"
-and "How we judge" in `AGENTS.md`. Afterwards, offer to gather the issues we
-accepted as sub-issues of one parent issue, and dispatch the parent as a
-campaign. Alternatively, some issues may instead go out on their own as
+Run `dream:sift`. Judge each issue by the maintained documents, "Design
+rationale" and "How we judge" in `AGENTS.md`. Afterwards, offer to gather the
+issues we accepted as sub-issues of one parent issue, and dispatch the parent as
+a campaign. Alternatively, some issues may instead go out on their own as
 standalone assignments.
 
 Then run a retrospective on the session. Look back over the judgments we made
@@ -44,7 +44,7 @@ learn how dreamcatcher works.
 
 ### Review a standalone assignment
 
-Read its pull request against its issue and the enduring documents, with the
+Read its pull request against its issue and the maintained documents, with the
 review comments that the agent left. When it changes a skill or a subagent file,
 also read the guide to agent mechanics by its path,
 `plugins/dream/skills/agent-mechanics/` (`SKILL.md`, `claude-code.md` and

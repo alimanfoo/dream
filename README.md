@@ -1,6 +1,7 @@
 # dream
 
-Skills for better software from coding agents with less input from you.
+dream is a plugin of skills for Claude Code and Codex, for building software
+with coding agents.
 
-Read the documentation at
-**[alimanfoo.github.io/dream](https://alimanfoo.github.io/dream/)**.
+- [User documentation](https://alimanfoo.github.io/dream/)
+- [Developer documentation](https://alimanfoo.github.io/dream/development/practices/)

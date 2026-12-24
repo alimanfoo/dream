@@ -4,11 +4,11 @@ template: home.html
 hide:
   - navigation
   - toc
-headline: Better software from coding agents, with less input from you
+headline: Skills for building software with coding agents
 lede:
-  Hand off a task and get back a planned, built and reviewed pull request. Or
-  work through requirements and design with the agent before any code. The
-  skills aim to help agents be thoughtful engineers, not just write code.
+  Give a coding agent a task, and it plans, builds and reviews the change on a
+  pull request. Or work through the requirements and the design with it first.
+  It can still get things wrong, so the last review is yours.
 ---
 
 ## Install
@@ -101,9 +101,9 @@ it at what the one before it wrote.
 
 Each review reads the branch against its open pull request's base, or against
 the repository's default branch when there is no pull request. You can give it a
-git range or a path instead. Smith and Big run the code and coherence reviews,
-then a simplification review, before they mark a pull request ready, and you can
-run the review skills yourself.
+git range or a path instead. `/dream:smith` and `/dream:big` run the code and
+coherence reviews, then a simplification review, before they mark a pull request
+ready, and you can run the review skills yourself.
 
 | Skill                     | What it looks for                                                      |
 | ------------------------- | ---------------------------------------------------------------------- |
@@ -132,5 +132,6 @@ claude --permission-mode auto
 codex --approve-for-me
 ```
 
-Smith and Less print the plugin version as they start. Quote that version when
-you [raise an issue](https://github.com/alimanfoo/dream/issues).
+`/dream:smith` and `/dream:less` print the plugin version as they start. Quote
+that version when you
+[raise an issue](https://github.com/alimanfoo/dream/issues).
