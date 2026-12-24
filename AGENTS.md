@@ -77,19 +77,19 @@ rationale, whenever you weigh a proposed change. Each records a lesson from past
 triage; add one only with the user's approval.
 
 - **Recorded behaviour outranks predicted behaviour.** How agents behave under a
-  skill is established by records of sessions that ran it: pull requests, issue
-  comments and session transcripts. A prediction made by reading the skill's
-  text is a hypothesis until such a record confirms it.
+  skill is established by records of harness sessions that ran it: pull
+  requests, issue comments and session transcripts. A prediction made by reading
+  the skill's text is a hypothesis until such a record confirms it.
 - **An instruction has a cost in every session.** Each instruction in a skill
-  adds tokens to the context of every session that invokes the skill, and
-  competes with the skill's other instructions for the model's attention. It
+  adds tokens to the context of every harness session that invokes the skill,
+  and competes with the skill's other instructions for the model's attention. It
   helps only in the cases it covers, so weigh that cost against how often those
   cases occur.
 - **Change the system that defines the behaviour.** When a fix in a skill would
-  restate how dreamcatcher, a harness or GitHub behaves, or compensate for that
-  behaviour, make the fix in that system instead. If the system is outside the
-  user's control, close the issue and record the behaviour as a limitation in
-  the closing comment.
+  restate how dreamcatcher, an agent harness or GitHub behaves, or compensate
+  for that behaviour, make the fix in that system instead. If the system is
+  outside the user's control, close the issue and record the behaviour as a
+  limitation in the closing comment.
 - **Weigh a measurement finding against the skill's purpose.** The release
   measurement reports each place where the plugin misses a criterion of the
   standard, such as Symmetry between paired skills. When the fix for a finding
@@ -122,8 +122,8 @@ voice as third-person instructions to the agent. For a Scena prompt, this
 applies to the prose inside elements. The XML structure is exempt.
 
 In every skill, write the frontmatter `description` in the third person, because
-the harness lists it in the coding agent's context, where the model reads it to
-choose a skill.
+the agent harness lists it in the coding agent's context, where the model reads
+it to choose a skill.
 
 ### Shared files
 
@@ -145,8 +145,8 @@ the scoped name `dream:foo`, which makes a reference to it ambiguous (see the
 
 Use these forms for references to skills, subagent types and labels:
 
-- Write a skill reference as `dream:foo`, with no leading slash. Both harnesses
-  resolve that identifier, so a coding agent can act on it as written.
+- Write a skill reference as `dream:foo`, with no leading slash. Both agent
+  harnesses resolve that identifier, so a coding agent can act on it as written.
 - Write `/dream:foo`, with a leading slash, where the reference stands for what
   a person types: the documentation site, a frontmatter `description:` field, a
   launch banner, and a line the agent shows the user.
@@ -225,9 +225,10 @@ uvx --with-requirements docs/requirements.txt mkdocs serve
 
 Users install a release, not main: dream's entry in the marketplace in
 `alimanfoo/marketplace` is pinned to the latest release's tagged commit. Make a
-release only when the user asks for one, in a session with them, by following
-[the release checklist](docs/development/release.md). It sets the version by the
-rules on [the compatibility page](docs/compatibility.md#versions).
+release only when the user asks for one, in a harness session with them, by
+following [the release checklist](docs/development/release.md). It sets the
+version by the rules on
+[the compatibility page](docs/compatibility.md#versions).
 
 The plugin's version lives only in `plugins/dream/.codex-plugin/plugin.json`.
 The version in `pyproject.toml` is a placeholder that `uv` requires; never

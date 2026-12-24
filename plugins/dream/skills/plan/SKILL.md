@@ -1,15 +1,15 @@
 ---
 name: plan
 description:
-  Produces an implementation plan, a list of steps that delivers the given
-  focus. Use only when explicitly invoked.
+  Produces an implementation plan, a list of implementation steps that delivers
+  the given focus. Use only when explicitly invoked.
 argument-hint: "<focus | text>"
 ---
 
 # dream:plan
 
-An implementation plan is the ordered list of steps that delivers the given
-focus. Each step is one idea and one commit.
+An implementation plan is the ordered list of implementation steps that delivers
+the given focus. Each step is one idea and one commit.
 
 Each step states a criterion that tells the implementer which work belongs in
 the step. The implementer applies the criterion when starting the step.

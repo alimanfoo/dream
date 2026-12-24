@@ -20,12 +20,12 @@ will run under, and both for a system meant to run under either. They are in the
 folder that holds this file, which under Claude Code is `${CLAUDE_SKILL_DIR}`.
 
 A coding agent has two components. The first is a language model, which predicts
-the next token of a text from the tokens before it. The second is a harness,
-such as Claude Code or Codex: the program around the model that provides its
-tools, runs the loop that chains its actions, and manages the context that the
-model sees. The model selects each action by emitting text, and the harness
-performs it. A session is one conversation between a user and a coding agent,
-run by a harness.
+the next token of a text from the tokens before it. The second is an agent
+harness, such as Claude Code or Codex: the program around the model that
+provides its tools, runs the loop that chains its actions, and manages the
+context that the model sees. The model selects each action by emitting text, and
+the harness performs it. A harness session is one conversation between a user
+and a coding agent, run by an agent harness.
 
 The model conditions only on the context of the request it receives. Every other
 mechanism in this guide, from the instruction files loaded at session start to
@@ -117,12 +117,12 @@ under [Hooks](#hooks).
 
 ### Across sessions
 
-Each new session starts with a fresh context window, without the conversation
-history of earlier sessions. Resuming a session reopens it and appends new
-messages to its existing conversation. Otherwise, content from an earlier
-session is in a new session's context only if something brings it in, such as
-the user's input, a tool result, a hook's output, or a file that the harness
-loads at session start, such as an instruction file.
+Each new harness session starts with a fresh context window, without the
+conversation history of earlier sessions. Resuming a session reopens it and
+appends new messages to its existing conversation. Otherwise, content from an
+earlier session is in a new session's context only if something brings it in,
+such as the user's input, a tool result, a hook's output, or a file that the
+harness loads at session start, such as an instruction file.
 
 ## The turn
 
@@ -230,8 +230,8 @@ inside subagents.
 ## Plugins
 
 A plugin is a directory of components, such as skills, subagent definitions and
-hooks, that a harness installs and loads as one unit. A plugin's name usually
-comes from its manifest, a JSON file in the plugin.
+hooks, that an agent harness installs and loads as one unit. A plugin's name
+usually comes from its manifest, a JSON file in the plugin.
 
 ### What a plugin contributes
 

@@ -412,8 +412,8 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   diff <(h plugins/dream/skills/code-review/SKILL.md) <(h plugins/dream/skills/coherence-review/SKILL.md)
   ````
 
-  To find text that applies under one harness, search outside the guide to agent
-  mechanics:
+  To find text that applies under one agent harness, search outside the guide to
+  agent mechanics:
 
   ```bash
   grep -rn -i -e 'claude code' -e 'codex' -e 'AskUserQuestion' -e 'harness' plugins/dream | grep -v '^plugins/dream/skills/agent-mechanics/'
@@ -437,9 +437,9 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   term split across a line break:
 
   ```bash
-  rg -niP '\bhosts?\b|agent harness|harness session|review lens|implementation step|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan|issue type|session type|\bcategor' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
+  rg -niP '\bhosts?\b|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan|issue type|session type|\bcategor' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
   rg -niw 'design|plans?|tasks?' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
-  rg -niUP 'agent\s+harness|harness\s+session|review\s+lens|implementation\s+step|requirements\s+brief|session\s+type|issue\s+type|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md'
+  rg -niUP 'requirements\s+brief|session\s+type|issue\s+type|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurement.md'
   ```
 
   Search the body and every comment of each open issue, fetched as under Current

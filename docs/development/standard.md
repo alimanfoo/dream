@@ -13,9 +13,9 @@ The standard covers the plugin and its documentation. The plugin is the
 directory `plugins/dream`: its skills, its subagent files in `agents/`, its
 manifest, and its shared files. A shared file is a file at the plugin's root
 that skills or subagent files reference, such as `branch-bases.md`. An entry
-point is a file that the harness loads without a reference from another file:
-each skill's `SKILL.md`, and the manifest. The documentation is the site built
-from `docs/`, the README and `AGENTS.md`. Every skill is held to the same
+point is a file that the agent harness loads without a reference from another
+file: each skill's `SKILL.md`, and the manifest. The documentation is the site
+built from `docs/`, the README and `AGENTS.md`. Every skill is held to the same
 criteria, whether it instructs a coding agent or is written in the user's voice.
 The repository's infrastructure, such as its CI workflows, its Dependabot
 configuration and its pre-commit configuration, is outside the scope of this
@@ -263,8 +263,9 @@ applies to one particular situation rather than stating a general rule. A
 special case exists only where a constraint outside the project requires it, and
 the ledger of special cases,
 [`docs/development/special-cases.md`](special-cases.md), records it with that
-constraint as its cause. For example, a step that differs by harness is a
-special case, and a difference between the harnesses is its external cause.
+constraint as its cause. For example, a step that differs by agent harness is a
+special case, and a difference between the agent harnesses is its external
+cause.
 
 - Measure: the number of special cases in the plugin that are not on the ledger,
   plus the number of ledger entries whose cause is a choice this project made.
@@ -292,7 +293,7 @@ Where two parts of the plugin are variants of one another, they have
 corresponding steps with corresponding names, and they share the text of any
 step that does the same thing in both. The pairs of variants are `dream:smith`
 and `dream:less`, `dream:code-review` and `dream:coherence-review`, and the
-instructions for the two harnesses, Claude Code and Codex.
+instructions for the two agent harnesses, Claude Code and Codex.
 
 - Measure: the number of steps that one member of a pair has and the other
   lacks, plus the number of steps that do the same thing in both members but are

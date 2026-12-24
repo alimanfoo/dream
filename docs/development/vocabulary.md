@@ -5,21 +5,24 @@ gives each one term. The plugin, the documentation and the issues use these
 terms with these meanings. A change that needs a new term, or a new meaning for
 one, adds it here.
 
+Where nothing else could be meant, a term may be shortened: coding agent to
+"agent", agent harness to "harness", harness session to "session",
+implementation step to "step" and review lens to "lens".
+
 Git's and GitHub's own terms, such as pull request, keep the meanings that they
 have there. Words for what dreamcatcher does, such as dispatch label, dispatch
 route, agent assignment, issue conversation, campaign and agent round, mean what
 [dreamcatcher's concepts page](https://alimanfoo.github.io/dreamcatcher/concepts/)
 says they mean.
 
-## harness
+## agent harness
 
 A program that calls a language model in a loop to work on software, and runs
 the tools that the model asks for, such as Claude Code or Codex.
 
 ## coding agent
 
-A language model and the harness that calls it, working together. Where nothing
-else could be meant, it is shortened to "agent".
+A language model and the agent harness that calls it, working together.
 
 ## user
 
@@ -30,7 +33,7 @@ The person who gives a coding agent its input, and on whose behalf it works.
 The sequence of tokens from which a coding agent's language model generates its
 next output.
 
-## session
+## harness session
 
 A conversation between a user and a coding agent, with a context of its own.
 
@@ -41,13 +44,13 @@ the agent answers without asking for another tool.
 
 ## skill
 
-A folder of instructions or information, described by its `SKILL.md`, that a
-harness makes available to a coding agent.
+A folder of instructions or information, described by its `SKILL.md`, that an
+agent harness makes available to a coding agent.
 
 ## subagent
 
-A coding agent that another coding agent starts within its session, to do a
-delegated task in a context of its own.
+A coding agent that another coding agent starts within its harness session, to
+do a delegated task in a context of its own.
 
 ## subagent file
 
@@ -56,8 +59,8 @@ the instructions that it starts from.
 
 ## plugin
 
-A directory of components, such as skills and subagent files, that a harness
-installs and loads as one unit.
+A directory of components, such as skills and subagent files, that an agent
+harness installs and loads as one unit.
 
 ## sub-issue
 
@@ -90,10 +93,14 @@ behaviour.
 
 A change that repairs incorrect behaviour.
 
+## implementation step
+
+A part of a change that is one idea and one commit.
+
 ## implementation plan
 
-An ordered list of steps that delivers a change in one pull request, each step
-one idea and one commit.
+An ordered list of implementation steps that delivers a change in one pull
+request.
 
 ## review
 
@@ -104,7 +111,7 @@ the work could be better.
 
 One claim that a review makes about the work it reads, with the evidence for it.
 
-## lens
+## review lens
 
 One narrow question that a review asks of the work it reads, such as whether a
 change introduces races.
@@ -144,16 +151,14 @@ A specification that divides a piece of work into stages.
 
 Each is deprecated only for the concept whose term is given.
 
-| Deprecated                         | Use instead                     |
-| ---------------------------------- | ------------------------------- |
-| agent harness, host                | harness                         |
-| harness session                    | session                         |
-| agent prompt, named agent          | subagent file                   |
-| child, child issue                 | sub-issue                       |
-| issue type, session type, category | change type                     |
-| implementation step, task          | step, of an implementation plan |
-| review lens                        | lens                            |
-| spec                               | specification                   |
-| brief, requirements brief          | requirements specification      |
-| design                             | design specification            |
-| campaign plan, plan                | roadmap                         |
+| Deprecated                         | Use instead                |
+| ---------------------------------- | -------------------------- |
+| host                               | agent harness              |
+| agent prompt, named agent          | subagent file              |
+| child, child issue                 | sub-issue                  |
+| issue type, session type, category | change type                |
+| task                               | implementation step        |
+| spec                               | specification              |
+| brief, requirements brief          | requirements specification |
+| design                             | design specification       |
+| campaign plan, plan                | roadmap                    |
