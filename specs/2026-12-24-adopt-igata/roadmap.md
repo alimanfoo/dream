@@ -114,7 +114,8 @@ step" are. The short forms are not allowed, so that a search can check the use
 of a term. Terms that are Git's or GitHub's own, such as pull request, need no
 entry. Where
 [Igata's vocabulary](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/development/vocabulary.md)
-has a term for the same concept, dream takes it.
+has a term for the same concept, dream takes it, except for "session", where
+dream keeps "harness session", as dreamcatcher does.
 
 The "Replaces:" lines become one list of deprecated terms at the end. Everything
 that reads those lines, or names the concepts page, follows: the stories, the
