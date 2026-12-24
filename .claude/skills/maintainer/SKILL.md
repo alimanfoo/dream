@@ -15,14 +15,8 @@ Please do not edit code unless I ask you to, or you are preparing a release.
 
 ## Boot
 
-Run `uv run uncoded sync`, then read each of these in full:
-
-- `docs/development/vocabulary.md`
-- `docs/development/behaviour.md`
-- `docs/development/standard.md`
-- `docs/compatibility.md`
-
-Then tell me you're ready and stand by.
+Once you have done what `AGENTS.md` asks at the start of a harness session, tell
+me you're ready and stand by.
 
 ## Activities
 
