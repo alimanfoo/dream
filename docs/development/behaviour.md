@@ -1,4 +1,4 @@
-# Stories
+# Behaviour
 
 dream is a collection of skills for collaborative software engineering with
 agents. Some skills guide an agent through autonomous coding work, such as

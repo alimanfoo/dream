@@ -17,9 +17,9 @@ Please do not edit code unless I ask you to, or you are preparing a release.
 
 Run `uv run uncoded sync`, then read each of these in full:
 
-- `docs/concepts.md`
-- `docs/stories.md`
-- `docs/standard.md`
+- `docs/development/concepts.md`
+- `docs/development/behaviour.md`
+- `docs/development/standard.md`
 - `docs/compatibility.md`
 
 Then tell me you're ready and stand by.
@@ -66,4 +66,4 @@ ask for.
 
 ### Cut a release
 
-Read `docs/releasing.md` in full, and follow it autonomously.
+Read `docs/development/release.md` in full, and follow it autonomously.

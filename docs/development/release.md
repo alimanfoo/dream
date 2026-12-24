@@ -1,8 +1,8 @@
-# Releasing
+# Release
 
 A release of dream is a commit on main, tagged `v<version>`, whose
 `plugins/dream/.codex-plugin/plugin.json` sets the plugin's `version` and whose
-[changelog](changelog.md) has a section for that version. A GitHub release is
+[changelog](../changelog.md) has a section for that version. A GitHub release is
 published from the tag. Users install dream from the marketplace in
 [`alimanfoo/marketplace`](https://github.com/alimanfoo/marketplace), whose entry
 for dream names the tagged commit of a release by its `sha`. Both agent
@@ -36,7 +36,7 @@ git log --merges --first-parent --oneline v<last>..HEAD
 ```
 
 The version's increment is the highest that any of them calls for, under the
-rules in [Versions](compatibility.md#versions) on the compatibility page. A
+rules in [Versions](../compatibility.md#versions) on the compatibility page. A
 change to the interface that the page defines calls for a major increment, and a
 change to what a skill does calls for a minor or patch increment. Compare each
 part of the interface with the last release directly, as well as through the
@@ -65,7 +65,7 @@ statements that agree is not a finding.
 
 The review also reads `dream:smith`, `dream:less`, `dream:big` and `dream:scout`
 against the version of dreamcatcher's agent contract that
-[the compatibility page](compatibility.md#dreamcatchers-contract) names, each
+[the compatibility page](../compatibility.md#dreamcatchers-contract) names, each
 under the role that the page gives it. A finding is a requirement that the
 contract places on a skill of that role and the skill does not meet, quoted from
 the contract.
@@ -76,7 +76,7 @@ request. The rest are filed in step 5.
 ## 3. Measure the standard
 
 Take the measure of every criterion in [the standard](standard.md), and replace
-`docs/measurement.md` with the results, as the standard's
+`docs/development/measurement.md` with the results, as the standard's
 [Measurement](standard.md#measurement) section describes. A shortfall is a
 measure that does not meet its criterion's bar.
 

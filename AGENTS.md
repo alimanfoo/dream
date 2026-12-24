@@ -29,10 +29,12 @@ Three documents define dream's vocabulary, its intended behaviour and its
 quality criteria. Read them before you work. A pull request that changes
 behaviour one of them describes updates that document too.
 
-- [`docs/concepts.md`](docs/concepts.md): the vocabulary.
-- [`docs/stories.md`](docs/stories.md): the intended behaviour.
-- [`docs/standard.md`](docs/standard.md): the quality criteria and the
-  definition of done.
+- [`docs/development/concepts.md`](docs/development/concepts.md): the
+  vocabulary.
+- [`docs/development/behaviour.md`](docs/development/behaviour.md): the intended
+  behaviour.
+- [`docs/development/standard.md`](docs/development/standard.md): the quality
+  criteria and the definition of done.
 
 ## Design rationale
 
@@ -100,8 +102,8 @@ loads from the installed plugin, which may be an older release.
 
 When you change the guide to agent mechanics, check each changed claim against
 the sources that
-[`docs/agent-mechanics-sources.md`](docs/agent-mechanics-sources.md) lists for
-its section, and add any new source to that list.
+[`docs/development/agent-mechanics-sources.md`](docs/development/agent-mechanics-sources.md)
+lists for its section, and add any new source to that list.
 
 ### Two kinds of skill
 
@@ -191,8 +193,8 @@ There is no test suite. The checks are the [pre-commit](https://pre-commit.com/)
 hooks in `.pre-commit-config.yaml`, which CI (`.github/workflows/lint.yml`) runs
 on every pull request and every push to main. Run them all with
 `uvx pre-commit run --all-files`. The standard's
-[Machine-checked rules](docs/standard.md#machine-checked-rules) says what each
-enforces.
+[Machine-checked rules](docs/development/standard.md#machine-checked-rules) says
+what each enforces.
 
 Prettier formats Markdown at 80 columns, and `uncoded sync` regenerates
 `.uncoded/docs.yaml` and the `uncoded-doc-navigation` skill. Don't hand-wrap
@@ -214,11 +216,11 @@ uvx --with-requirements docs/requirements.txt mkdocs serve
 
 ## Pull requests
 
-Answer [the definition of done](docs/standard.md#definition-of-done) in every
-pull request description, as the standard specifies. Keep the rest of the
-description short and current: say what the pull request does and why, and leave
-line-by-line detail to the diff. Update the description whenever a later commit
-changes what the pull request does.
+Answer [the definition of done](docs/development/standard.md#definition-of-done)
+in every pull request description, as the standard specifies. Keep the rest of
+the description short and current: say what the pull request does and why, and
+leave line-by-line detail to the diff. Update the description whenever a later
+commit changes what the pull request does.
 
 Say what the pull request changes for a user, and whether it renames or removes
 a name in [the interface](docs/compatibility.md#the-interface): the next
@@ -230,8 +232,9 @@ the changelog alone; both change only at a release.
 Users install a release, not main: dream's entry in the marketplace in
 `alimanfoo/marketplace` is pinned to the latest release's tagged commit. Make a
 release only when the user asks for one, in a harness session with them, by
-following [the release checklist](docs/releasing.md). It sets the version by the
-rules on [the compatibility page](docs/compatibility.md#versions).
+following [the release checklist](docs/development/release.md). It sets the
+version by the rules on
+[the compatibility page](docs/compatibility.md#versions).
 
 The plugin's version lives only in `plugins/dream/.codex-plugin/plugin.json`.
 The version in `pyproject.toml` is a placeholder that `uv` requires; never

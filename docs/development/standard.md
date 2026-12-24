@@ -4,7 +4,7 @@ This page defines the engineering standards that dream adheres to. It sets out
 the criteria the project is held to, how each is measured, and what enforces it.
 It is one of three enduring documents. The other two are
 [the concepts page](concepts.md), which defines the terms for dream's domain,
-and [the stories](stories.md), which specify dream's intended behaviour as
+and [the stories](behaviour.md), which specify dream's intended behaviour as
 scenarios. Each story gives the user's goal, the steps that the user and the
 agents take, and the outcome. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
@@ -53,7 +53,7 @@ Three mechanisms serve as checks:
 - **Review**: a reviewer's reading of a pull request before it merges, including
   its answers to the [definition of done](#definition-of-done).
 - **Release checks**: the consistency review, the issue sweep and the
-  [measurement](#measurement), which [the release checklist](releasing.md) runs
+  [measurement](#measurement), which [the release checklist](release.md) runs
   before each release, starting with the first release.
 
 Review is the check for every criterion that does not qualify for an automated
@@ -166,9 +166,9 @@ the site.
 
 #### Versioned contract
 
-[The compatibility page](compatibility.md) defines dream's public interface, and
-each release's version number follows from the release's changes, by the rules
-the page states.
+[The compatibility page](../compatibility.md) defines dream's public interface,
+and each release's version number follows from the release's changes, by the
+rules the page states.
 
 - Measure: whether the compatibility page states the interface, the rules for a
   major, minor and patch release, and the version of dreamcatcher's agent
@@ -211,6 +211,8 @@ pre-commit hooks:
 - `scripts/check_invisible_chars.py`: no text file contains an invisible
   character.
 - `uncoded sync`: the documentation index is current.
+- `mkdocs build --strict`: the documentation site builds, with every page in its
+  navigation.
 
 #### No suppressions
 
@@ -258,10 +260,11 @@ the evidence. A preference for a different design is not a finding.
 The plugin specifies behaviour by general rules. A special case is text that
 applies to one particular situation rather than stating a general rule. A
 special case exists only where a constraint outside the project requires it, and
-the ledger of special cases, [`docs/special-cases.md`](special-cases.md),
-records it with that constraint as its cause. For example, a step that differs
-by agent harness is a special case, and a difference between the agent harnesses
-is its external cause.
+the ledger of special cases,
+[`docs/development/special-cases.md`](special-cases.md), records it with that
+constraint as its cause. For example, a step that differs by agent harness is a
+special case, and a difference between the agent harnesses is its external
+cause.
 
 - Measure: the number of special cases in the plugin that are not on the ledger,
   plus the number of ledger entries whose cause is a choice this project made.
@@ -320,7 +323,7 @@ questions, or can give the reason a question does not apply.
    it changes?
 7. **Replaced things removed.** Does it remove what it replaces?
 8. **Names kept.** Does it leave unchanged every name in the interface that
-   [the compatibility page](compatibility.md) defines? If not, does its
+   [the compatibility page](../compatibility.md) defines? If not, does its
    description list each name it renames or removes?
 9. **Contract still met.** If it changes `dream:smith`, `dream:less`,
    `dream:big` or `dream:scout`, does the skill still meet the version of
@@ -351,7 +354,7 @@ criterion.
 
 Before each release, every criterion is measured and the enduring documents are
 read against the plugin. The results replace the previous ones in
-`docs/measurement.md`, which records how each measure was taken so that the next
-measurement can repeat it. The first release creates that page. Each shortfall
-is filed as an issue unless an open issue already covers it. A shortfall does
-not block a release.
+`docs/development/measurement.md`, which records how each measure was taken so
+that the next measurement can repeat it. The first release creates that page.
+Each shortfall is filed as an issue unless an open issue already covers it. A
+shortfall does not block a release.

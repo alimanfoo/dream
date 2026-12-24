@@ -30,6 +30,8 @@ the names that Igata recommends as they move:
 - `stories.md` becomes `behaviour.md`;
 - `releasing.md` becomes `release.md`.
 
+The headings of those two change to match their new names, as scena's do.
+
 `compatibility.md`, `changelog.md` and `index.md` stay in `docs/`, because they
 are for users.
 
@@ -44,11 +46,14 @@ A pre-commit hook builds the site in strict mode when `docs/`, `overrides/` or
 `mkdocs.yml` changes, as dreamcatcher's does, with the command that
 `.github/workflows/docs.yml` uses. The lint job runs every hook and is required
 on main, so a broken site can then no longer be merged. The docs workflow stays
-as it is.
+as it is. The standard's list of the hooks gains the new one, so that it stays
+true until stage 6 moves it.
 
 **Done when.** Every hook passes, the new one included. The diff of each moved
-document shows only paths and links changing. A search for the old paths finds
-them only in records.
+document shows only paths and links changing, apart from the two headings, the
+new hook in the standard's list, and the measurement's search of the concepts
+page's history, which now follows the page across the move. A search for the old
+paths finds them only in records.
 
 **Leaves for later.** The new name for `concepts.md`, which comes with its new
 content in stage 3. Redirects from the old addresses on the site: there are
