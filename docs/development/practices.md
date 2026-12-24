@@ -55,7 +55,9 @@ practice:
 
 - **Recommendation 2**, to include reading the maintained developer
   documentation in full. The steps leave out the [measurement](measurement.md),
-  which is long and which only a release needs.
+  which is long and which only a release needs, and the
+  [sources for the guide to agent mechanics](agent-mechanics-sources.md), a list
+  of links that only a change to that guide needs.
 
 ## Engineering standard
 
