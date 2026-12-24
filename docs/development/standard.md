@@ -142,21 +142,20 @@ plugin's current behaviour.
 
 - Measure: the number of statements in those documents that the plugin
   contradicts.
-- Bar: zero. When a pull request changes behaviour that one of them describes,
-  it updates that document and says so in its description.
+- Bar: zero.
 - Check: review, through the definition of done's
   [Documents still true](#definition-of-done) question, and the consistency
   review before each release.
 
 #### Docs by purpose
 
-Each document is in the location that
-[the documentation guide](documentation.md#locations) gives its kind, and is
-written in the guide's [register](documentation.md#register).
+Each document is kept where
+[the documentation guide](documentation.md#locations) says, and is written in
+its [register](documentation.md#register).
 
-- Measure: the number of documents in a location for a different kind, plus the
-  number of links from the user documentation to the developer documentation,
-  plus the number of documents with a passage that departs from the register.
+- Measure: the number of documents in the wrong place, plus the number of links
+  from the user documentation to the developer documentation, plus the number of
+  documents with a passage out of register.
 - Bar: zero.
 - Check: review of the site navigation in `mkdocs.yml` and of the documentation
   index, `.uncoded/docs.yaml`, which lists every Markdown file and its headings.

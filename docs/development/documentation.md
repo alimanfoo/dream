@@ -1,61 +1,59 @@
 # Documentation guide
 
-This guide is for those who write dream's documentation. The Markdown in
-`plugins/dream` is not documentation but the product itself, and this guide does
-not cover it.
+Read this before you write or change any of dream's documentation. It doesn't
+cover the Markdown in `plugins/dream`, which is the product.
 
 ## Locations
 
-- **User documentation** is for those who use dream. It is kept in `docs/`,
-  outside `docs/development/`. On the site it is the home page, which says how
+- **User documentation** is for people who use dream. It lives in `docs/`,
+  outside `docs/development/`. On the site, that's the home page, which says how
   to install dream and what each skill does, and the Reference section.
 - **Developer documentation** is for the people and coding agents who change
-  dream. It is kept in `docs/development/`, which is the Development section of
-  the site. The records of planned work are kept in `specs/`, each piece of work
-  in a dated folder.
-- **Entry points** are kept at the root of the repository: the README, which
-  links to the start of each kind of documentation, and `AGENTS.md`, which gives
-  a coding agent its boot sequence. `CLAUDE.md` imports `AGENTS.md`.
+  dream. It lives in `docs/development/`, which is the Development section of
+  the site. Plans for larger pieces of work live in `specs/`, with a dated
+  folder for each.
+- **The README and `AGENTS.md`** stay at the root of the repository, where
+  people and coding agents look for them. The README links to both kinds of
+  documentation. `AGENTS.md` tells a coding agent how to start. `CLAUDE.md` just
+  imports it.
 
-The user documentation links to no developer documentation. Only the README
-leads to both.
+Don't link from the user documentation to the developer documentation. Someone
+who only wants to use dream shouldn't end up reading about how it's made.
 
 ## Register
 
-All of dream's documentation is written as one experienced British developer
-would explain something to another, in British English.
+Write as one experienced British developer would explain something to another.
 
-British spelling is the least of it. If you wouldn't say it to a colleague,
-don't write it. Say what a thing does, and leave the reader to judge whether it
-is any good. Say what it does not do, and where it is likely to let them down.
-Understate rather than oversell: a reader who knows the subject will trust a
-plain account, and discount an enthusiastic one. Use a plain word where there is
-one, and a technical term where it is the exact one.
+That takes more than British spelling. If you wouldn't say it to a colleague,
+don't write it. Say what a thing does, and let the reader decide whether it's
+any good. Say what it doesn't do, and where it's likely to let them down. Don't
+oversell: someone who knows the subject will trust a plain account sooner than
+an enthusiastic one. Use plain words, and technical terms where they're the
+right ones.
 
 ## Maintained documents
 
-A maintained document describes dream as it is, and changes with it. When a
-change makes a maintained document inaccurate or incomplete, correct the
-document in the same pull request, and say so in the description.
+A maintained document describes dream as it is now. If your change makes one
+wrong or incomplete, correct it in the same pull request, and say so in the
+description.
 
-The maintained documents are the README, `AGENTS.md`, and every document in
-`docs/` and `docs/development/`, except for these records, which are left as
-they were written:
+The README, `AGENTS.md` and everything in `docs/` are maintained, apart from
+these records, which stay as they were written:
 
 - the changelog's section for each release;
-- the measurement's results, with its shortfalls and notes.
+- the measurement's results, shortfalls and notes.
 
-The documents in `specs/` are records too, once the work that they plan is
-finished.
+A plan in `specs/` is kept up to date while the work goes on, and becomes a
+record once it's finished.
 
 ## The site
 
-Add every new page to the navigation in `mkdocs.yml`. The site does not build
+Add every new page to the navigation in `mkdocs.yml`. The site won't build
 without it.
 
 When you add, remove or change what a skill does, update the home page,
-`docs/index.md`. Keep each skill to one table row, so that the table shows the
-whole plugin at a glance. When `dream:smith` changes the steps that it reports,
+`docs/index.md`. Keep each skill to one table row, so that people can see the
+whole plugin at a glance. If you change the steps that `dream:smith` reports,
 update the sample session in `overrides/home.html` to match.
 
 To preview the site:
@@ -66,6 +64,6 @@ uvx --with-requirements docs/requirements.txt mkdocs serve
 
 ## Formatting
 
-Prettier wraps Markdown at 80 columns when you commit, so do not wrap it by
-hand. `uncoded sync` generates `.uncoded/docs.yaml` and the
-`uncoded-doc-navigation` skill, so do not edit them.
+Prettier wraps Markdown at 80 columns when you commit, so don't wrap it by hand.
+Don't edit `.uncoded/docs.yaml` or the `uncoded-doc-navigation` skill either:
+`uncoded sync` generates them.
