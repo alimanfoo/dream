@@ -1,7 +1,7 @@
 # Measurement
 
 This page holds the latest measurement of dream against
-[the standard](standard.md). Step 3 of [the release checklist](releasing.md)
+[the standard](standard.md). Step 3 of [the release checklist](release.md)
 replaces it before each release. Earlier measurements are in Git history.
 
 Measured on 2026-12-19 for the 48.3.1 release. The plugin and the documentation
@@ -437,9 +437,9 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   search finds a multi-word term split across a line break:
 
   ```bash
-  rg -niP '\bhosts?\b|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan|issue type|session type|\bcategor' plugins/dream docs overrides README.md AGENTS.md -g '!docs/concepts.md' -g '!docs/measurement.md' -g '!docs/assets/**'
-  rg -niw 'design|plans?|tasks?' plugins/dream docs overrides README.md AGENTS.md -g '!docs/concepts.md' -g '!docs/measurement.md' -g '!docs/assets/**'
-  rg -niUP 'requirements\s+brief|session\s+type|issue\s+type|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/concepts.md' -g '!docs/measurement.md'
+  rg -niP '\bhosts?\b|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan|issue type|session type|\bcategor' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/concepts.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
+  rg -niw 'design|plans?|tasks?' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/concepts.md' -g '!docs/development/measurement.md' -g '!docs/assets/**'
+  rg -niUP 'requirements\s+brief|session\s+type|issue\s+type|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/concepts.md' -g '!docs/development/measurement.md'
   ```
 
   Search the body and every comment of each open issue, fetched as under Current
@@ -489,5 +489,5 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   and list the commits that changed it since the last release:
 
   ```bash
-  git log --oneline v<last>..HEAD -- docs/concepts.md
+  git log --oneline --follow v<last>..HEAD -- docs/development/concepts.md
   ```

@@ -45,13 +45,13 @@ nav:
       - compatibility.md
       - changelog.md
   - Development:
-      - concepts.md
-      - stories.md
-      - standard.md
-      - measurement.md
-      - releasing.md
-      - special-cases.md
-      - agent-mechanics-sources.md
+      - development/concepts.md
+      - development/behaviour.md
+      - development/standard.md
+      - development/measurement.md
+      - development/release.md
+      - development/special-cases.md
+      - development/agent-mechanics-sources.md
 
 markdown_extensions:
   - tables
