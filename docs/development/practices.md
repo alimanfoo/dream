@@ -32,7 +32,7 @@ practice:
 
 ## State Your Purpose
 
-[The purpose](purpose.md) says what problem dream addresses, and what it is to
+[The purpose](purpose.md) says what problem dream addresses, and what it aims to
 achieve. It adopts Igata's
 [State Your Purpose](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-purpose.md)
 practice.
