@@ -52,9 +52,9 @@ The manifest is a real file under `.codex-plugin/`, and
 when it installs a plugin and Claude Code follows them. `claude plugin validate`
 warns that it ignores the `interface` block; keep the block, which Codex needs.
 
-## References to skills, subagent types and labels
+## References to skills and subagent types
 
-Use these forms for references to skills, subagent types and labels:
+Use these forms for references to skills and subagent types:
 
 - Write a skill reference as `dream:foo`, with no leading slash. Both agent
   harnesses resolve that identifier, so a coding agent can act on it as written.
@@ -67,7 +67,6 @@ Use these forms for references to skills, subagent types and labels:
   reader came looking for. `scripts/validate_skill.py` checks this on commit.
 - Write a subagent-type identifier as `dream:foo`. That is what an `Agent`
   call's `subagent_type` takes.
-- Write an issue label as "dream:foo".
 
 ## Writing instructions for coding agents
 
