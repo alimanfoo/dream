@@ -19,9 +19,6 @@ section, and add any new source to that list.
 
 ## Writing instructions for coding agents
 
-These rules apply to skills and subagent files, which are instructions for
-coding agents.
-
 ### Two kinds of skill
 
 Most skills drive work that a coding agent does on its own, such as
@@ -61,8 +58,7 @@ Tell each agent only what it needs to do its task. An agent treats every line as
 a possible instruction, so background it does not need dilutes the instructions
 that matter and can lead it to act on an aside. Typical examples are how a
 mechanism works when the agent takes no part in it, why a past decision was
-made, and what another role does later. Before you add a piece of context, ask
-whether this reader needs it for its task.
+made, and what another role does later.
 
 ### Instruction paragraphs
 
@@ -79,8 +75,7 @@ instruction.
 
 Don't pin a rule to the incident. State a rule that arose from one failure for
 the general case. For example, a rule prompted by git verbs at the end of a
-numbered list of steps applies to git verbs anywhere. Examples illustrate a
-rule; they do not narrow it.
+numbered list of steps applies to git verbs anywhere.
 
 ### Keep rules small
 
@@ -94,11 +89,6 @@ Write `dream:foo` for a skill or a subagent type, so that a coding agent can act
 on the name as it stands. Write `/dream:foo` for what a person types.
 
 ## The plugin's files
-
-### Shared files
-
-Each file at the plugin's root holds one convention or guide that several skills
-follow. Reference the file from a skill; don't copy its content.
 
 ### Subagent files
 

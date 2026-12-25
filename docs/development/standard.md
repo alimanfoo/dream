@@ -4,9 +4,7 @@ This page defines the engineering standards that dream adheres to. It sets out
 the criteria the project is held to, how each is measured, and what enforces it.
 It relies on two other documents: [the vocabulary](vocabulary.md), which defines
 the terms for dream's domain, and [the stories](behaviour.md), which specify
-dream's intended behaviour as scenarios. Each story gives the user's goal, the
-steps that the user and the agents take, and the outcome. The page is adapted
-from
+dream's intended behaviour as scenarios. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
 
 The standard covers the plugin and its documentation. The plugin is the
@@ -52,12 +50,10 @@ Three mechanisms serve as checks:
   its answers to the [definition of done](#definition-of-done).
 - **Release checks**: the consistency review, the issue sweep and the
   [measurement](#measurement), which [the release checklist](release.md) runs
-  before each release, starting with the first release.
+  before each release.
 
 Review is the check for every criterion that does not qualify for an automated
-check under [Machine-checked rules](#machine-checked-rules). It is the intended
-check for those criteria, not a stopgap. Meeting the criteria is the goal;
-adding automated checks is not.
+check under [Machine-checked rules](#machine-checked-rules).
 
 ### Simplicity
 
@@ -331,6 +327,5 @@ criterion.
 Before each release, every criterion is measured and the maintained documents
 are read against the plugin. The results replace the previous ones in
 `docs/development/measurement.md`, which records how each measure was taken so
-that the next measurement can repeat it. The first release creates that page.
-Each shortfall is filed as an issue unless an open issue already covers it. A
-shortfall does not block a release.
+that the next measurement can repeat it. Each shortfall is filed as an issue
+unless an open issue already covers it. A shortfall does not block a release.
