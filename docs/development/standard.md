@@ -16,10 +16,10 @@ that skills or subagent files reference, such as `branch-bases.md`. An entry
 point is a file that the agent harness loads without a reference from another
 file: each skill's `SKILL.md`, and the manifest. The documentation is the site
 built from `docs/`, the README and `AGENTS.md`. Every skill is held to the same
-criteria, whether it instructs a coding agent or is written in the user's voice.
-The repository's infrastructure, such as its CI workflows, its Dependabot
-configuration and its pre-commit configuration, is outside the scope of this
-standard.
+criteria, whether it drives a coding agent's own work or shapes a dialogue with
+the user. The repository's infrastructure, such as its CI workflows, its
+Dependabot configuration and its pre-commit configuration, is outside the scope
+of this standard.
 
 ## The aim
 

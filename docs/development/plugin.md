@@ -22,6 +22,23 @@ section, and add any new source to that list.
 These rules apply to skills and subagent files, which are instructions for
 coding agents.
 
+### Two kinds of skill
+
+Most skills drive work that a coding agent does on its own, such as
+`dream:smith` and `dream:code-review`. Write these as instructions to the agent.
+
+The others shape a dialogue between a coding agent and the user: `dream:sift`,
+`dream:spark`, `dream:trace`, `dream:weave` and `dream:quest`. Such a skill is
+the user's side of the conversation, so write it in the user's voice, as if they
+had typed it: "ask me", "tell me only what you've read". Don't turn it into
+third-person instructions, or put its paragraphs in the order that
+[Instruction paragraphs](#instruction-paragraphs) gives. In a Scena prompt, this
+applies to the prose inside elements, not to the XML.
+
+In every skill, write the frontmatter `description` in the third person, because
+the agent harness lists it in the coding agent's context, where the model reads
+it to choose a skill.
+
 ### Tell each agent only what it needs
 
 Tell each agent only what it needs to do its task. An agent treats every line as
@@ -54,19 +71,6 @@ rule; they do not narrow it.
 A single sentence usually does the work of a prescriptive template. Do not add
 structure, such as mandatory closing sections, worked examples or taxonomies,
 unless the bare rule leaves a real ambiguity.
-
-### Two kinds of skill
-
-Most skills instruct a coding agent. The collaborative product management
-skills, `dream:sift`, `dream:spark`, `dream:trace`, `dream:weave` and
-`dream:quest`, are written in the user's voice, as if the user had typed them:
-"ask me", "tell me only what you've read". Do not rewrite a skill in the user's
-voice as third-person instructions to the agent. For a Scena prompt, this
-applies to the prose inside elements. The XML structure is exempt.
-
-In every skill, write the frontmatter `description` in the third person, because
-the agent harness lists it in the coding agent's context, where the model reads
-it to choose a skill.
 
 ### References to skills and subagent types
 
