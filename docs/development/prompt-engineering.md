@@ -56,8 +56,8 @@ step for filing it as issues.
 
 ## Put in only what the agent needs
 
-Every line of a skill costs something. It adds tokens to every harness session
-that invokes the skill, it competes with the other lines for the model's
+Every line of a prompt costs something. It adds tokens to every context that the
+prompt is loaded into, it competes with the other lines for the model's
 attention, and the agent may take it as an instruction.
 
 - **Leave out background** that the agent doesn't need for its task. It dilutes

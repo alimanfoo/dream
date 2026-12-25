@@ -269,11 +269,12 @@ The question: is this still how we want instructions to agents written?
 
 **Delivers.** `docs/development/prompt-engineering.md`, which takes "The
 repository", "Changing the plugin" and "Writing instructions for coding agents"
-from `AGENTS.md`. It also takes the rule on countering a tendency from "Design
-rationale", and the rule on what an instruction costs from "How we judge". The
-statement lists it as a practice of dream's own. The other projects have no such
-document, because dream does far more prompting than they do. The maintainer
-skill reviews against it, as one of the maintained documents.
+from `AGENTS.md`, except for what they say about the manifest, which goes to the
+ledger of special cases. It also takes the rule on countering a tendency from
+"Design rationale", and the rule on what an instruction costs from "How we
+judge". The statement lists it as a practice of dream's own. The other projects
+have no such document, because dream does far more prompting than they do. The
+maintainer skill reviews against it, as one of the maintained documents.
 
 **Done when.** Each rule is in the new document or has been dropped by the user
 at review, and none is left in `AGENTS.md`.
