@@ -17,58 +17,6 @@ When you change the guide to agent mechanics, check each changed claim against
 the sources that [the sources page](agent-mechanics-sources.md) lists for its
 section, and add any new source to that list.
 
-## Two kinds of skill
-
-Most skills instruct a coding agent. The collaborative product management
-skills, `dream:sift`, `dream:spark`, `dream:trace`, `dream:weave` and
-`dream:quest`, are written in the user's voice, as if the user had typed them:
-"ask me", "tell me only what you've read". Do not rewrite a skill in the user's
-voice as third-person instructions to the agent. For a Scena prompt, this
-applies to the prose inside elements. The XML structure is exempt.
-
-In every skill, write the frontmatter `description` in the third person, because
-the agent harness lists it in the coding agent's context, where the model reads
-it to choose a skill.
-
-## Shared files
-
-Each file at the plugin's root holds one convention or guide that several skills
-follow. Reference the file from a skill; don't copy its content.
-
-## Subagent files
-
-Keep a short subagent task inline in the skill that launches it. Move it to a
-subagent file in `plugins/dream/agents/` when it is long or more than one skill
-launches it.
-
-Name a subagent file for the task it performs, not for the skill that launches
-it, because under Claude Code a subagent and a skill with the same name share
-the scoped name `dream:foo`, which makes a reference to it ambiguous (see the
-[guide to agent mechanics](https://github.com/alimanfoo/dream/blob/main/plugins/dream/skills/agent-mechanics/claude-code.md#plugin-names)).
-
-## The manifest
-
-The manifest is a real file under `.codex-plugin/`, and
-`.claude-plugin/plugin.json` is a symlink to it, because Codex drops symlinks
-when it installs a plugin and Claude Code follows them. `claude plugin validate`
-warns that it ignores the `interface` block; keep the block, which Codex needs.
-
-## References to skills and subagent types
-
-Use these forms for references to skills and subagent types:
-
-- Write a skill reference as `dream:foo`, with no leading slash. Both agent
-  harnesses resolve that identifier, so a coding agent can act on it as written.
-- Write `/dream:foo`, with a leading slash, where the reference stands for what
-  a person types: the documentation site, a frontmatter `description:` field, a
-  launch banner, and a line the agent shows the user.
-- Drop the backticks in a frontmatter `description:` field, a Markdown heading,
-  or a fenced command block.
-- Write a skill file's title heading as `dream:foo`, so it names the skill a
-  reader came looking for. `scripts/validate_skill.py` checks this on commit.
-- Write a subagent-type identifier as `dream:foo`. That is what an `Agent`
-  call's `subagent_type` takes.
-
 ## Writing instructions for coding agents
 
 These rules apply to skills and subagent files, which are instructions for
@@ -94,13 +42,69 @@ their shape. Design history and the justification for a decision already made
 belong in the pull request description and the commit message, not in the
 instruction.
 
-Two further rules govern an instruction's content:
+### Generalise rules
 
-- **Generalise rules. Don't pin them to the incident.** State a rule that arose
-  from one failure for the general case. For example, a rule prompted by git
-  verbs at the end of a numbered list of steps applies to git verbs anywhere.
-  Examples illustrate a rule; they do not narrow it.
-- **Keep rules small.** A single sentence usually does the work of a
-  prescriptive template. Do not add structure, such as mandatory closing
-  sections, worked examples or taxonomies, unless the bare rule leaves a real
-  ambiguity.
+Don't pin a rule to the incident. State a rule that arose from one failure for
+the general case. For example, a rule prompted by git verbs at the end of a
+numbered list of steps applies to git verbs anywhere. Examples illustrate a
+rule; they do not narrow it.
+
+### Keep rules small
+
+A single sentence usually does the work of a prescriptive template. Do not add
+structure, such as mandatory closing sections, worked examples or taxonomies,
+unless the bare rule leaves a real ambiguity.
+
+### Two kinds of skill
+
+Most skills instruct a coding agent. The collaborative product management
+skills, `dream:sift`, `dream:spark`, `dream:trace`, `dream:weave` and
+`dream:quest`, are written in the user's voice, as if the user had typed them:
+"ask me", "tell me only what you've read". Do not rewrite a skill in the user's
+voice as third-person instructions to the agent. For a Scena prompt, this
+applies to the prose inside elements. The XML structure is exempt.
+
+In every skill, write the frontmatter `description` in the third person, because
+the agent harness lists it in the coding agent's context, where the model reads
+it to choose a skill.
+
+### References to skills and subagent types
+
+Use these forms for references to skills and subagent types:
+
+- Write a skill reference as `dream:foo`, with no leading slash. Both agent
+  harnesses resolve that identifier, so a coding agent can act on it as written.
+- Write `/dream:foo`, with a leading slash, where the reference stands for what
+  a person types: the documentation site, a frontmatter `description:` field, a
+  launch banner, and a line the agent shows the user.
+- Drop the backticks in a frontmatter `description:` field, a Markdown heading,
+  or a fenced command block.
+- Write a skill file's title heading as `dream:foo`, so it names the skill a
+  reader came looking for. `scripts/validate_skill.py` checks this on commit.
+- Write a subagent-type identifier as `dream:foo`. That is what an `Agent`
+  call's `subagent_type` takes.
+
+## The plugin's files
+
+### Shared files
+
+Each file at the plugin's root holds one convention or guide that several skills
+follow. Reference the file from a skill; don't copy its content.
+
+### Subagent files
+
+Keep a short subagent task inline in the skill that launches it. Move it to a
+subagent file in `plugins/dream/agents/` when it is long or more than one skill
+launches it.
+
+Name a subagent file for the task it performs, not for the skill that launches
+it, because under Claude Code a subagent and a skill with the same name share
+the scoped name `dream:foo`, which makes a reference to it ambiguous (see the
+[guide to agent mechanics](https://github.com/alimanfoo/dream/blob/main/plugins/dream/skills/agent-mechanics/claude-code.md#plugin-names)).
+
+### The manifest
+
+The manifest is a real file under `.codex-plugin/`, and
+`.claude-plugin/plugin.json` is a symlink to it, because Codex drops symlinks
+when it installs a plugin and Claude Code follows them. `claude plugin validate`
+warns that it ignores the `interface` block; keep the block, which Codex needs.
