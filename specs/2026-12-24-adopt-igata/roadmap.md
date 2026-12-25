@@ -318,16 +318,13 @@ no solution.
 The question: what is dream, and what only supports it?
 
 **Delivers.** `docs/development/product.md`, by Igata's Define Your Product.
-dream is a plugin of skills for Claude Code and Codex. Most of them work on
-their own, and four are also built for dreamcatcher to run under its contract.
-The product is `plugins/dream` and the documentation for its users, and
+dream is a plugin for Claude Code and Codex, containing skills and subagent
+files. The product is `plugins/dream` and the documentation for its users, and
 everything else supports it. The standard's own account of what the plugin is
 refers to this document.
 
-Who its users are is open. It is primarily for the software and product engineer
-whose work it does, but agents are users in a way too. scena's product document,
-which says whom Scena is for and then what agents do for them, is a place to
-start.
+Its users are software and product engineers. Coding agents follow the skills on
+their behalf.
 
 **Done when.** The user agrees the account of what dream is and whom it is for,
 and each part of the repository falls clearly inside the product or outside it.

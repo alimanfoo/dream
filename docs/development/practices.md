@@ -37,6 +37,13 @@ achieve. It adopts Igata's
 [State Your Purpose](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-purpose.md)
 practice.
 
+## Define Your Product
+
+[The product](product.md) says what dream is, who uses it and which parts of the
+repository make it. It adopts Igata's
+[Define Your Product](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/define-your-product.md)
+practice.
+
 ## Describe Product Behaviour
 
 [The stories](behaviour.md) describe what dream is meant to do for its users.

@@ -17,6 +17,7 @@ take these steps:
    - [docs/development/practices.md](docs/development/practices.md)
    - [docs/development/documentation.md](docs/development/documentation.md)
    - [docs/development/purpose.md](docs/development/purpose.md)
+   - [docs/development/product.md](docs/development/product.md)
    - [docs/development/vocabulary.md](docs/development/vocabulary.md)
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/standard.md](docs/development/standard.md)
