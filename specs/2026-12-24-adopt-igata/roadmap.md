@@ -302,7 +302,8 @@ user has given its substance:
 
 The document names the whole goal, then the part that dream takes, so that
 dreamcatcher's can do the same. The list of tendencies leaves `AGENTS.md`, and
-what the problem needs of it is stated here.
+what the problem needs of it is stated here. "Design rationale" holds nothing
+else by then, so it goes.
 
 **Done when.** The user agrees that it says why dream exists, and it prescribes
 no solution.
@@ -353,24 +354,22 @@ cured by an instruction against it, but countered with structure and, where
 possible, put to use. It may be naturalness said more sharply. The prompt
 engineering guide has the rule that follows from it.
 
-"How we judge" and what is left of "Design rationale" go from `AGENTS.md`. The
-lessons from past triage that are left are dropped, to be thought about again
-only if later triage shows the need. The maintainer skill loses the
-retrospective that adds to them, and judges issues by the purpose and
-principles. The rules for pull requests ask for any departure from a principle
-to be stated, with its reason.
+"How we judge" goes from `AGENTS.md`. The lessons from past triage that are left
+are dropped, to be thought about again only if later triage shows the need. The
+maintainer skill loses the retrospective that adds to them, and judges issues by
+the purpose and principles. The rules for pull requests ask for any departure
+from a principle to be stated, with its reason.
 
 **Done when.** The user agrees each principle, and nothing outside records
-refers to "How we judge" or "Design rationale".
+refers to "How we judge".
 
 **Leaves for later.** Questions that every proposal must answer. Igata has yet
 to decide whether they are a practice or only the principles applied to a
 change.
 
 **Needs.** Stage 2, for the statement and the rules for pull requests that it
-holds. Stage 9, which takes the list of tendencies out of "Design rationale"
-before the rest of it goes, and writes the purpose that the maintainer skill
-then judges by.
+holds. Stage 9, which writes the purpose that the maintainer skill then judges
+by.
 
 ## Stage 12: Tests (interactive)
 

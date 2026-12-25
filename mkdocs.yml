@@ -48,6 +48,7 @@ nav:
   - Development:
       - development/practices.md
       - development/documentation.md
+      - development/purpose.md
       - development/vocabulary.md
       - development/behaviour.md
       - development/standard.md

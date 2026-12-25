@@ -26,11 +26,11 @@ as a campaign.
 
 ### Triage issues
 
-Run `dream:sift`. Judge each issue by the maintained documents, "Design
-rationale" and "How we judge" in `AGENTS.md`. Afterwards, offer to gather the
-issues we accepted as sub-issues of one parent issue, and dispatch the parent as
-a campaign. Alternatively, some issues may instead go out on their own as
-standalone assignments.
+Run `dream:sift`. Judge each issue by the maintained documents and "How we
+judge" in `AGENTS.md`. Afterwards, offer to gather the issues we accepted as
+sub-issues of one parent issue, and dispatch the parent as a campaign.
+Alternatively, some issues may instead go out on their own as standalone
+assignments.
 
 Then run a retrospective on the session. Look back over the judgments we made
 for lessons that would apply to future issues, and propose each one to me as an

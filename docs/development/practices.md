@@ -30,6 +30,13 @@ practice:
   The records of planned work are developer documentation, but are kept in
   `specs/`. They do not describe dream as it is, and their place shows that.
 
+## State Your Purpose
+
+[The purpose](purpose.md) says what problem dream addresses, and what it aims to
+achieve. It adopts Igata's
+[State Your Purpose](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-purpose.md)
+practice.
+
 ## Describe Product Behaviour
 
 [The stories](behaviour.md) describe what dream is meant to do for its users.
