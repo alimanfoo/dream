@@ -31,6 +31,8 @@ agent left to itself starts building anyway.
 
 dream and [dreamcatcher](https://alimanfoo.github.io/dreamcatcher/) share an
 aim: to make high-quality, long-horizon, autonomous software engineering
-possible. dream's part is the quality of the work, from deciding what to build
-to finishing each change. dreamcatcher's part is keeping coding agents at work
-on it, with a person steering.
+possible. The ideas are worked out in collaboration, between a person and a
+coding agent. The implementation is then autonomous.
+
+dream's part is the quality of both. dreamcatcher's part is keeping coding
+agents at work on the implementation, with a person steering.
