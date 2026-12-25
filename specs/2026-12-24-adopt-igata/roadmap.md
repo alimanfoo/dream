@@ -269,9 +269,11 @@ The question: is this still how we want instructions to agents written?
 
 **Delivers.** `docs/development/plugin.md`, which takes "The repository",
 "Changing the plugin" and "Writing instructions for coding agents" from
-`AGENTS.md`, nearly word for word. The statement lists it as a practice of
-dream's own. The other projects have no such document, because dream does far
-more prompting than they do. The maintainer skill points to it.
+`AGENTS.md`. It also takes the rule on countering a tendency from "Design
+rationale", and the rule on what an instruction costs from "How we judge". The
+statement lists it as a practice of dream's own. The other projects have no such
+document, because dream does far more prompting than they do. The maintainer
+skill reviews against it, as one of the maintained documents.
 
 **Done when.** Each rule is in the new document or has been dropped by the user
 at review, and none is left in `AGENTS.md`.
@@ -304,9 +306,8 @@ what the problem needs of it is stated here.
 **Done when.** The user agrees that it says why dream exists, and it prescribes
 no solution.
 
-**Leaves for later.** The paragraph after the list, on countering a tendency
-with structure, which stage 11 takes up. How dream and dreamcatcher fit
-together, which is stage 10's.
+**Leaves for later.** How dream and dreamcatcher fit together, which is stage
+10's.
 
 **Needs.** Stage 2, for the statement that its entry joins.
 
@@ -348,13 +349,15 @@ than defining them again.
 
 One candidate for a principle of dream's own is that an agent's tendency is not
 cured by an instruction against it, but countered with structure and, where
-possible, put to use. It may be naturalness said more sharply.
+possible, put to use. It may be naturalness said more sharply. The plugin guide
+has the rule that follows from it.
 
 "How we judge" and what is left of "Design rationale" go from `AGENTS.md`. The
-lessons from past triage are dropped, to be thought about again only if later
-triage shows the need. The maintainer skill loses the retrospective that adds to
-them, and judges issues by the purpose and principles. The rules for pull
-requests ask for any departure from a principle to be stated, with its reason.
+lessons from past triage that are left are dropped, to be thought about again
+only if later triage shows the need. The maintainer skill loses the
+retrospective that adds to them, and judges issues by the purpose and
+principles. The rules for pull requests ask for any departure from a principle
+to be stated, with its reason.
 
 **Done when.** The user agrees each principle, and nothing outside records
 refers to "How we judge" or "Design rationale".

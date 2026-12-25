@@ -1,7 +1,8 @@
 # Documentation guide
 
 Read this before you write or change any of dream's documentation. It doesn't
-cover the Markdown in `plugins/dream`, which is the product.
+cover the Markdown in `plugins/dream`, which is the product. For that, see
+[the plugin guide](plugin.md).
 
 ## Locations
 
