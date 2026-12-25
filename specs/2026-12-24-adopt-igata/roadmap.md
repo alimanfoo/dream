@@ -250,8 +250,9 @@ a Changelog 1.1.0 lays out. Past sections stay as they are.
 The release checklist no longer writes the entries. It checks that none is
 missing, then puts them under the version and date. Only a release changes the
 version. The rules for pull requests say so, and the definition of done gains a
-question about the entry. "Releases and the manifest" moves from `AGENTS.md`
-into the release checklist.
+question about the entry. "Releases and the manifest" goes from `AGENTS.md`:
+what it says about releases moves into the release checklist, and what it says
+about the manifest joins "Changing the plugin", which stage 8 moves.
 
 **Done when.** The changelog has an "Unreleased" section holding an entry for
 each change since the last release that a user would notice, and the checklist

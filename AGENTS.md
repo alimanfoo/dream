@@ -129,6 +129,13 @@ it, because under Claude Code a subagent and a skill with the same name share
 the scoped name `dream:foo`, which makes a reference to it ambiguous (see the
 [guide to agent mechanics](plugins/dream/skills/agent-mechanics/claude-code.md#plugin-names)).
 
+### The manifest
+
+The manifest is a real file under `.codex-plugin/`, and
+`.claude-plugin/plugin.json` is a symlink to it, because Codex drops symlinks
+when it installs a plugin and Claude Code follows them. `claude plugin validate`
+warns that it ignores the `interface` block; keep the block, which Codex needs.
+
 ### References to skills, subagent types and labels
 
 Use these forms for references to skills, subagent types and labels:
@@ -181,21 +188,3 @@ Two further rules govern an instruction's content:
   prescriptive template. Do not add structure, such as mandatory closing
   sections, worked examples or taxonomies, unless the bare rule leaves a real
   ambiguity.
-
-## Releases and the manifest
-
-Users install a release, not main: dream's entry in the marketplace in
-`alimanfoo/marketplace` is pinned to the latest release's tagged commit. Make a
-release only when the user asks for one, in a harness session with them, by
-following [the release checklist](docs/development/release.md). It sets the
-version by the rules on
-[the compatibility page](docs/compatibility.md#versions).
-
-The plugin's version lives only in `plugins/dream/.codex-plugin/plugin.json`.
-The version in `pyproject.toml` is a placeholder that `uv` requires; never
-change it.
-
-The manifest is a real file under `.codex-plugin/`, and
-`.claude-plugin/plugin.json` is a symlink to it, because Codex drops symlinks
-when it installs a plugin and Claude Code follows them. `claude plugin validate`
-warns that it ignores the `interface` block; keep the block, which Codex needs.

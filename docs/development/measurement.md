@@ -478,7 +478,7 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   ```
 
   Read each description with `gh pr view <N> --json title,author,body`, and
-  check it for each of the definition of done's eleven titles in bold.
+  check it for each of the definition of done's titles in bold.
 
 - **True documents and Versioned contract.** Read each maintained document
   whole, and check each statement it makes about the plugin against the plugin.
