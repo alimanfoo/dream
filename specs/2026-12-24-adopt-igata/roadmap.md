@@ -273,7 +273,7 @@ The question: is this still how we want instructions to agents written?
 rationale", and the rule on what an instruction costs from "How we judge". The
 statement lists it as a practice of dream's own. The other projects have no such
 document, because dream does far more prompting than they do. The maintainer
-skill points to it.
+skill reviews against it, as one of the maintained documents.
 
 **Done when.** Each rule is in the new document or has been dropped by the user
 at review, and none is left in `AGENTS.md`.
