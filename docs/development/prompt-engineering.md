@@ -1,25 +1,26 @@
-# Plugin guide
+# Prompt engineering guide
 
-Read this before you change anything in `plugins/dream`, which is all that users
-install. Rules for developing the plugin go here. Rules that the installed
-skills follow go in the plugin.
+This guide says how to write dream's prompts, which are its skills, its subagent
+files and the files that they share. Read it before you change or review any of
+them.
 
-## Read the guides first
+Users install only `plugins/dream`, so a rule that a skill follows when it runs
+belongs there, not here.
 
-Before you change or review a skill or a subagent file, read the guide to agent
-mechanics in `plugins/dream/skills/agent-mechanics/`: `SKILL.md`, then
-`claude-code.md` and `codex.md`. Before you change or review code, read
-`plugins/dream/coherent-coding.md`. Read both from the working tree, not by
-invoking their skills: an invoked skill loads from the installed plugin, which
-may be an older release.
+## Read these first
 
-When you change the guide to agent mechanics, check each changed claim against
-the sources that [the sources page](agent-mechanics-sources.md) lists for its
-section, and add any new source to that list.
+- **The guide to agent mechanics** explains how the agent that reads your prompt
+  works. In `plugins/dream/skills/agent-mechanics/`, read `SKILL.md`, then
+  `claude-code.md` and `codex.md`.
+- **The coherent coding guide**, `plugins/dream/coherent-coding.md`, is written
+  for code, but most of it holds for prompts too: fix the root cause, make the
+  same edit everywhere, keep each fact in one place, and make every addition
+  prove itself.
 
-## Writing instructions for coding agents
+Read both from the working tree, not by invoking their skills: an invoked skill
+loads from the installed plugin, which may be an older release.
 
-### Three kinds of skill
+## Three kinds of skill
 
 Every skill is one of these kinds. When you add a skill, add it to its list.
 
@@ -36,13 +37,15 @@ Every skill is one of these kinds. When you add a skill, add it to its list.
   prompt, this applies to the prose inside elements, not to the XML.
 - **Skills that give knowledge** for a coding agent to work from:
   `dream:coherent-coding` and `dream:agent-mechanics`. Write these to explain
-  their subject, not to set the agent a task.
+  their subject, not to set the agent a task. When you change
+  `dream:agent-mechanics`, check it against
+  [its sources](agent-mechanics-sources.md).
 
 In every skill, write the frontmatter `description` in the third person, because
 the agent harness lists it in the coding agent's context, where the model reads
 it to choose a skill.
 
-### Counter a tendency with structure
+## Counter a tendency with structure
 
 Telling an agent not to show one of
 [its tendencies](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#design-rationale)
@@ -51,10 +54,10 @@ subagent, and where you can, put the tendency to work. For example, agents tend
 to drop work that they notice but leave out of scope, so `dream:smith` has a
 step for filing it as issues.
 
-### Put in only what the agent needs
+## Put in only what the agent needs
 
-Every line of a skill costs something. It adds tokens to every harness session
-that invokes the skill, it competes with the other lines for the model's
+Every line of a prompt costs something. It adds tokens to every context that the
+prompt is loaded into, it competes with the other lines for the model's
 attention, and the agent may take it as an instruction.
 
 - **Leave out background** that the agent doesn't need for its task. It dilutes
@@ -67,7 +70,7 @@ attention, and the agent may take it as an instruction.
   sections, worked examples or taxonomies, unless the bare rule leaves a real
   ambiguity.
 
-### Instruction paragraphs
+## Instruction paragraphs
 
 Order the parts of an instruction paragraph as condition, imperative, reason,
 examples, exceptions. Omit the parts you do not need, and keep the rest in that
@@ -78,20 +81,13 @@ their shape. Design history and the justification for a decision already made
 belong in the pull request description and the commit message, not in the
 instruction.
 
-### Generalise rules
+## Generalise rules
 
 Don't pin a rule to the incident. State a rule that arose from one failure for
 the general case. For example, a rule prompted by git verbs at the end of a
 numbered list of steps applies to git verbs anywhere.
 
-### References to skills and subagent types
-
-Write `dream:foo` for a skill or a subagent type, so that a coding agent can act
-on the name as it stands. Write `/dream:foo` for what a person types.
-
-## The plugin's files
-
-### Subagent files
+## Subagent files
 
 Keep a short subagent task inline in the skill that launches it. Move it to a
 subagent file in `plugins/dream/agents/` when it is long or more than one skill
@@ -102,9 +98,7 @@ it, because under Claude Code a subagent and a skill with the same name share
 the scoped name `dream:foo`, which makes a reference to it ambiguous (see the
 [guide to agent mechanics](https://github.com/alimanfoo/dream/blob/main/plugins/dream/skills/agent-mechanics/claude-code.md#plugin-names)).
 
-### The manifest
+## References to skills and subagent types
 
-The manifest is a real file under `.codex-plugin/`, and
-`.claude-plugin/plugin.json` is a symlink to it, because Codex drops symlinks
-when it installs a plugin and Claude Code follows them. `claude plugin validate`
-warns that it ignores the `interface` block; keep the block, which Codex needs.
+Write `dream:foo` for a skill or a subagent type, so that a coding agent can act
+on the name as it stands. Write `/dream:foo` for what a person types.
