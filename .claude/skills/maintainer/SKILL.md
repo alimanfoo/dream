@@ -45,10 +45,8 @@ learn how dreamcatcher works.
 ### Review a standalone assignment
 
 Read its pull request against its issue and the maintained documents, with the
-review comments that the agent left. When it changes a skill, a subagent file or
-code, also read the guides that "Read the guides first" in
-`docs/development/plugin.md` names for it, and check the change against the rest
-of that document. Recommend either merging or the changes to ask for.
+review comments that the agent left. Recommend either merging or the changes to
+ask for.
 
 ### Cut a release
 

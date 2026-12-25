@@ -6,11 +6,12 @@ skills follow go in the plugin.
 
 ## Read the guides first
 
-Before you change a skill or a subagent file, read the guide to agent mechanics
-in `plugins/dream/skills/agent-mechanics/`: `SKILL.md`, then `claude-code.md`
-and `codex.md`. Before you change code, read `plugins/dream/coherent-coding.md`.
-Read both from the working tree, not by invoking their skills: an invoked skill
-loads from the installed plugin, which may be an older release.
+Before you change or review a skill or a subagent file, read the guide to agent
+mechanics in `plugins/dream/skills/agent-mechanics/`: `SKILL.md`, then
+`claude-code.md` and `codex.md`. Before you change or review code, read
+`plugins/dream/coherent-coding.md`. Read both from the working tree, not by
+invoking their skills: an invoked skill loads from the installed plugin, which
+may be an older release.
 
 When you change the guide to agent mechanics, check each changed claim against
 the sources that [the sources page](agent-mechanics-sources.md) lists for its
