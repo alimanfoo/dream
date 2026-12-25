@@ -52,6 +52,7 @@ nav:
       - development/behaviour.md
       - development/standard.md
       - development/checks.md
+      - development/plugin.md
       - development/measurement.md
       - development/release.md
       - development/special-cases.md

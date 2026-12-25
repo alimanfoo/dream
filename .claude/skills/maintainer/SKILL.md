@@ -48,10 +48,9 @@ Read its pull request against its issue and the maintained documents, with the
 review comments that the agent left. When it changes a skill or a subagent file,
 also read the guide to agent mechanics by its path,
 `plugins/dream/skills/agent-mechanics/` (`SKILL.md`, `claude-code.md` and
-`codex.md`), and check the change against "Writing instructions for coding
-agents" in `AGENTS.md`. When it changes code under `scripts/`, read
-`plugins/dream/coherent-coding.md`. Recommend either merging or the changes to
-ask for.
+`codex.md`), and check the change against `docs/development/plugin.md`. When it
+changes code under `scripts/`, read `plugins/dream/coherent-coding.md`.
+Recommend either merging or the changes to ask for.
 
 ### Cut a release
 

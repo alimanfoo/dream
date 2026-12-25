@@ -120,6 +120,11 @@ the standard allows, with its cause.
 is what stays the same from one release to the next, and how a release's version
 follows from its changes.
 
+## Plugin guide
+
+[The plugin guide](plugin.md) says how to change the plugin, and how to write
+instructions for coding agents.
+
 ## Pull requests
 
 Answer [the definition of done](standard.md#definition-of-done) in every pull
@@ -134,12 +139,8 @@ release changes it.
 
 ## Practices stated elsewhere
 
-`AGENTS.md` states these practices:
-
-- [how a proposed change is judged](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge);
-- [how the plugin is changed](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#changing-the-plugin),
-  and
-  [how instructions for coding agents are written](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#writing-instructions-for-coding-agents).
+[`AGENTS.md`](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge)
+states how a proposed change is judged.
 
 [The maintainer skill](https://github.com/alimanfoo/dream/blob/main/.claude/skills/maintainer/SKILL.md)
 states how the user and a coding agent plan features, triage issues, dispatch
