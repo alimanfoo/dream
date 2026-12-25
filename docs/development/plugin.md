@@ -74,19 +74,8 @@ unless the bare rule leaves a real ambiguity.
 
 ### References to skills and subagent types
 
-Use these forms for references to skills and subagent types:
-
-- Write a skill reference as `dream:foo`, with no leading slash. Both agent
-  harnesses resolve that identifier, so a coding agent can act on it as written.
-- Write `/dream:foo`, with a leading slash, where the reference stands for what
-  a person types: the documentation site, a frontmatter `description:` field, a
-  launch banner, and a line the agent shows the user.
-- Drop the backticks in a frontmatter `description:` field, a Markdown heading,
-  or a fenced command block.
-- Write a skill file's title heading as `dream:foo`, so it names the skill a
-  reader came looking for. `scripts/validate_skill.py` checks this on commit.
-- Write a subagent-type identifier as `dream:foo`. That is what an `Agent`
-  call's `subagent_type` takes.
+Write `dream:foo` for a skill or a subagent type, so that a coding agent can act
+on the name as it stands. Write `/dream:foo` for what a person types.
 
 ## The plugin's files
 
