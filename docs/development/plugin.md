@@ -21,16 +21,20 @@ section, and add any new source to that list.
 
 ### Three kinds of skill
 
-- **Some drive work** that a coding agent does on its own, such as `dream:smith`
-  and `dream:code-review`. Write these as instructions to the agent.
-- **Some shape a dialogue** between a coding agent and the user: `dream:sift`,
-  `dream:spark`, `dream:trace`, `dream:weave` and `dream:quest`. Such a skill is
-  the user's side of the conversation, so write it in the user's voice, as if
-  they had typed it: "ask me", "tell me only what you've read". Don't turn it
-  into third-person instructions, or put its paragraphs in the order that
-  [Instruction paragraphs](#instruction-paragraphs) gives. In a Scena prompt,
-  this applies to the prose inside elements, not to the XML.
-- **Some give knowledge** for a coding agent to work from:
+Every skill is one of these kinds. When you add a skill, add it to its list.
+
+- **Skills that drive work** by a coding agent on its own: `dream:smith`,
+  `dream:less`, `dream:big`, `dream:scout`, `dream:plan`, `dream:code-review`,
+  `dream:coherence-review` and `dream:precedent-review`. Write these as
+  instructions to the agent.
+- **Skills that shape a dialogue** between a coding agent and the user:
+  `dream:sift`, `dream:spark`, `dream:trace`, `dream:weave` and `dream:quest`.
+  Such a skill is the user's side of the conversation, so write it in the user's
+  voice, as if they had typed it: "ask me", "tell me only what you've read".
+  Don't turn it into third-person instructions, or put its paragraphs in the
+  order that [Instruction paragraphs](#instruction-paragraphs) gives. In a Scena
+  prompt, this applies to the prose inside elements, not to the XML.
+- **Skills that give knowledge** for a coding agent to work from:
   `dream:coherent-coding` and `dream:agent-mechanics`. Write these to explain
   their subject, not to set the agent a task.
 
