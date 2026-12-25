@@ -39,6 +39,22 @@ In every skill, write the frontmatter `description` in the third person, because
 the agent harness lists it in the coding agent's context, where the model reads
 it to choose a skill.
 
+### Counter a tendency with structure
+
+Telling an agent not to show one of
+[its tendencies](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#design-rationale)
+doesn't remove it. Counter it with structure instead, such as a step or a
+subagent, and where you can, put the tendency to work. For example, agents tend
+to drop work that they notice but leave out of scope, so `dream:smith` has a
+step for filing it as issues.
+
+### Make each instruction earn its place
+
+Each instruction in a skill adds tokens to every harness session that invokes
+the skill, and competes with the skill's other instructions for the model's
+attention. It helps only in the cases it covers, so weigh that cost against how
+often those cases occur.
+
 ### Tell each agent only what it needs
 
 Tell each agent only what it needs to do its task. An agent treats every line as

@@ -47,12 +47,6 @@ The plugin is designed around these tendencies of coding agents:
   it.
 - **Reactivity**: answers what is asked and volunteers nothing.
 
-An instruction not to show a tendency does not remove it. The plugin counters
-each tendency with structure, such as a step or a subagent, and where it can,
-puts the tendency to work. For example, `dream:smith`'s Collect step has the
-agent file issues for the work it left out of scope, which perimeter fixation
-and reactivity would otherwise drop.
-
 ## How we judge
 
 Apply these judgments, alongside the maintained documents and the design
@@ -63,11 +57,6 @@ triage; add one only with the user's approval.
   skill is established by records of harness sessions that ran it: pull
   requests, issue comments and session transcripts. A prediction made by reading
   the skill's text is a hypothesis until such a record confirms it.
-- **An instruction has a cost in every session.** Each instruction in a skill
-  adds tokens to the context of every harness session that invokes the skill,
-  and competes with the skill's other instructions for the model's attention. It
-  helps only in the cases it covers, so weigh that cost against how often those
-  cases occur.
 - **Change the system that defines the behaviour.** When a fix in a skill would
   restate how dreamcatcher, an agent harness or GitHub behaves, or compensate
   for that behaviour, make the fix in that system instead. If the system is
