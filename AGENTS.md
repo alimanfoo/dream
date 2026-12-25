@@ -20,7 +20,7 @@ take these steps:
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/standard.md](docs/development/standard.md)
    - [docs/development/checks.md](docs/development/checks.md)
-   - [docs/development/plugin.md](docs/development/plugin.md)
+   - [docs/development/prompt-engineering.md](docs/development/prompt-engineering.md)
    - [docs/development/special-cases.md](docs/development/special-cases.md)
    - [docs/compatibility.md](docs/compatibility.md)
 

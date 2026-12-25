@@ -2,7 +2,7 @@
 
 Read this before you write or change any of dream's documentation. It doesn't
 cover the Markdown in `plugins/dream`, which is the product. For that, see
-[the plugin guide](plugin.md).
+[the prompt engineering guide](prompt-engineering.md).
 
 ## Locations
 

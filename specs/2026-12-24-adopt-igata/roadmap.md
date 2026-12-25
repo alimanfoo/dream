@@ -267,9 +267,9 @@ holds.
 
 The question: is this still how we want instructions to agents written?
 
-**Delivers.** `docs/development/plugin.md`, which takes "The repository",
-"Changing the plugin" and "Writing instructions for coding agents" from
-`AGENTS.md`. It also takes the rule on countering a tendency from "Design
+**Delivers.** `docs/development/prompt-engineering.md`, which takes "The
+repository", "Changing the plugin" and "Writing instructions for coding agents"
+from `AGENTS.md`. It also takes the rule on countering a tendency from "Design
 rationale", and the rule on what an instruction costs from "How we judge". The
 statement lists it as a practice of dream's own. The other projects have no such
 document, because dream does far more prompting than they do. The maintainer
@@ -349,8 +349,8 @@ than defining them again.
 
 One candidate for a principle of dream's own is that an agent's tendency is not
 cured by an instruction against it, but countered with structure and, where
-possible, put to use. It may be naturalness said more sharply. The plugin guide
-has the rule that follows from it.
+possible, put to use. It may be naturalness said more sharply. The prompt
+engineering guide has the rule that follows from it.
 
 "How we judge" and what is left of "Design rationale" go from `AGENTS.md`. The
 lessons from past triage that are left are dropped, to be thought about again

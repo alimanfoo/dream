@@ -120,10 +120,16 @@ the standard allows, with its cause.
 is what stays the same from one release to the next, and how a release's version
 follows from its changes.
 
-## Plugin guide
+## Prompt engineering guide
 
-[The plugin guide](plugin.md) says how to change the plugin, and how to write
-instructions for coding agents.
+[The prompt engineering guide](prompt-engineering.md) says how to write dream's
+prompts, which are its skills, its subagent files and the files that they share.
+
+## Coding style guide
+
+[The coherent coding guide](https://github.com/alimanfoo/dream/blob/main/plugins/dream/coherent-coding.md),
+which is part of the plugin, is also dream's own coding style guide. Read it
+before you change or review the code in `scripts/`.
 
 ## Pull requests
 
