@@ -1,8 +1,8 @@
 # Prompt engineering guide
 
-This guide is to dream's prompts what a coding style guide is to code. The
-prompts are the skills in `plugins/dream`, the subagent files, and the files
-that they share. Read it before you change or review any of them.
+This guide says how to write dream's prompts, which are its skills, its subagent
+files and the files that they share. Read it before you change or review any of
+them.
 
 Users install only `plugins/dream`, so a rule that a skill follows when it runs
 belongs there, not here.
