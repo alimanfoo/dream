@@ -51,20 +51,21 @@ subagent, and where you can, put the tendency to work. For example, agents tend
 to drop work that they notice but leave out of scope, so `dream:smith` has a
 step for filing it as issues.
 
-### Make each instruction earn its place
+### Put in only what the agent needs
 
-Each instruction in a skill adds tokens to every harness session that invokes
-the skill, and competes with the skill's other instructions for the model's
-attention. It helps only in the cases it covers, so weigh that cost against how
-often those cases occur.
+Every line of a skill costs something. It adds tokens to every harness session
+that invokes the skill, it competes with the other lines for the model's
+attention, and the agent may take it as an instruction.
 
-### Tell each agent only what it needs
-
-Tell each agent only what it needs to do its task. An agent treats every line as
-a possible instruction, so background it does not need dilutes the instructions
-that matter and can lead it to act on an aside. Typical examples are how a
-mechanism works when the agent takes no part in it, why a past decision was
-made, and what another role does later.
+- **Leave out background** that the agent doesn't need for its task. It dilutes
+  the instructions that matter, and can lead the agent to act on an aside.
+  Typical examples are how a mechanism works when the agent takes no part in it,
+  why a past decision was made, and what another role does later.
+- **Weigh each rule** against how often the cases that it covers occur.
+- **Keep each rule small.** A single sentence usually does the work of a
+  prescriptive template. Don't add structure, such as mandatory closing
+  sections, worked examples or taxonomies, unless the bare rule leaves a real
+  ambiguity.
 
 ### Instruction paragraphs
 
@@ -82,12 +83,6 @@ instruction.
 Don't pin a rule to the incident. State a rule that arose from one failure for
 the general case. For example, a rule prompted by git verbs at the end of a
 numbered list of steps applies to git verbs anywhere.
-
-### Keep rules small
-
-A single sentence usually does the work of a prescriptive template. Do not add
-structure, such as mandatory closing sections, worked examples or taxonomies,
-unless the bare rule leaves a real ambiguity.
 
 ### References to skills and subagent types
 
