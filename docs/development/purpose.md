@@ -16,11 +16,11 @@ Part of the reason is the way that coding agents tend to work:
 - They defer to the person rather than to the evidence, attempt an unclear
   request rather than question it, and volunteer nothing.
 - They lose hold of what came earlier as a session grows, and start the next one
-  knowing only what the repository and the conversation tell them.
+  knowing only what they're given and what's in the repository.
 
 Each change can look reasonable by itself. Over many of them, the software gets
-harder to understand and harder to change, unless someone reads all of it
-closely.
+harder to understand and harder to change. Someone can stop that by reading all
+of it closely, but then the agent isn't really working on its own.
 
 The rest of the reason comes before any code. A large piece of work needs
 someone to settle what it's for, how it should be designed and what to build
