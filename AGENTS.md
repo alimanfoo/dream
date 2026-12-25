@@ -16,6 +16,7 @@ take these steps:
    that every change follows.
    - [docs/development/practices.md](docs/development/practices.md)
    - [docs/development/documentation.md](docs/development/documentation.md)
+   - [docs/development/purpose.md](docs/development/purpose.md)
    - [docs/development/vocabulary.md](docs/development/vocabulary.md)
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/standard.md](docs/development/standard.md)
@@ -26,32 +27,11 @@ take these steps:
 
 After your context is compacted, take the steps again before you go on.
 
-## Design rationale
-
-The plugin is designed around these tendencies of coding agents:
-
-- **Perimeter fixation**: fixes the site a request names, not the cause, and
-  stops at a boundary it has set itself.
-- **Shallow code reading**: guesses names and searches for them instead of
-  tracing the code, so misses what the guess did not name.
-- **Over-engineering**: adds abstraction the requirement does not justify, with
-  no limit on complexity.
-- **Addition over removal**: adds lines rather than deleting them.
-- **Sycophancy**: defers to the person it works with rather than to the
-  evidence.
-- **Literal-mindedness**: follows the instance and misses the general rule.
-- **Saliency decay**: attends less to earlier context as a session grows.
-- **No memory between sessions**: starts each session with only what its context
-  and the repository provide.
-- **Over-eagerness**: attempts an underspecified request instead of questioning
-  it.
-- **Reactivity**: answers what is asked and volunteers nothing.
-
 ## How we judge
 
-Apply these judgments, alongside the maintained documents and the design
-rationale, whenever you weigh a proposed change. Each records a lesson from past
-triage; add one only with the user's approval.
+Apply these judgments, alongside the maintained documents, whenever you weigh a
+proposed change. Each records a lesson from past triage; add one only with the
+user's approval.
 
 - **Recorded behaviour outranks predicted behaviour.** How agents behave under a
   skill is established by records of harness sessions that ran it: pull
