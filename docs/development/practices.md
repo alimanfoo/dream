@@ -44,6 +44,14 @@ repository make it. It adopts Igata's
 [Define Your Product](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/define-your-product.md)
 practice.
 
+## State Your Principles
+
+[The principles](principles.md) guide the choices that no practice or criterion
+decides. They adopt Igata's
+[State Your Principles](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-principles.md)
+practice. If a pull request departs from a principle, say so in its description,
+and why.
+
 ## Describe Product Behaviour
 
 [The stories](behaviour.md) describe what dream is meant to do for its users.
@@ -157,10 +165,7 @@ What the pull request changes for a user goes in
 [the changelog](#keep-a-changelog). Leave the version alone, because only a
 release changes it.
 
-## Practices stated elsewhere
-
-[`AGENTS.md`](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge)
-states how a proposed change is judged.
+## Maintainer skill
 
 [The maintainer skill](https://github.com/alimanfoo/dream/blob/main/.claude/skills/maintainer/SKILL.md)
 states how the user and a coding agent plan features, triage issues, dispatch

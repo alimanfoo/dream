@@ -346,10 +346,10 @@ naturalness, simplicity, clarity, consistency and elegance. The last four are
 already the aims of dream's standard, which then refers to the principles rather
 than defining them again.
 
-One candidate for a principle of dream's own is that an agent's tendency is not
-cured by an instruction against it, but countered with structure and, where
-possible, put to use. It may be naturalness said more sharply. The prompt
-engineering guide has the rule that follows from it.
+Simplicity comes first, because coding agents tend to add and to complicate.
+Naturalness covers working with an agent's tendencies, and the prompt
+engineering guide has the rule that follows from it. Rhythm, the breath in
+Igata's principles, joins them as a sixth.
 
 "How we judge" goes from `AGENTS.md`. The lessons from past triage that are left
 are dropped, to be thought about again only if later triage shows the need. The
