@@ -50,9 +50,9 @@ it to choose a skill.
 
 The prompt that `dream:sift` plays is written in
 [Scena](https://alimanfoo.github.io/scena/), a scripting language that makes a
-prompt's control flow explicit in XML and leaves the rest as prose. This is an
-experiment. Unless the user asks for it, don't move another skill to Scena,
-write a new one in it, or move `dream:sift` back to Markdown.
+prompt's control flow explicit in XML and leaves the rest as prose. dream's use
+of it is an experiment. Unless the user asks for it, don't move another skill to
+Scena, write a new one in it, or move `dream:sift` back to Markdown.
 
 ## Counter a tendency with structure
 
