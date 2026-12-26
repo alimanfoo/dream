@@ -14,12 +14,13 @@ These principles guide our choices where no practice or criterion decides.
   stated once, and the parts fit one another.
 - **Elegance**, 理一分殊 _riitsu bunshu_, one principle, many instances: each
   statement and each design holds generally, not for a single case.
-- **Rhythm**, 呼吸 _kokyū_, breath: a person and a coding agent each take their
-  part, and leave room for the other's, so that their collaboration is fruitful.
+- **Collaboration**, 連歌 _renga_, linked verse: a person and a coding agent
+  create together what neither could alone.
 
 ## Sources
 
 - [Scena's principles](https://github.com/alimanfoo/scena/blob/main/docs/development/principles.md),
   for the first five, and the sources that they give.
-- [Igata's principles](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/development/principles.md),
-  for rhythm. Its image is 阿吽の呼吸 _a-un no kokyū_, two who breathe as one.
+- Earl Miner, _Japanese Linked Poetry_, 1979, for collaboration. In _Minase
+  sangin hyakuin_, of 1488, the poets Sōgi, Shōhaku and Sōchō composed a hundred
+  verses together, taking turns.
