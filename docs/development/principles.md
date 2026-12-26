@@ -14,13 +14,16 @@ These principles guide our choices where no practice or criterion decides.
   stated once, and the parts fit one another.
 - **Elegance**, 理一分殊 _riitsu bunshu_, one principle, many instances: each
   statement and each design holds generally, not for a single case.
-- **Collaboration**, 連歌 _renga_, linked verse: a person and a coding agent
-  create together what neither could alone.
+- **Collaboration**, 取り合わせ _toriawase_, the art of combining: each design
+  brings out the different strengths of a person and a coding agent, so that
+  together they create what neither could alone.
 
 ## Sources
 
 - [Scena's principles](https://github.com/alimanfoo/scena/blob/main/docs/development/principles.md),
   for the first five, and the sources that they give.
-- Earl Miner, _Japanese Linked Poetry_, 1979, for collaboration. In _Minase
-  sangin hyakuin_, of 1488, the poets Sōgi, Shōhaku and Sōchō composed a hundred
-  verses together, taking turns.
+- The tea ceremony, for collaboration. Its host chooses and combines the
+  utensils, the scroll and the flowers so that each shows the others at their
+  best. See
+  [The Japanese Tea Ceremony](https://www.metmuseum.org/toah/hd/jtea/hd_jtea.htm),
+  from the Metropolitan Museum of Art.

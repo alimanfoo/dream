@@ -349,8 +349,8 @@ than defining them again.
 Simplicity comes first, because coding agents tend to add and to complicate.
 Naturalness covers working with an agent's tendencies, and the prompt
 engineering guide has the rule that follows from it. Collaboration joins them as
-a sixth, and is dream's own: a person and a coding agent create together what
-neither could alone.
+a sixth, and is dream's own: each design brings out the different strengths of a
+person and a coding agent.
 
 "How we judge" goes from `AGENTS.md`. The lessons from past triage that are left
 are dropped, to be thought about again only if later triage shows the need. The
