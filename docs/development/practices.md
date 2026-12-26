@@ -44,6 +44,19 @@ repository make it. It adopts Igata's
 [Define Your Product](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/define-your-product.md)
 practice.
 
+## State Your Principles
+
+[The principles](principles.md) guide how we design and develop dream. They
+adapt Igata's
+[State Your Principles](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-principles.md)
+practice:
+
+- **Requirement 2**, to say when a change departs from a principle, and why.
+  dream doesn't ask for this, because its principles are weighed against each
+  other, not kept or broken.
+  [Igata's issue 93](https://github.com/alimanfoo/igata/issues/93) proposes to
+  drop the requirement.
+
 ## Describe Product Behaviour
 
 [The stories](behaviour.md) describe what dream is meant to do for its users.
@@ -157,10 +170,7 @@ What the pull request changes for a user goes in
 [the changelog](#keep-a-changelog). Leave the version alone, because only a
 release changes it.
 
-## Practices stated elsewhere
-
-[`AGENTS.md`](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#how-we-judge)
-states how a proposed change is judged.
+## Maintainer skill
 
 [The maintainer skill](https://github.com/alimanfoo/dream/blob/main/.claude/skills/maintainer/SKILL.md)
 states how the user and a coding agent plan features, triage issues, dispatch

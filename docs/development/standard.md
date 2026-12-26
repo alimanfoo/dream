@@ -16,24 +16,11 @@ the README and `AGENTS.md`. The repository's infrastructure, such as its CI
 workflows, its Dependabot configuration and its pre-commit configuration, is
 outside the scope of this standard.
 
-## The aim
-
-The project aims for four properties, defined as follows.
-
-- **Simple**: every file and instruction in the plugin is needed for a skill to
-  do its work, each file is small enough to understand in one reading, and each
-  fact is stated in one place.
-- **Clear**: a reader who knows the domain can identify the skill for a task
-  from its name, and each term has one meaning, used the same way in every file.
-- **Consistent**: the same idea takes the same form wherever it appears, and
-  each rule is enforced, by an automated check or by review.
-- **Elegant**: behaviour follows from a few general rules and concepts, and a
-  special case exists only where a constraint outside the project requires it.
-
-The criteria below are grouped by property, and each one makes part of its
-property measurable.
-
 ## Criteria
+
+The criteria are grouped by four of dream's [principles](principles.md):
+simplicity, clarity, consistency and elegance. Each criterion makes part of its
+principle measurable.
 
 Each criterion is identified by its heading, by which the definition of done and
 reviewers refer to it. A criterion opens with a statement of the requirement,

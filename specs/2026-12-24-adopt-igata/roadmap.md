@@ -346,16 +346,16 @@ naturalness, simplicity, clarity, consistency and elegance. The last four are
 already the aims of dream's standard, which then refers to the principles rather
 than defining them again.
 
-One candidate for a principle of dream's own is that an agent's tendency is not
-cured by an instruction against it, but countered with structure and, where
-possible, put to use. It may be naturalness said more sharply. The prompt
-engineering guide has the rule that follows from it.
+Simplicity comes first, because coding agents tend to add and to complicate.
+Naturalness covers working with an agent's tendencies, and the prompt
+engineering guide has the rule that follows from it. Collaboration joins them as
+a sixth, and is dream's own: each design brings out the different strengths of a
+person and a coding agent.
 
 "How we judge" goes from `AGENTS.md`. The lessons from past triage that are left
 are dropped, to be thought about again only if later triage shows the need. The
 maintainer skill loses the retrospective that adds to them, and judges issues by
-the purpose and principles. The rules for pull requests ask for any departure
-from a principle to be stated, with its reason.
+the purpose and principles.
 
 **Done when.** The user agrees each principle, and nothing outside records
 refers to "How we judge".
@@ -364,9 +364,8 @@ refers to "How we judge".
 to decide whether they are a practice or only the principles applied to a
 change.
 
-**Needs.** Stage 2, for the statement and the rules for pull requests that it
-holds. Stage 9, which writes the purpose that the maintainer skill then judges
-by.
+**Needs.** Stage 2, for the statement that its entry joins. Stage 9, which
+writes the purpose that the maintainer skill then judges by.
 
 ## Stage 12: Tests (interactive)
 

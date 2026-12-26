@@ -1,7 +1,4 @@
-# Developing dream
-
-dream is a plugin of skills for Claude Code and Codex. This is its contributor
-guide.
+# Agent instructions
 
 ## Boot sequence
 
@@ -18,6 +15,7 @@ take these steps:
    - [docs/development/documentation.md](docs/development/documentation.md)
    - [docs/development/purpose.md](docs/development/purpose.md)
    - [docs/development/product.md](docs/development/product.md)
+   - [docs/development/principles.md](docs/development/principles.md)
    - [docs/development/vocabulary.md](docs/development/vocabulary.md)
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/standard.md](docs/development/standard.md)
@@ -27,25 +25,3 @@ take these steps:
    - [docs/compatibility.md](docs/compatibility.md)
 
 After your context is compacted, take the steps again before you go on.
-
-## How we judge
-
-Apply these judgments, alongside the maintained documents, whenever you weigh a
-proposed change. Each records a lesson from past triage; add one only with the
-user's approval.
-
-- **Recorded behaviour outranks predicted behaviour.** How agents behave under a
-  skill is established by records of harness sessions that ran it: pull
-  requests, issue comments and session transcripts. A prediction made by reading
-  the skill's text is a hypothesis until such a record confirms it.
-- **Change the system that defines the behaviour.** When a fix in a skill would
-  restate how dreamcatcher, an agent harness or GitHub behaves, or compensate
-  for that behaviour, make the fix in that system instead. If the system is
-  outside the user's control, close the issue and record the behaviour as a
-  limitation in the closing comment.
-- **Weigh a measurement finding against the skill's purpose.** The release
-  measurement reports each place where the plugin misses a criterion of the
-  standard, such as Symmetry between paired skills. When the fix for a finding
-  would remove a difference that a skill needs for its purpose, such as less
-  using fewer tokens than smith, keep the difference and state it in the
-  stories.
