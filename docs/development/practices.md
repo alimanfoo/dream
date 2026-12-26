@@ -9,10 +9,10 @@ Some of the practices are taken from
 adopts each of those with its recommendations, except where a change is stated
 here with its reason. The rest are dream's own.
 
-dream doesn't follow Igata's
-[Test Your Product](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/test-your-product.md)
-practice yet. [Issue 1048](https://github.com/alimanfoo/dream/issues/1048) is to
-find out how to test whether its skills work.
+dream leaves out one of Igata's practices,
+[Test Your Product](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/test-your-product.md).
+Its product is prompts, and most of its skills work over many turns, so evals
+would cost too much to be practical.
 
 ## State Your Development Practices
 
