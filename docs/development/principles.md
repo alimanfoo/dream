@@ -6,8 +6,9 @@ These principles guide how we design and develop dream.
   agents tend to add and to complicate, so look first for what can be removed or
   simplified.
 - **Naturalness**, 自然 _shizen_: each form goes with the nature of those who
-  read and use it, people and coding agents alike. A coding agent's tendencies
-  cannot reliably be instructed away, so work with them.
+  read and use it, people and coding agents alike. A coding agent's
+  [tendencies](purpose.md#problem) cannot reliably be instructed away, so work
+  with them.
 - **Clarity**, 見える化 _mieruka_, making visible: a reader can determine what
   each part says and means from the text alone, so that a fault can be seen.
 - **Consistency**, 和 _wa_, harmony: each concept has one term, each fact is

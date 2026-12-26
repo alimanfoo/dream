@@ -47,9 +47,15 @@ practice.
 ## State Your Principles
 
 [The principles](principles.md) guide how we design and develop dream. They
-adopt Igata's
+adapt Igata's
 [State Your Principles](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-principles.md)
-practice.
+practice:
+
+- **Requirement 2**, to say when a change departs from a principle, and why.
+  dream doesn't ask for this, because its principles are weighed against each
+  other, not kept or broken.
+  [Igata's issue 93](https://github.com/alimanfoo/igata/issues/93) proposes to
+  drop the requirement.
 
 ## Describe Product Behaviour
 
