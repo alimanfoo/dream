@@ -33,8 +33,9 @@ Every skill is one of these kinds. When you add a skill, add it to its list.
   Such a skill is the user's side of the conversation, so write it in the user's
   voice, as if they had typed it: "ask me", "tell me only what you've read".
   Don't turn it into third-person instructions, or put its paragraphs in the
-  order that [Instruction paragraphs](#instruction-paragraphs) gives. In a Scena
-  prompt, this applies to the prose inside elements, not to the XML.
+  order that [Instruction paragraphs](#instruction-paragraphs) gives. In a
+  [Scena](#scena) prompt, this applies to the prose inside elements, not to the
+  XML.
 - **Skills that give knowledge** for a coding agent to work from:
   `dream:coherent-coding` and `dream:agent-mechanics`. Write these to explain
   their subject, not to set the agent a task. When you change
@@ -44,6 +45,14 @@ Every skill is one of these kinds. When you add a skill, add it to its list.
 In every skill, write the frontmatter `description` in the third person, because
 the agent harness lists it in the coding agent's context, where the model reads
 it to choose a skill.
+
+## Scena
+
+The prompt that `dream:sift` plays is written in
+[Scena](https://alimanfoo.github.io/scena/), a scripting language that makes a
+prompt's control flow explicit in XML and leaves the rest as prose. This is an
+experiment. Unless the user asks for it, don't move another skill to Scena,
+write a new one in it, or move `dream:sift` back to Markdown.
 
 ## Counter a tendency with structure
 
