@@ -46,8 +46,8 @@ practice.
 
 ## State Your Principles
 
-[The principles](principles.md) guide the choices that no practice or criterion
-decides. They adopt Igata's
+[The principles](principles.md) guide how we design and develop dream. They
+adopt Igata's
 [State Your Principles](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-principles.md)
 practice.
 

@@ -1,6 +1,6 @@
 # Principles
 
-These principles guide our choices where no practice or criterion decides.
+These principles guide how we design and develop dream.
 
 - **Simplicity**, 簡素 _kanso_: nothing is larger than its purpose needs. Coding
   agents tend to add and to complicate, so look first for what can be removed or
