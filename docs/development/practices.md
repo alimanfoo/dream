@@ -49,8 +49,7 @@ practice.
 [The principles](principles.md) guide the choices that no practice or criterion
 decides. They adopt Igata's
 [State Your Principles](https://github.com/alimanfoo/igata/blob/v0.5.0/docs/practices/state-your-principles.md)
-practice. If a pull request departs from a principle, say so in its description,
-and why.
+practice.
 
 ## Describe Product Behaviour
 
