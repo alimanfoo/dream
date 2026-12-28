@@ -173,7 +173,7 @@ through a pull request. This adopts Igata's
 practice.
 
 **Issue first.** Before you start a change, make sure that there's an issue for
-it. A few lines will do. These need no issue:
+it. These need no issue:
 
 - a release;
 - an update that Dependabot opens;
