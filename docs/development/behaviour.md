@@ -47,11 +47,12 @@ that an agent can later implement the issue without asking for more.
    as it stands, the best real alternative, and a way to meet the need at its
    root. It checks each against the code it would change, the coherent coding
    guide and the project's principles. It presents the options, and recommends
-   one with the issue type and the outcome it leads to. A conversation continues
-   across turns until the user has chosen what to do and agreed its outcome. If
-   the issue holds more than one decision, the agent can propose splitting it.
-7. If it can't, the agent recommends an outcome and an issue type: closing the
-   issue when its premise doesn't hold or it duplicates another, needing
+   one with the issue's type and the outcome it leads to. A conversation
+   continues across turns until the user has chosen what to do and agreed its
+   outcome. If the issue holds more than one decision, the agent can propose
+   splitting it.
+7. If it can't, the agent recommends an outcome and the issue's type: closing
+   the issue when its premise doesn't hold or it duplicates another, needing
    information for missing facts, or needing discussion for unresolved design or
    product decisions. It says exactly what is missing or undecided. They discuss
    it until the user agrees the outcome.
