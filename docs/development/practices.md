@@ -14,8 +14,8 @@ dream leaves out one of Igata's practices,
 Its product is prompts, and most of its skills work over many turns, so evals
 would cost too much to be practical.
 
-It doesn't follow four others yet: Make Changes Visible, Use Issue Types and
-Templates, Measure Quality, and Document Your Architecture.
+It doesn't follow three others yet: Use Issue Types and Templates, Measure
+Quality, and Document Your Architecture.
 [Issue 1187](https://github.com/alimanfoo/dream/issues/1187) is to bring them
 in.
 
@@ -164,6 +164,34 @@ practice.
 The index leaves out `specs/`, because it holds plans and records of work, which
 don't describe dream as it is, and `AGENTS.md`, because every harness session
 reads it in full.
+
+## Make Changes Visible
+
+Each change starts from an open issue that says what's needed and why, and goes
+through a pull request. This adopts Igata's
+[Make Changes Visible](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/make-changes-visible.md)
+practice.
+
+**Issue first.** Before you start a change, make sure that there's an issue for
+it. If you've agreed the change with the user in a harness session, file the
+issue before you start. A few lines will do, and it needs no triage, because the
+decision has been made. These need no issue:
+
+- a release;
+- an update that Dependabot opens;
+- a trivial correction that changes no meaning, such as a typing error or a
+  broken link.
+
+**Pull request.** Open it as a draft, as early as you can. Link each issue that
+it addresses, and say which of them it resolves. Main is protected, as
+[the checks page](checks.md#what-stops-them-being-bypassed) says, so nothing
+reaches it any other way.
+
+**Work that needs specifications.** Start from an issue here too. It gives the
+problem and the rough idea, and leaves the solution open. The pull request for
+the specifications addresses that issue but doesn't resolve it, so write "Part
+of", not "Closes". When it merges, add a line at the top of the issue that links
+to the specification folder, and make the issue the parent of the sub-issues.
 
 ## Engineering standard
 
