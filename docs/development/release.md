@@ -58,7 +58,7 @@ git diff v<last> HEAD -- plugins/dream/.codex-plugin/plugin.json docs/compatibil
 ## 2. Run the consistency review
 
 The consistency review reads the plugin and the documentation, as
-[the standard](standard.md) defines them, for statements that contradict each
+[the standard](quality.md) defines them, for statements that contradict each
 other. A finding is a pair of statements about one concept that cannot both be
 true, each quoted with its file and heading. A difference in wording between
 statements that agree is not a finding.
@@ -75,15 +75,15 @@ request. The rest are filed in step 5.
 
 ## 3. Measure the standard
 
-Take the measure of every criterion in [the standard](standard.md), and replace
-`docs/development/measurement.md` with the results, as the standard's
-[Measurement](standard.md#measurement) section describes. A shortfall is a
-measure that does not meet its criterion's bar.
+Take the measure of every criterion in [the standard](quality.md), and replace
+`docs/development/measurements.md` with the results, as the standard's
+[Measurement](quality.md#measurement) section describes. A shortfall is a
+measure that does not meet its criterion's target.
 
 ## 4. Run the issue sweep
 
-The issue sweep brings the open issues to the bar of
-[Current tracker](standard.md#current-tracker). It changes issues on GitHub, not
+The issue sweep brings the open issues to the target of
+[Current tracker](quality.md#current-tracker). It changes issues on GitHub, not
 the release branch.
 
 Search the open issues for each of the

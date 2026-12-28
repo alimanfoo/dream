@@ -53,11 +53,11 @@ nav:
       - development/principles.md
       - development/vocabulary.md
       - development/behaviour.md
-      - development/standard.md
+      - development/quality.md
       - development/issue-types.md
       - development/checks.md
       - development/prompt-engineering.md
-      - development/measurement.md
+      - development/measurements.md
       - development/release.md
       - development/special-cases.md
       - development/agent-mechanics-sources.md
