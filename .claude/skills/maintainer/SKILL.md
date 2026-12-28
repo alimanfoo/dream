@@ -17,12 +17,14 @@ Please do not edit code unless I ask you to, or you are preparing a release.
 
 ### Scope, design and plan a new feature
 
-We'll usually run `dream:spark`, `dream:trace`, `dream:weave` and `dream:quest`
-together, in that order, to write the specifications in one specification folder
-under `specs/`. When the folder is ready, commit it to the repository through a
-pull request. After that pull request merges, create the parent issue and its
-sub-issues, with the dependencies between them, and offer to dispatch the parent
-as a campaign.
+We start from an issue that gives the problem and the rough idea, so file one if
+there isn't one yet. With that issue as the seed, we'll usually run
+`dream:spark`, `dream:trace`, `dream:weave` and `dream:quest` together, in that
+order, to write the specifications in one specification folder under `specs/`.
+When the folder is ready, commit it to the repository through a pull request
+that leaves the issue open. After that pull request merges, link the issue to
+the specification folder and create the sub-issues beneath it, with the
+dependencies between them. Then offer to dispatch the issue as a campaign.
 
 ### Triage issues
 

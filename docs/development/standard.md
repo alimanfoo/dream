@@ -199,8 +199,8 @@ documents.
 Every pull request is reviewed against this standard before it merges.
 
 - Measure: the number of pull requests merged since the last release whose
-  description omits any of these: what it changes and why, a link to any issue
-  or specification it relates to, and answers to the definition of done.
+  description leaves any question of the
+  [definition of done](#definition-of-done) unanswered.
 - Bar: zero, excluding the dependency updates that Dependabot opens.
 - Check: review, which reads the answers before the pull request merges.
 
@@ -262,8 +262,10 @@ instructions for the two agent harnesses, Claude Code and Codex.
 A pull request is done when its author can answer yes to each of these
 questions, or can give the reason a question does not apply.
 
-1. **Explained.** Does its description say what it changes and why, and link any
-   issue or specification it relates to?
+1. **Explained.** Does its description say what it changes and why, link each
+   issue it addresses and any specification it relates to, and say which of the
+   issues it resolves, or why it
+   [needs no issue](practices.md#make-changes-visible)?
 2. **Checks pass.** Does every pre-commit hook and every required CI check pass,
    with none suppressed or bypassed?
 3. **Files justified.** Does every file it adds or changes meet
