@@ -25,8 +25,8 @@ Load the `dream:coherent-coding` skill. It governs all your work.
 ## 3. Plan
 
 Run the `dream:plan` skill in this session, focused on the intended result in
-the session input, how the current code works and is organised, and the change
-type.
+the session input, how the current code works and is organised, and whether
+behaviour must be preserved or changed.
 
 Post the returned plan as a PR comment. Head it `Plan`.
 
