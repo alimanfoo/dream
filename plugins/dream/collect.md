@@ -9,8 +9,8 @@ File every bug.
 Cap maintenance issues at two, picking the ones that affect the most code and
 cut the most maintenance burden.
 
-Label each issue with its own change type. Use `gh label list` to find the
-repo's closest label for that type and apply it if there is a clean match.
+Label each issue as a bug, an enhancement or maintenance. Use `gh label list` to
+find the repo's closest label, and apply it if there is a clean match.
 
 List each issue you filed as a PR comment. Head it `Collect`.
 
