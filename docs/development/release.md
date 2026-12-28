@@ -75,11 +75,10 @@ request. The rest are filed in step 5.
 
 ## 3. Measure against the quality standard
 
-Take the measure of every quality criterion in
-[the quality standard](quality.md), and replace
-`docs/development/measurements.md` with the results, as the quality standard's
-[Measurement](quality.md#measurement) section describes. A shortfall is a
-measure that does not meet its criterion's target.
+Measure every quality criterion in [the quality standard](quality.md), and
+replace `docs/development/measurements.md` with the results, as the quality
+standard's [Measurement](quality.md#measurement) section describes. A shortfall
+is a measure that does not meet its criterion's target.
 
 ## 4. Run the issue sweep
 
