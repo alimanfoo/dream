@@ -42,7 +42,7 @@ The README, `AGENTS.md` and everything in `docs/` are maintained, apart from
 these records, which stay as they were written:
 
 - the changelog's section for each release;
-- the measurement's results, shortfalls and notes.
+- the results, shortfalls and notes in the quality measurements.
 
 A plan in `specs/` is kept up to date while the work goes on, and becomes a
 record once it's finished.

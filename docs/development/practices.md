@@ -14,9 +14,8 @@ dream leaves out one of Igata's practices,
 Its product is prompts, and most of its skills work over many turns, so evals
 would cost too much to be practical.
 
-It doesn't follow two others yet: Measure Quality, and Document Your
-Architecture. [Issue 1187](https://github.com/alimanfoo/dream/issues/1187) is to
-bring them in.
+It doesn't follow Document Your Architecture yet.
+[Issue 1194](https://github.com/alimanfoo/dream/issues/1194) is to bring it in.
 
 ## State Your Development Practices
 
@@ -106,7 +105,7 @@ practice.
 
 The steps leave out three of the maintained developer documents, because only
 one task needs each: the [release checklist](release.md) and the
-[measurement](measurement.md), for a release, and the
+[quality measurements](measurements.md), for a release, and the
 [sources for the guide to agent mechanics](agent-mechanics-sources.md), for a
 change to that guide.
 
@@ -206,13 +205,19 @@ practice:
   [Igata's issue 107](https://github.com/alimanfoo/igata/issues/107) proposes to
   allow this.
 
-## Engineering standard
+## Measure Quality
 
-[The standard](standard.md) sets the criteria that dream is held to, how each is
-measured and what enforces it, and the definition of done for a pull request.
-Before each release, dream is [measured](measurement.md) against it.
+[The quality standard](quality.md) sets the quality criteria that dream is held
+to, with how each is measured, its target and what enforces it. dream is
+measured against it before each release, and
+[the quality measurements](measurements.md) hold the latest results. This adopts
+Igata's
+[Measure Quality](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/measure-quality.md)
+practice.
+
+The quality standard also holds the definition of done for a pull request.
 [The ledger of special cases](special-cases.md) records each special case that
-the standard allows, with its cause.
+the quality standard allows, with its cause.
 
 ## Prompt engineering guide
 
@@ -227,9 +232,9 @@ before you change or review the code in `scripts/`.
 
 ## Pull requests
 
-Answer [the definition of done](standard.md#definition-of-done) in every pull
-request description, as the standard specifies. Keep the rest of the description
-short and current: say what the pull request does and why, and leave
+Answer [the definition of done](quality.md#definition-of-done) in every pull
+request description, as the quality standard specifies. Keep the rest of the
+description short and current: say what the pull request does and why, and leave
 line-by-line detail to the diff. Update the description whenever a later commit
 changes what the pull request does.
 

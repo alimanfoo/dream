@@ -1,32 +1,32 @@
-# Engineering standard
+# Quality standard
 
-This page defines the engineering standards that dream adheres to. It sets out
-the criteria the project is held to, how each is measured, and what enforces it.
-It relies on two other documents: [the vocabulary](vocabulary.md), which defines
-the terms for dream's domain, and [the stories](behaviour.md), which specify
-dream's intended behaviour as scenarios. The page is adapted from
+This page defines the quality standard that dream is held to. It sets out the
+quality criteria, how each is measured, the target for each, and what enforces
+it. It relies on two other documents: [the vocabulary](vocabulary.md), which
+defines the terms for dream's domain, and [the stories](behaviour.md), which
+specify dream's intended behaviour as scenarios. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
 
-The standard covers the plugin, which [the product](product.md) describes, and
-its documentation. A shared file is a file at the plugin's root that skills or
-subagent files reference, such as `branch-bases.md`. An entry point is a file
-that the agent harness loads without a reference from another file: each skill's
-`SKILL.md`, and the manifest. The documentation is the site built from `docs/`,
-the README and `AGENTS.md`. The repository's infrastructure, such as its CI
-workflows, its Dependabot configuration and its pre-commit configuration, is
-outside the scope of this standard.
+The quality standard covers the plugin, which [the product](product.md)
+describes, and its documentation. A shared file is a file at the plugin's root
+that skills or subagent files reference, such as `branch-bases.md`. An entry
+point is a file that the agent harness loads without a reference from another
+file: each skill's `SKILL.md`, and the manifest. The documentation is the site
+built from `docs/`, the README and `AGENTS.md`. The repository's infrastructure,
+such as its CI workflows, its Dependabot configuration and its pre-commit
+configuration, is outside its scope.
 
-## Criteria
+## Quality criteria
 
-The criteria are grouped by four of dream's [principles](principles.md):
+The quality criteria are grouped by four of dream's [principles](principles.md):
 simplicity, clarity, consistency and elegance. Each criterion makes part of its
 principle measurable.
 
-Each criterion is identified by its heading, by which the definition of done and
-reviewers refer to it. A criterion opens with a statement of the requirement,
-followed by a **measure**, the count or fact that is observed; a **bar**, the
-value of the measure that passes; and a **check**, the mechanism that detects a
-failure.
+Each quality criterion is identified by its heading, by which the definition of
+done and reviewers refer to it. A criterion opens with a statement of the
+requirement, followed by a **measure**, the count or fact that is observed; a
+**target**, the value of the measure that passes; and a **check**, the mechanism
+that detects a failure.
 
 Three mechanisms serve as checks:
 
@@ -38,8 +38,8 @@ Three mechanisms serve as checks:
   [measurement](#measurement), which [the release checklist](release.md) runs
   before each release.
 
-Review is the check for every criterion that does not qualify for an automated
-check under [Machine-checked rules](#machine-checked-rules).
+Review is the check for every quality criterion that does not qualify for an
+automated check under [Machine-checked rules](#machine-checked-rules).
 
 ### Simplicity
 
@@ -50,12 +50,11 @@ purpose, which a reviewer can state in one sentence.
 
 - Measure: the number of skills, subagent files and shared files whose purpose a
   reviewer cannot state in one sentence.
-- Bar: zero. A skill is split only at a boundary that leaves each part with a
+- Target: zero. A skill is split only at a boundary that leaves each part with a
   single responsibility, never to reduce its length. A long skill whose steps
   form one procedure, such as `dream:big`, stays whole.
 - Check: review of each file that a pull request adds or enlarges, and, at each
-  measurement, of every file in descending order of the line counts that
-  [Size](#size) reports.
+  measurement, of every file in descending order of line count.
 
 #### No orphaned files
 
@@ -66,11 +65,11 @@ least two.
 - Measure: the number of files, other than entry points, that no skill or
   subagent file references, plus the number of shared files that fewer than two
   skills or subagent files reference.
-- Bar: zero. A shared file with only one referencing file belongs with that file
-  instead: in the same skill's folder, or inline. A subagent file needs only one
-  referencing skill, the one that launches it. It sits in `agents/` because
-  Claude Code registers each file there as a subagent type, not because it is
-  shared.
+- Target: zero. A shared file with only one referencing file belongs with that
+  file instead: in the same skill's folder, or inline. A subagent file needs
+  only one referencing skill, the one that launches it. It sits in `agents/`
+  because Claude Code registers each file there as a subagent type, not because
+  it is shared.
 - Check: review.
 
 #### One fact, one home
@@ -80,26 +79,23 @@ it, and every other file that needs it references that file.
 
 - Measure: the number of rules or facts that more than one skill, subagent file
   or shared file states, whether verbatim or paraphrased.
-- Bar: zero. For example, `branch-bases.md` states how a skill finds the default
-  branch, and each skill that needs the default branch references it.
+- Target: zero. For example, `branch-bases.md` states how a skill finds the
+  default branch, and each skill that needs the default branch references it.
 - Check: review. The consistency review before each release also reports copies
   that have come to disagree, but not copies that still agree.
 
-#### Size
+#### Small skills
 
-The plugin's size is measured, and its growth is reported in every pull request
-and at every release.
+Each `SKILL.md` is small enough for Claude Code to keep all of it after
+compaction. Claude Code keeps at most the first 5,000 tokens of each skill that
+has been invoked, so a longer skill loses its end.
 
-- Measure: the line count of each skill folder, each subagent file and each
-  shared file, and of the plugin in total, with the change since the last
-  release. Line count is a proxy for token count that does not depend on any
-  model's tokenizer. Prettier wraps Markdown prose at 80 columns, so a line of
-  prose holds a roughly constant amount of text; tables and code blocks are not
-  wrapped.
-- Bar: none. Size has no threshold; reporting the change makes growth visible to
-  review.
-- Check: the measurement before each release, and the definition of done's
-  [Line count](#definition-of-done) question on each pull request.
+- Measure: the number of `SKILL.md` files larger than 15,000 bytes. That many
+  bytes fit in 5,000 tokens as long as the text averages at least three bytes a
+  token.
+- Target: zero. A skill that is too large is shortened.
+  [Single responsibility](#single-responsibility) says when to split one.
+- Check: the measurement before each release.
 
 ### Clarity
 
@@ -111,7 +107,7 @@ term, and never by one of the
 
 - Measure: the number of places in the plugin, the documentation and the open
   issues that use a deprecated term for the concept it names.
-- Bar: zero.
+- Target: zero.
 - Check: review of each pull request that refers to a concept, and the issue
   sweep before each release.
 
@@ -122,7 +118,7 @@ plugin's current behaviour.
 
 - Measure: the number of statements in those documents that the plugin
   contradicts.
-- Bar: zero.
+- Target: zero.
 - Check: review, through the definition of done's
   [Documents still true](#definition-of-done) question, and the consistency
   review before each release.
@@ -136,7 +132,7 @@ its [register](documentation.md#register).
 - Measure: the number of documents in the wrong place, plus the number of links
   from the user documentation to the developer documentation, plus the number of
   documents with a passage out of register.
-- Bar: zero.
+- Target: zero.
 - Check: review of the site navigation in `mkdocs.yml` and of the documentation
   index, `.uncoded/docs.yaml`, which lists the documents and their headings.
 
@@ -150,7 +146,7 @@ rules the page states.
   major, minor and patch release, and the version of dreamcatcher's agent
   contract that dream meets; and the number of releases whose version increment
   does not follow those rules.
-- Bar: the page states all three, and no release breaks the rules.
+- Target: the page states all three, and no release breaks the rules.
 - Check: review, through the definition of done's
   [Names kept](#definition-of-done) and
   [Contract still met](#definition-of-done) questions, and, before each release,
@@ -166,7 +162,7 @@ provided a small check can enforce the rule with no false positives.
 - Measure: the number of rules that review has missed more than once, that a
   small check could enforce with no false positives, and that no automated check
   enforces.
-- Bar: zero.
+- Target: zero.
 - Check: review of each violation that an earlier review missed.
 
 #### No suppressions
@@ -176,9 +172,9 @@ No lint or formatting rule is disabled for part of a file or for a single file.
 - Measure: the number of `markdownlint-disable`,
   `markdownlint-disable-next-line` and `prettier-ignore` markers in the
   repository's Markdown.
-- Bar: zero. A rule that does not suit the project is disabled for every file in
-  `.markdownlint.json`, as `MD013` is. Files that are not authored source, such
-  as generated skill files, are excluded from the Markdown hooks in
+- Target: zero. A rule that does not suit the project is disabled for every file
+  in `.markdownlint.json`, as `MD013` is. Files that are not authored source,
+  such as generated skill files, are excluded from the Markdown hooks in
   `.pre-commit-config.yaml`; an exclusion is not a suppression.
 - Check: review.
 
@@ -190,25 +186,25 @@ documents.
 - Measure: the number of open issues that use a deprecated term, ask for work
   already done, concern a skill the plugin no longer has, or ask for behaviour
   that a story excludes.
-- Bar: zero.
+- Target: zero.
 - Check: the issue sweep before each release, and `dream:sift` for each issue
   that has no triage outcome yet.
 
 #### Reviewed changes
 
-Every pull request is reviewed against this standard before it merges.
+Every pull request is reviewed against this quality standard before it merges.
 
 - Measure: the number of pull requests merged since the last release whose
   description leaves any question of the
   [definition of done](#definition-of-done) unanswered.
-- Bar: zero, excluding the dependency updates that Dependabot opens.
+- Target: zero, excluding the dependency updates that Dependabot opens.
 - Check: review, which reads the answers before the pull request merges.
 
 ### Elegance
 
-These three criteria are checked by review alone, and call for more judgement
-than the others. A finding under them must name the bar that is not met and give
-the evidence. A preference for a different design is not a finding.
+These three quality criteria are checked by review alone, and call for more
+judgement than the others. A finding under them must name the target that is not
+met and give the evidence. A preference for a different design is not a finding.
 
 #### Rules not cases
 
@@ -223,7 +219,7 @@ cause.
 
 - Measure: the number of special cases in the plugin that are not on the ledger,
   plus the number of ledger entries whose cause is a choice this project made.
-- Bar: zero.
+- Target: zero.
 - Check: review, which asks of each new special case whether a more general rule
   would remove it.
 
@@ -235,7 +231,7 @@ can express.
 - Measure: the number of concepts added to the vocabulary without a
   specification showing that no combination of the existing concepts expresses
   them.
-- Bar: zero. Removing a concept needs no justification.
+- Target: zero. Removing a concept needs no justification.
 - Check: review, through the definition of done's
   [Concepts' words](#definition-of-done) question. The specification is itself
   committed in a pull request, so review reads the justification with the
@@ -252,7 +248,7 @@ instructions for the two agent harnesses, Claude Code and Codex.
 - Measure: the number of steps that one member of a pair has and the other
   lacks, plus the number of steps that do the same thing in both members but are
   written out in each rather than shared.
-- Bar: zero, except where the vocabulary or the stories state the difference
+- Target: zero, except where the vocabulary or the stories state the difference
   between the two members.
 - Check: review, comparing each pair step by step, starting from their headings
   in the documentation index.
@@ -304,16 +300,18 @@ skills."
 
 ## Exceptions
 
-A criterion may be waived for a specific location, never for the project as a
-whole. The waiver is recorded with its reason where the criterion's check will
-find it, such as an automated check's configuration or a comment beside a
+A quality criterion may be waived for a specific location, never for the project
+as a whole. The waiver is recorded with its reason where the criterion's check
+will find it, such as an automated check's configuration or a comment beside a
 suppression marker. A waiver without a stated reason is a violation of the
 criterion.
 
 ## Measurement
 
-Before each release, every criterion is measured and the maintained documents
-are read against the plugin. The results replace the previous ones in
-`docs/development/measurement.md`, which records how each measure was taken so
-that the next measurement can repeat it. Each shortfall is filed as an issue
-unless an open issue already covers it. A shortfall does not block a release.
+Before each release, every quality criterion is measured and the maintained
+documents are read against the plugin. The results replace the previous
+[quality measurements](measurements.md), which say how each measure was taken,
+so that the next measurement can repeat it. They also record the line count of
+each part of the plugin and of the whole, with the change since the last
+release, so that growth is visible. Each shortfall is filed as an issue unless
+an open issue already covers it. A shortfall does not block a release.
