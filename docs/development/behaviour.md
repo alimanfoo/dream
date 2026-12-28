@@ -47,11 +47,10 @@ that an agent can later implement the issue without asking for more.
    as it stands, the best real alternative, and a way to meet the need at its
    root. It checks each against the code it would change, the coherent coding
    guide and the project's principles. It presents the options, and recommends
-   one with its change type and the outcome it leads to. A conversation
-   continues across turns until the user has chosen what to do and agreed its
-   outcome. If the issue holds more than one decision, the agent can propose
-   splitting it.
-7. If it can't, the agent recommends an outcome and a change type: closing the
+   one with the issue type and the outcome it leads to. A conversation continues
+   across turns until the user has chosen what to do and agreed its outcome. If
+   the issue holds more than one decision, the agent can propose splitting it.
+7. If it can't, the agent recommends an outcome and an issue type: closing the
    issue when its premise doesn't hold or it duplicates another, needing
    information for missing facts, or needing discussion for unresolved design or
    product decisions. It says exactly what is missing or undecided. They discuss
@@ -59,13 +58,14 @@ that an agent can later implement the issue without asking for more.
 8. The agent posts the decision on the issue. It writes the decision for the
    agent that will implement the issue, and names anything still missing or
    undecided.
-9. The agent labels the issue with its change type. It records the triage
-   outcome by labelling the issue as ready to implement, needing information,
-   needing discussion, or waiting on something outside the repository, or by
-   closing the issue with the reason.
-10. The agent tells the user in a line what it posted and the labels it applied,
-    then moves to the next issue without waiting for a prompt, unless the user
-    asks to pause or change the task.
+9. The agent gives the issue the closest type that the repository itself uses,
+   as a GitHub issue type or a label, if one fits. It records the triage outcome
+   by labelling the issue as ready to implement, needing information, needing
+   discussion, or waiting on something outside the repository, or by closing the
+   issue with the reason.
+10. The agent tells the user in a line what it posted, and the type and labels
+    it applied, then moves to the next issue without waiting for a prompt,
+    unless the user asks to pause or change the task.
 11. When no issues are left, the agent summarises each issue it triaged and its
     outcome.
 

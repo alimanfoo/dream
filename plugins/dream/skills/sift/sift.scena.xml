@@ -121,9 +121,9 @@
       </when>
       <otherwise>
         <say>
-          Give me the introduction, then recommend an outcome and the
-          issue's change type in a sentence or two. Recommend closing
-          when the premise doesn't hold or the issue duplicates another,
+          Give me the introduction, then recommend an outcome and an
+          issue type in a sentence or two. Recommend closing when the
+          premise doesn't hold or the issue duplicates another,
           needs-info when facts are missing, or needs-discussion when
           the issue still needs discussion or design, and say exactly
           what is missing or undecided.
@@ -166,7 +166,7 @@
     </think>
     <say>
       Give me the introduction, then the three options, each in one or
-      two sentences. Recommend one in a sentence or two, with its change
+      two sentences. Recommend one in a sentence or two, with the issue
       type and the outcome it leads to: closed if we don't act,
       blocked-externally if the work waits on an outside event,
       otherwise ready-to-implement.
@@ -188,14 +188,16 @@
       shared marks as a blockquote.
     </do>
     <do>
-      Apply the repository's change type label (bug, enhancement or
-      maintenance). If we decided against the work, close the issue with
-      the reason already recorded. Otherwise replace any outcome label
-      on the open issue with the label for the agreed outcome.
+      Give the issue the closest type that the repository itself uses,
+      as a GitHub issue type or a label, in place of any other type it
+      has. Give it none when there's no clean match. If we decided
+      against the work, close the issue with the reason already
+      recorded. Otherwise replace any outcome label on the open issue
+      with the label for the agreed outcome.
     </do>
     <say>
-      Tell me in one line what you posted and the labels applied, with a
-      link to the issue.
+      Tell me in one line what you posted and the type and labels
+      applied, with a link to the issue.
     </say>
   </routine>
 </prompt>

@@ -7,6 +7,8 @@ one, adds it here.
 
 Write each term in full, so that a search can check its use.
 
+The types of issue are defined in [Issue types](issue-types.md).
+
 Git's and GitHub's own terms, such as pull request, keep the meanings that they
 have there. Words for what dreamcatcher does, such as dispatch label, dispatch
 route, agent assignment, issue conversation, campaign and agent round, mean what
@@ -73,24 +75,6 @@ An issue that has sub-issues.
 The decision reached on an issue: that it needs information, needs discussion,
 is ready to implement, waits on something outside the repository, or is closed.
 
-## change type
-
-The kind of change that some work makes: an enhancement, maintenance or a bug
-fix.
-
-## enhancement
-
-A change that adds a capability.
-
-## maintenance
-
-A change that improves coherence, naming or structure, without changing
-behaviour.
-
-## bug fix
-
-A change that repairs incorrect behaviour.
-
 ## implementation step
 
 A part of a change that is one idea and one commit.
@@ -149,14 +133,13 @@ A specification that divides a piece of work into stages.
 
 Each is deprecated only for the concept whose term is given.
 
-| Deprecated                         | Use instead                |
-| ---------------------------------- | -------------------------- |
-| host                               | agent harness              |
-| agent prompt, named agent          | subagent file              |
-| child, child issue                 | sub-issue                  |
-| issue type, session type, category | change type                |
-| task                               | implementation step        |
-| spec                               | specification              |
-| brief, requirements brief          | requirements specification |
-| design                             | design specification       |
-| campaign plan, plan                | roadmap                    |
+| Deprecated                | Use instead                |
+| ------------------------- | -------------------------- |
+| host                      | agent harness              |
+| agent prompt, named agent | subagent file              |
+| child, child issue        | sub-issue                  |
+| task                      | implementation step        |
+| spec                      | specification              |
+| brief, requirements brief | requirements specification |
+| design                    | design specification       |
+| campaign plan, plan       | roadmap                    |
