@@ -185,26 +185,24 @@ it addresses, and say which of them it resolves. Main is protected, as
 reaches it any other way.
 
 **Work that needs specifications.** Start from an issue here too. It gives the
-problem and the rough idea, and leaves the solution open. The pull request for
-the specifications addresses that issue but doesn't resolve it, so write "Part
-of", not "Closes". When it merges, add a line at the top of the issue that links
-to the specification folder. If there's a roadmap, create a sub-issue for each
-of its stages beneath the issue.
+problem or opportunity and the rough idea, and leaves the solution open. The
+pull request for the specifications addresses that issue but doesn't resolve it,
+so write "Part of", not "Closes". When it merges, add a line at the top of the
+issue that links to the specification folder. If there's a roadmap, create a
+sub-issue for each of its stages beneath the issue.
 
 ## Use Issue Types and Templates
 
 [Issue types](issue-types.md) defines the types of issue that dream uses, with
 the label and the template for each. When you file an issue, choose its type
 from there, use the template for that type and make sure that the issue has the
-label, or that its parent issue does if it's a sub-issue. Add no other label
-unless the user asks for it, because a dispatch label starts work. This adapts
-Igata's
+label. Add no other label unless the user asks for it, because a dispatch label
+starts work. This adapts Igata's
 [Use Issue Types and Templates](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/use-issue-types-and-templates.md)
 practice:
 
-- **Requirement 4**, to use a template for every issue that a coding agent
-  files. A sub-issue made from a roadmap doesn't use one, because `dream:quest`
-  gives it only a pointer to its stage.
+- **Requirement 4**, to give every issue a type and use the template for it. A
+  sub-issue needs no label or template. Only its parent issue does.
   [Igata's issue 107](https://github.com/alimanfoo/igata/issues/107) proposes to
   allow this.
 

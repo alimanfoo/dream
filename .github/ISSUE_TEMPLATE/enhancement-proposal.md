@@ -5,9 +5,9 @@ title: ""
 labels: "enhancement 🚀"
 ---
 
-## Problem
+## Problem or opportunity
 
-<!-- What this would solve. The rest can be left until later. -->
+<!-- What this would solve or make possible. The rest can be left until later. -->
 
 ## Proposed behaviour
 
