@@ -66,5 +66,5 @@ uvx --with-requirements docs/requirements.txt mkdocs serve
 ## Formatting
 
 Prettier wraps Markdown at 80 columns when you commit, so don't wrap it by hand.
-Don't edit `.uncoded/docs.yaml` or the `uncoded-doc-navigation` skill either:
-`uncoded sync` generates them.
+Don't edit `.uncoded/` or the `uncoded-*` skills either: `uncoded sync`
+generates them.

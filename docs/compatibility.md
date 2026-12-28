@@ -38,8 +38,9 @@ because something else defines them:
 A version has three parts, `major.minor.patch`. A release takes the highest part
 that any of its changes calls for.
 
-- **Major**: it renames or removes a skill or the plugin, moves to a new version
-  of dreamcatcher's contract, or drops an agent harness.
+- **Major**: it makes a breaking change, which is one that renames or removes a
+  skill or the plugin, moves to a new version of dreamcatcher's contract, or
+  drops an agent harness.
 - **Minor**: it adds a skill or an agent harness, or changes what a skill does.
 - **Patch**: it makes a skill do what it was meant to, or rewords a skill
   without changing what it does.
