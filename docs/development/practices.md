@@ -173,9 +173,7 @@ through a pull request. This adopts Igata's
 practice.
 
 **Issue first.** Before you start a change, make sure that there's an issue for
-it. If you've agreed the change with the user in a harness session, file the
-issue before you start. A few lines will do, and it needs no triage, because the
-decision has been made. These need no issue:
+it. A few lines will do. These need no issue:
 
 - a release;
 - an update that Dependabot opens;
