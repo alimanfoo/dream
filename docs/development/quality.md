@@ -86,15 +86,15 @@ it, and every other file that needs it references that file.
 
 #### Small skills
 
-Each `SKILL.md` is small enough that an agent harness keeps all of it when it
-compacts the context. Claude Code keeps the first 5,000 tokens of each skill
-that has been invoked, so a longer skill loses its end.
+Each `SKILL.md` is small enough for Claude Code to keep all of it after
+compaction. Claude Code keeps at most the first 5,000 tokens of each skill that
+has been invoked, so a longer skill loses its end.
 
 - Measure: the number of `SKILL.md` files larger than 15,000 bytes. That many
   bytes fit in 5,000 tokens as long as the text averages at least three bytes a
   token.
-- Target: zero. A skill that is too large is shortened, not split, unless
-  [Single responsibility](#single-responsibility) calls for splitting it.
+- Target: zero. A skill that is too large is shortened.
+  [Single responsibility](#single-responsibility) says when to split one.
 - Check: the measurement before each release.
 
 ### Clarity
