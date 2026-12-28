@@ -132,15 +132,7 @@ ask may already be done.
 Reach for git history only to fill a real gap the reads left. For example, a
 surface the input names that is no longer there. Trace where it went.
 
-## H. Name the change type
-
-Select the change type, which says what kind of change the work makes:
-
-- **Enhancement.** New feature or capability that doesn't currently exist.
-- **Maintenance.** Coherence, naming, structure. Behaviour already correct.
-- **Bug fix.** Incorrect behaviour to repair.
-
-## I. Open the session PR
+## H. Open the session PR
 
 Open the session branch and PR before the work begins.
 
@@ -165,8 +157,3 @@ comment. Head it `Session input`. When the input is nothing but issue
 references, give them as a bullet list, one bare `#N` per line. The linked issue
 already carries its own body and comments. Repeating them here adds nothing.
 Otherwise, reproduce the user's input verbatim.
-
-**Label the PR.** Apply the change type's label with `gh pr edit --add-label`:
-`enhancement`, `maintenance`, or `bug`. Run `gh label list` once to find the
-repo's closest label for each change type, and apply none when there's no clean
-match.
