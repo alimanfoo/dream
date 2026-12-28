@@ -20,6 +20,8 @@ release, unless it's a change to this site, which is already live.
   addresses under `/development/`. There, `concepts` is now `vocabulary`,
   `stories` is `behaviour`, `standard` is `quality`, `measurement` is
   `measurements` and `releasing` is `release`. The old addresses don't redirect.
+- The home page groups the skills by what they're for, so each one is listed
+  once.
 - `dream:smith` and `dream:less` no longer label their pull requests as an
   enhancement, maintenance or a bug. If you use those labels, add them yourself.
 - `dream:smith` and `dream:big` give each issue that they file one of your

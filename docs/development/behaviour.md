@@ -309,6 +309,34 @@ each stage.
 The user can enter this sequence at any skill, with what they already have as
 its seed.
 
+## Investigate an issue
+
+### An agent investigates an issue and answers the user's questions on it
+
+The user has an issue they want investigated before anyone implements it, such
+as a question about the code, a suspected bug or a doubt about a design. They
+want answers from the code, on the issue, without starting a session of their
+own.
+
+1. The user assigns the issue to themselves, and adds the dispatch label that
+   their dreamcatcher configuration routes to scout. That starts an issue
+   conversation. The user asks their question in a comment on the issue.
+2. dreamcatcher starts an agent with `/dream:scout GH123`, as described by
+   [dreamcatcher's stories](https://alimanfoo.github.io/dreamcatcher/stories/).
+3. The agent reads the issue and its comments, and traces the code that the
+   question touches, with its callers, tests and docs. It checks every claim in
+   the issue against the code, and runs the code where that settles the
+   question.
+4. The agent answers the latest question in a paragraph or two, as a maintainer
+   would on an open-source issue. It cites the code its answer rests on by path
+   and line, says where the answer rests on an inference, and recommends one
+   answer where there are several.
+5. dreamcatcher posts the answer on the issue.
+6. The user replies with a follow-up question, and steps 3 to 5 repeat.
+
+The user has answers on the issue, checked against the code, from which they can
+decide what to do with it.
+
 ## Implement a change
 
 ### An agent implements a large, well-specified change
@@ -371,6 +399,92 @@ and a second review would add nothing. They want a pull request for it quickly.
 9. The user merges the pull request.
 
 The user has a pull request that does what the issue asked.
+
+### An agent implements an issue the user has labelled
+
+The user has an issue that is ready to implement. They want an agent to
+implement it on a pull request, and to steer the work from GitHub, without a
+session of their own.
+
+1. The user assigns the issue to themselves, and adds the dispatch label that
+   their dreamcatcher configuration routes to smith or to less. That starts an
+   agent assignment.
+2. dreamcatcher opens a draft pull request for the issue, and starts an agent
+   with that skill, as described by
+   [dreamcatcher's stories](https://alimanfoo.github.io/dreamcatcher/stories/).
+3. The agent adopts the draft pull request, and implements the issue as the
+   story for [smith](#an-agent-implements-a-large-well-specified-change) or
+   [less](#an-agent-implements-a-clear-low-risk-change) describes, up to marking
+   the pull request ready for review.
+4. The user reviews the pull request and comments on it.
+5. dreamcatcher passes the user's comments to the agent.
+6. The agent makes the changes asked for, and replies. Steps 4 to 6 repeat until
+   the user is satisfied.
+7. The user merges the pull request.
+8. dreamcatcher gives the agent a last round, in which the agent finishes as
+   that story describes.
+
+The user has a merged pull request that does what the issue asked, without
+having run a session or told the agent anything outside GitHub.
+
+## Lead a campaign
+
+### An agent leads a campaign through its sub-issues
+
+The user has a parent issue whose sub-issues define the work, with blocked-by
+links between them. They want an agent to coordinate the sub-issues and bring
+the whole campaign to them for review and merge.
+
+1. The user assigns the parent issue to themselves, and adds the dispatch label
+   that their dreamcatcher configuration routes to big. That starts a campaign.
+2. dreamcatcher opens a draft pull request from the campaign branch into the
+   default branch, then starts the lead with `/dream:big GH123`, as described by
+   [dreamcatcher's stories](https://alimanfoo.github.io/dreamcatcher/stories/).
+3. The lead reads the parent issue, each sub-issue, their comments and the
+   specifications they link to. It learns each sub-issue's goal and how to tell
+   it is done where the work is defined. It reads the blocked-by links on GitHub
+   for each sub-issue's dependencies.
+4. The lead dispatches an assignment by assigning the sub-issue to the user's
+   account and applying the route's label.
+5. dreamcatcher starts each assignment once the sub-issues that block it have
+   closed.
+6. When a sub-issue's pull request is ready, the lead checks it against the
+   sub-issue's goal and how to tell it is done. It checks that the change stays
+   coherent with the other sub-issues and the campaign's goal. It leaves
+   detailed code review to the sub-issue's agent.
+7. When something is missing or wrong, the lead says so in a comment on the pull
+   request.
+8. The sub-issue's agent addresses the comment. Steps 6 to 8 repeat until the
+   sub-issue is done.
+9. The lead passes the changes on to each affected open sub-issue where its work
+   is defined. For work defined in a specification, it asks the agent whose pull
+   request it is reviewing to update that specification in the pull request. The
+   lead merges the pull request into the campaign branch once the updates are
+   ready and the required checks pass. If GitHub reports the pull request as
+   blocked when everything else is ready, the lead tells the user on the
+   campaign's pull request.
+10. dreamcatcher closes the sub-issue when its pull request merges.
+11. When a question needs the user's decision, the lead asks on the campaign's
+    pull request and holds the merges the question bears on until the user
+    answers. The lead holds every sub-issue's merge if the question's scope is
+    unclear.
+12. Steps 4 to 10 repeat until the lead judges every sub-issue done. The lead
+    reviews the whole change, including a simplification review, writes the
+    description and marks the pull request ready, as in
+    [smith's story](#an-agent-implements-a-large-well-specified-change).
+13. The user reviews the pull request and comments on it. They may add
+    sub-issues at any time.
+14. The lead takes up new sub-issues as in steps 4 to 10 while keeping the pull
+    request ready. It makes the changes the user asks for, keeps the pull
+    request current with the default branch and its checks passing, and replies.
+    Steps 13 and 14 repeat until the user is satisfied.
+15. The user merges the campaign's pull request, which closes the parent issue.
+16. The lead files an issue for each thing it left out of scope and lists the
+    issues on the campaign's pull request, as in smith's story.
+
+The user has reviewed and merged the whole campaign in one pull request. The
+lead checked each sub-issue's pull request before merging it, and reviewed the
+whole change before handing it over.
 
 ## Review a change
 
@@ -440,119 +554,7 @@ The user has a list of confirmed findings about the change, each a place where
 the change departs from a principle behind their past reviews, to act on as they
 choose.
 
-## Run skills under dreamcatcher
-
-### An agent implements an issue the user has labelled
-
-The user has an issue that is ready to implement. They want an agent to
-implement it on a pull request, and to steer the work from GitHub, without a
-session of their own.
-
-1. The user assigns the issue to themselves, and adds the dispatch label that
-   their dreamcatcher configuration routes to smith or to less. That starts an
-   agent assignment.
-2. dreamcatcher opens a draft pull request for the issue, and starts an agent
-   with that skill, as described by
-   [dreamcatcher's stories](https://alimanfoo.github.io/dreamcatcher/stories/).
-3. The agent adopts the draft pull request, and implements the issue as the
-   story for [smith](#an-agent-implements-a-large-well-specified-change) or
-   [less](#an-agent-implements-a-clear-low-risk-change) describes, up to marking
-   the pull request ready for review.
-4. The user reviews the pull request and comments on it.
-5. dreamcatcher passes the user's comments to the agent.
-6. The agent makes the changes asked for, and replies. Steps 4 to 6 repeat until
-   the user is satisfied.
-7. The user merges the pull request.
-8. dreamcatcher gives the agent a last round, in which the agent finishes as
-   that story describes.
-
-The user has a merged pull request that does what the issue asked, without
-having run a session or told the agent anything outside GitHub.
-
-### An agent investigates an issue and answers the user's questions on it
-
-The user has an issue they want investigated before anyone implements it, such
-as a question about the code, a suspected bug or a doubt about a design. They
-want answers from the code, on the issue, without starting a session of their
-own.
-
-1. The user assigns the issue to themselves, and adds the dispatch label that
-   their dreamcatcher configuration routes to scout. That starts an issue
-   conversation. The user asks their question in a comment on the issue.
-2. dreamcatcher starts an agent with `/dream:scout GH123`, as described by
-   [dreamcatcher's stories](https://alimanfoo.github.io/dreamcatcher/stories/).
-3. The agent reads the issue and its comments, and traces the code that the
-   question touches, with its callers, tests and docs. It checks every claim in
-   the issue against the code, and runs the code where that settles the
-   question.
-4. The agent answers the latest question in a paragraph or two, as a maintainer
-   would on an open-source issue. It cites the code its answer rests on by path
-   and line, says where the answer rests on an inference, and recommends one
-   answer where there are several.
-5. dreamcatcher posts the answer on the issue.
-6. The user replies with a follow-up question, and steps 3 to 5 repeat.
-
-The user has answers on the issue, checked against the code, from which they can
-decide what to do with it.
-
-### An agent leads a campaign through its sub-issues
-
-The user has a parent issue whose sub-issues define the work, with blocked-by
-links between them. They want an agent to coordinate the sub-issues and bring
-the whole campaign to them for review and merge.
-
-1. The user assigns the parent issue to themselves, and adds the dispatch label
-   that their dreamcatcher configuration routes to big. That starts a campaign.
-2. dreamcatcher opens a draft pull request from the campaign branch into the
-   default branch, then starts the lead with `/dream:big GH123`, as described by
-   [dreamcatcher's stories](https://alimanfoo.github.io/dreamcatcher/stories/).
-3. The lead reads the parent issue, each sub-issue, their comments and the
-   specifications they link to. It learns each sub-issue's goal and how to tell
-   it is done where the work is defined. It reads the blocked-by links on GitHub
-   for each sub-issue's dependencies.
-4. The lead dispatches an assignment by assigning the sub-issue to the user's
-   account and applying the route's label.
-5. dreamcatcher starts each assignment once the sub-issues that block it have
-   closed.
-6. When a sub-issue's pull request is ready, the lead checks it against the
-   sub-issue's goal and how to tell it is done. It checks that the change stays
-   coherent with the other sub-issues and the campaign's goal. It leaves
-   detailed code review to the sub-issue's agent.
-7. When something is missing or wrong, the lead says so in a comment on the pull
-   request.
-8. The sub-issue's agent addresses the comment. Steps 6 to 8 repeat until the
-   sub-issue is done.
-9. The lead passes the changes on to each affected open sub-issue where its work
-   is defined. For work defined in a specification, it asks the agent whose pull
-   request it is reviewing to update that specification in the pull request. The
-   lead merges the pull request into the campaign branch once the updates are
-   ready and the required checks pass. If GitHub reports the pull request as
-   blocked when everything else is ready, the lead tells the user on the
-   campaign's pull request.
-10. dreamcatcher closes the sub-issue when its pull request merges.
-11. When a question needs the user's decision, the lead asks on the campaign's
-    pull request and holds the merges the question bears on until the user
-    answers. The lead holds every sub-issue's merge if the question's scope is
-    unclear.
-12. Steps 4 to 10 repeat until the lead judges every sub-issue done. The lead
-    reviews the whole change, including a simplification review, writes the
-    description and marks the pull request ready, as in
-    [smith's story](#an-agent-implements-a-large-well-specified-change).
-13. The user reviews the pull request and comments on it. They may add
-    sub-issues at any time.
-14. The lead takes up new sub-issues as in steps 4 to 10 while keeping the pull
-    request ready. It makes the changes the user asks for, keeps the pull
-    request current with the default branch and its checks passing, and replies.
-    Steps 13 and 14 repeat until the user is satisfied.
-15. The user merges the campaign's pull request, which closes the parent issue.
-16. The lead files an issue for each thing it left out of scope and lists the
-    issues on the campaign's pull request, as in smith's story.
-
-The user has reviewed and merged the whole campaign in one pull request. The
-lead checked each sub-issue's pull request before merging it, and reviewed the
-whole change before handing it over.
-
-## Utility skills
+## Support the work
 
 `dream:smith` runs `dream:plan` and loads `dream:coherent-coding`. A user can
 run any of these skills directly, as these stories describe.
