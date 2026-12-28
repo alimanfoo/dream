@@ -1,9 +1,9 @@
-# Measurements
+# Quality measurements
 
-This page holds the latest measurement of dream against
+This page holds dream's latest quality measurements, taken against
 [the quality standard](quality.md). Step 3 of
 [the release checklist](release.md) replaces it before each release. Earlier
-measurements are in Git history.
+quality measurements are in Git history.
 
 Measured on 2026-12-19 for the 48.3.1 release. The plugin and the documentation
 were read on the release branch, which starts from `f2f38e31`, and whose working

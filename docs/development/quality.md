@@ -309,9 +309,9 @@ criterion.
 ## Measurement
 
 Before each release, every criterion is measured and the maintained documents
-are read against the plugin. The results replace the previous ones in
-`docs/development/measurements.md`, which records how each measure was taken so
-that the next measurement can repeat it. It also records the line count of each
-part of the plugin and of the whole, with the change since the last release, so
-that growth is visible. Each shortfall is filed as an issue unless an open issue
-already covers it. A shortfall does not block a release.
+are read against the plugin. The results replace the previous
+[quality measurements](measurements.md), which say how each measure was taken,
+so that the next measurement can repeat it. They also record the line count of
+each part of the plugin and of the whole, with the change since the last
+release, so that growth is visible. Each shortfall is filed as an issue unless
+an open issue already covers it. A shortfall does not block a release.

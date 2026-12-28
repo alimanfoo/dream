@@ -105,7 +105,7 @@ practice.
 
 The steps leave out three of the maintained developer documents, because only
 one task needs each: the [release checklist](release.md) and the
-[measurements](measurements.md), for a release, and the
+[quality measurements](measurements.md), for a release, and the
 [sources for the guide to agent mechanics](agent-mechanics-sources.md), for a
 change to that guide.
 
@@ -209,8 +209,8 @@ practice:
 
 [The quality standard](quality.md) sets the criteria that dream is held to, with
 how each is measured, its target and what enforces it. dream is measured against
-it before each release, and [the measurements](measurements.md) hold the latest
-results. This adopts Igata's
+it before each release, and [the quality measurements](measurements.md) hold the
+latest results. This adopts Igata's
 [Measure Quality](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/measure-quality.md)
 practice.
 
