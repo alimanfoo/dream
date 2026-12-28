@@ -191,7 +191,8 @@ reaches it any other way.
 problem and the rough idea, and leaves the solution open. The pull request for
 the specifications addresses that issue but doesn't resolve it, so write "Part
 of", not "Closes". When it merges, add a line at the top of the issue that links
-to the specification folder, and make the issue the parent of the sub-issues.
+to the specification folder. If there's a roadmap, create a sub-issue for each
+of its stages beneath the issue.
 
 ## Engineering standard
 
