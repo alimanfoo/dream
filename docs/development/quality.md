@@ -1,20 +1,20 @@
 # Quality standard
 
-This page defines the standard of quality that dream is held to. It sets out the
+This page defines the quality standard that dream is held to. It sets out the
 criteria, how each is measured, the target for each, and what enforces it. It
 relies on two other documents: [the vocabulary](vocabulary.md), which defines
 the terms for dream's domain, and [the stories](behaviour.md), which specify
 dream's intended behaviour as scenarios. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
 
-The standard covers the plugin, which [the product](product.md) describes, and
-its documentation. A shared file is a file at the plugin's root that skills or
-subagent files reference, such as `branch-bases.md`. An entry point is a file
-that the agent harness loads without a reference from another file: each skill's
-`SKILL.md`, and the manifest. The documentation is the site built from `docs/`,
-the README and `AGENTS.md`. The repository's infrastructure, such as its CI
-workflows, its Dependabot configuration and its pre-commit configuration, is
-outside the scope of this standard.
+The quality standard covers the plugin, which [the product](product.md)
+describes, and its documentation. A shared file is a file at the plugin's root
+that skills or subagent files reference, such as `branch-bases.md`. An entry
+point is a file that the agent harness loads without a reference from another
+file: each skill's `SKILL.md`, and the manifest. The documentation is the site
+built from `docs/`, the README and `AGENTS.md`. The repository's infrastructure,
+such as its CI workflows, its Dependabot configuration and its pre-commit
+configuration, is outside its scope.
 
 ## Criteria
 
@@ -192,7 +192,7 @@ documents.
 
 #### Reviewed changes
 
-Every pull request is reviewed against this standard before it merges.
+Every pull request is reviewed against this quality standard before it merges.
 
 - Measure: the number of pull requests merged since the last release whose
   description leaves any question of the

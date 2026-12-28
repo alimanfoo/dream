@@ -1,8 +1,9 @@
 # Measurements
 
 This page holds the latest measurement of dream against
-[the standard](quality.md). Step 3 of [the release checklist](release.md)
-replaces it before each release. Earlier measurements are in Git history.
+[the quality standard](quality.md). Step 3 of
+[the release checklist](release.md) replaces it before each release. Earlier
+measurements are in Git history.
 
 Measured on 2026-12-19 for the 48.3.1 release. The plugin and the documentation
 were read on the release branch, which starts from `f2f38e31`, and whose working
@@ -457,8 +458,8 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   git grep -n -e 'markdownlint-disable' -e 'prettier-ignore' -- '*.md'
   ```
 
-  The only hits are the standard's own description of the measure, and this
-  line.
+  The only hits are the quality standard's own description of the measure, and
+  this line.
 
 - **Docs by purpose.** Read the `nav` in `mkdocs.yml`, read each document
   against the register, and list the links in the user documentation:

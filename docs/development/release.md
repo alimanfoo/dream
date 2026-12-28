@@ -58,9 +58,9 @@ git diff v<last> HEAD -- plugins/dream/.codex-plugin/plugin.json docs/compatibil
 ## 2. Run the consistency review
 
 The consistency review reads the plugin and the documentation, as
-[the standard](quality.md) defines them, for statements that contradict each
-other. A finding is a pair of statements about one concept that cannot both be
-true, each quoted with its file and heading. A difference in wording between
+[the quality standard](quality.md) defines them, for statements that contradict
+each other. A finding is a pair of statements about one concept that cannot both
+be true, each quoted with its file and heading. A difference in wording between
 statements that agree is not a finding.
 
 The review also reads `dream:smith`, `dream:less`, `dream:big` and `dream:scout`
@@ -73,12 +73,12 @@ the contract.
 Fix each finding whose fix is small enough to review in the release pull
 request. The rest are filed in step 5.
 
-## 3. Measure the standard
+## 3. Measure against the quality standard
 
-Take the measure of every criterion in [the standard](quality.md), and replace
-`docs/development/measurements.md` with the results, as the standard's
-[Measurement](quality.md#measurement) section describes. A shortfall is a
-measure that does not meet its criterion's target.
+Take the measure of every criterion in [the quality standard](quality.md), and
+replace `docs/development/measurements.md` with the results, as the quality
+standard's [Measurement](quality.md#measurement) section describes. A shortfall
+is a measure that does not meet its criterion's target.
 
 ## 4. Run the issue sweep
 

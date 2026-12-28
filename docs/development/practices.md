@@ -214,9 +214,9 @@ results. This adopts Igata's
 [Measure Quality](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/measure-quality.md)
 practice.
 
-The standard also holds the definition of done for a pull request.
+The quality standard also holds the definition of done for a pull request.
 [The ledger of special cases](special-cases.md) records each special case that
-the standard allows, with its cause.
+the quality standard allows, with its cause.
 
 ## Prompt engineering guide
 
@@ -232,8 +232,8 @@ before you change or review the code in `scripts/`.
 ## Pull requests
 
 Answer [the definition of done](quality.md#definition-of-done) in every pull
-request description, as the standard specifies. Keep the rest of the description
-short and current: say what the pull request does and why, and leave
+request description, as the quality standard specifies. Keep the rest of the
+description short and current: say what the pull request does and why, and leave
 line-by-line detail to the diff. Update the description whenever a later commit
 changes what the pull request does.
 
