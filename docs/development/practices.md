@@ -207,10 +207,11 @@ practice:
 
 ## Measure Quality
 
-[The quality standard](quality.md) sets the criteria that dream is held to, with
-how each is measured, its target and what enforces it. dream is measured against
-it before each release, and [the quality measurements](measurements.md) hold the
-latest results. This adopts Igata's
+[The quality standard](quality.md) sets the quality criteria that dream is held
+to, with how each is measured, its target and what enforces it. dream is
+measured against it before each release, and
+[the quality measurements](measurements.md) hold the latest results. This adopts
+Igata's
 [Measure Quality](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/measure-quality.md)
 practice.
 

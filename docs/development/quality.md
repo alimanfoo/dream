@@ -1,10 +1,10 @@
 # Quality standard
 
 This page defines the quality standard that dream is held to. It sets out the
-criteria, how each is measured, the target for each, and what enforces it. It
-relies on two other documents: [the vocabulary](vocabulary.md), which defines
-the terms for dream's domain, and [the stories](behaviour.md), which specify
-dream's intended behaviour as scenarios. The page is adapted from
+quality criteria, how each is measured, the target for each, and what enforces
+it. It relies on two other documents: [the vocabulary](vocabulary.md), which
+defines the terms for dream's domain, and [the stories](behaviour.md), which
+specify dream's intended behaviour as scenarios. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
 
 The quality standard covers the plugin, which [the product](product.md)
@@ -16,17 +16,17 @@ built from `docs/`, the README and `AGENTS.md`. The repository's infrastructure,
 such as its CI workflows, its Dependabot configuration and its pre-commit
 configuration, is outside its scope.
 
-## Criteria
+## Quality criteria
 
-The criteria are grouped by four of dream's [principles](principles.md):
+The quality criteria are grouped by four of dream's [principles](principles.md):
 simplicity, clarity, consistency and elegance. Each criterion makes part of its
 principle measurable.
 
-Each criterion is identified by its heading, by which the definition of done and
-reviewers refer to it. A criterion opens with a statement of the requirement,
-followed by a **measure**, the count or fact that is observed; a **target**, the
-value of the measure that passes; and a **check**, the mechanism that detects a
-failure.
+Each quality criterion is identified by its heading, by which the definition of
+done and reviewers refer to it. A criterion opens with a statement of the
+requirement, followed by a **measure**, the count or fact that is observed; a
+**target**, the value of the measure that passes; and a **check**, the mechanism
+that detects a failure.
 
 Three mechanisms serve as checks:
 
@@ -38,8 +38,8 @@ Three mechanisms serve as checks:
   [measurement](#measurement), which [the release checklist](release.md) runs
   before each release.
 
-Review is the check for every criterion that does not qualify for an automated
-check under [Machine-checked rules](#machine-checked-rules).
+Review is the check for every quality criterion that does not qualify for an
+automated check under [Machine-checked rules](#machine-checked-rules).
 
 ### Simplicity
 
@@ -202,9 +202,9 @@ Every pull request is reviewed against this quality standard before it merges.
 
 ### Elegance
 
-These three criteria are checked by review alone, and call for more judgement
-than the others. A finding under them must name the target that is not met and
-give the evidence. A preference for a different design is not a finding.
+These three quality criteria are checked by review alone, and call for more
+judgement than the others. A finding under them must name the target that is not
+met and give the evidence. A preference for a different design is not a finding.
 
 #### Rules not cases
 
@@ -300,16 +300,16 @@ skills."
 
 ## Exceptions
 
-A criterion may be waived for a specific location, never for the project as a
-whole. The waiver is recorded with its reason where the criterion's check will
-find it, such as an automated check's configuration or a comment beside a
+A quality criterion may be waived for a specific location, never for the project
+as a whole. The waiver is recorded with its reason where the criterion's check
+will find it, such as an automated check's configuration or a comment beside a
 suppression marker. A waiver without a stated reason is a violation of the
 criterion.
 
 ## Measurement
 
-Before each release, every criterion is measured and the maintained documents
-are read against the plugin. The results replace the previous
+Before each release, every quality criterion is measured and the maintained
+documents are read against the plugin. The results replace the previous
 [quality measurements](measurements.md), which say how each measure was taken,
 so that the next measurement can repeat it. They also record the line count of
 each part of the plugin and of the whole, with the change since the last
