@@ -9,12 +9,10 @@ labels: "bug 🦠"
 
 ## What should have happened
 
+<!-- If a story in docs/development/behaviour.md says so, name it. -->
+
 ## How to reproduce it
 
 ## Versions
 
 <!-- Of dream, the agent harness and the model, and of dreamcatcher if it was running. -->
-
-## Behaviour contradicted
-
-<!-- The story in docs/development/behaviour.md that this contradicts, if you know of one. -->
