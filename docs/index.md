@@ -57,9 +57,9 @@ it at what the one before it wrote.
 ## Investigate an issue
 
 Ask this skill about an issue before anyone implements it, such as whether a bug
-is real or how a design would work out. It runs under
-[dreamcatcher](#run-skills-from-labelled-issues), and you talk to it in comments
-on the issue.
+is real or a design would hold up. It runs under
+[dreamcatcher](#run-skills-from-labelled-issues), so you ask in a comment on the
+issue and it answers there.
 
 | Skill          | What it does                                                              |
 | -------------- | ------------------------------------------------------------------------- |
@@ -83,11 +83,12 @@ argument, the skill takes the issue numbers in the branch name.
 
 Give this skill a parent issue whose sub-issues divide up a large piece of work.
 It runs under [dreamcatcher](#run-skills-from-labelled-issues), which starts an
-agent on each sub-issue.
+agent on each sub-issue. You talk to the skill on the campaign's pull request,
+then review and merge that when it's ready.
 
-| Skill        | What it does                                                                          |
-| ------------ | ------------------------------------------------------------------------------------- |
-| `/dream:big` | Coordinates the sub-issues, merges their pull requests, and brings you one to review. |
+| Skill        | What it does                                                                           |
+| ------------ | -------------------------------------------------------------------------------------- |
+| `/dream:big` | Coordinates the sub-issues, and merges their pull requests into one for you to review. |
 
 ## Review a change
 
@@ -116,21 +117,14 @@ ready, and you can run the review skills yourself.
 [dreamcatcher](https://alimanfoo.github.io/dreamcatcher/) runs some of the
 skills for you, with no session to watch. Label a GitHub issue, and dreamcatcher
 starts an agent on it in a worktree of its own, with several agents at a time.
-You talk to each agent on GitHub. Reply on the pull request, and dreamcatcher
-passes your reply to the agent. dreamcatcher also wakes the agent when the pull
-request falls behind its base or conflicts with it, or when a check fails, so
-the agent can fix it on its own. When you merge or close the pull request,
-dreamcatcher gives the agent a last round to wrap up.
+You talk to each agent on GitHub. Reply on its pull request or issue, and
+dreamcatcher passes your reply to the agent. dreamcatcher also wakes the agent
+when the pull request falls behind its base or conflicts with it, or when a
+check fails, so the agent can fix it on its own. When you merge or close the
+pull request, dreamcatcher gives the agent a last round to wrap up.
 
-dreamcatcher runs a skill as an assignment, a conversation or a campaign:
-
-- An assignment carries an issue to a pull request. It runs `/dream:smith` or
-  `/dream:less`.
-- A conversation answers the questions that you post as comments on an issue,
-  and writes no code. It runs `/dream:scout`.
-- A campaign merges the sub-issues' pull requests into a campaign branch. It
-  runs `/dream:big`. You talk to the lead on the campaign's pull request, then
-  review and merge it when ready.
+In dreamcatcher's terms, `/dream:smith` and `/dream:less` run assignments,
+`/dream:scout` runs conversations and `/dream:big` runs campaigns.
 
 `dreamcatcher init` installs this plugin, and routes a label to each skill.
 Follow the
