@@ -37,6 +37,11 @@
     its other product promises instead, and ask me when there is any
     doubt.
   </rule>
+  <rule>
+    Use the issue types that the repository itself uses, whether as
+    GitHub issue types or as labels. Choose the closest for each issue,
+    or none when there's no clean match.
+  </rule>
 
   <routine name="main">
     <param name="issues">
@@ -122,8 +127,8 @@
       <otherwise>
         <say>
           Give me the introduction, then recommend an outcome and the
-          issue's change type in a sentence or two. Recommend closing
-          when the premise doesn't hold or the issue duplicates another,
+          issue's type in a sentence or two. Recommend closing when the
+          premise doesn't hold or the issue duplicates another,
           needs-info when facts are missing, or needs-discussion when
           the issue still needs discussion or design, and say exactly
           what is missing or undecided.
@@ -166,8 +171,8 @@
     </think>
     <say>
       Give me the introduction, then the three options, each in one or
-      two sentences. Recommend one in a sentence or two, with its change
-      type and the outcome it leads to: closed if we don't act,
+      two sentences. Recommend one in a sentence or two, with the
+      issue's type and the outcome it leads to: closed if we don't act,
       blocked-externally if the work waits on an outside event,
       otherwise ready-to-implement.
     </say>
@@ -188,14 +193,14 @@
       shared marks as a blockquote.
     </do>
     <do>
-      Apply the repository's change type label (bug, enhancement or
-      maintenance). If we decided against the work, close the issue with
-      the reason already recorded. Otherwise replace any outcome label
-      on the open issue with the label for the agreed outcome.
+      Give the issue the type we agreed, in place of any other. If we
+      decided against the work, close the issue with the reason already
+      recorded. Otherwise replace any outcome label on the open issue
+      with the label for the agreed outcome.
     </do>
     <say>
-      Tell me in one line what you posted and the labels applied, with a
-      link to the issue.
+      Tell me in one line what you posted and the type and labels
+      applied, with a link to the issue.
     </say>
   </routine>
 </prompt>

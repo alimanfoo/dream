@@ -54,6 +54,7 @@ nav:
       - development/vocabulary.md
       - development/behaviour.md
       - development/standard.md
+      - development/issue-types.md
       - development/checks.md
       - development/prompt-engineering.md
       - development/measurement.md

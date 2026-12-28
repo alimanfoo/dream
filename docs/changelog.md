@@ -11,6 +11,8 @@ release, unless it's a change to this site, which is already live.
 ### Added
 
 - The documentation site has a page for the security policy.
+- There are templates for raising an issue about dream: a bug report, an
+  enhancement proposal and a maintenance task.
 
 ### Changed
 
@@ -22,6 +24,7 @@ release, unless it's a change to this site, which is already live.
   enhancement, maintenance or a bug. If you use those labels, add them yourself.
 - `dream:smith` and `dream:big` give each issue that they file one of your
   repository's own types, whether you use GitHub's issue types or labels.
+  `dream:sift` does the same for each issue that it triages.
 
 ## 48.3.1 (2026-12-19)
 
