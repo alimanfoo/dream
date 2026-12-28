@@ -161,8 +161,9 @@ keep it up to date. This adopts Igata's
 [Keep a Navigation Index](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/keep-a-navigation-index.md)
 practice.
 
-The index leaves out `specs/`, because most of it is a record of finished work,
-and `AGENTS.md`, because every harness session reads it in full.
+The index leaves out `specs/`, because it holds plans and records of work, which
+don't describe dream as it is, and `AGENTS.md`, because every harness session
+reads it in full.
 
 ## Engineering standard
 

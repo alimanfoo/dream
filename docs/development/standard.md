@@ -138,7 +138,7 @@ its [register](documentation.md#register).
   documents with a passage out of register.
 - Bar: zero.
 - Check: review of the site navigation in `mkdocs.yml` and of the documentation
-  index, `.uncoded/docs.yaml`, which lists every Markdown file and its headings.
+  index, `.uncoded/docs.yaml`, which lists the documents and their headings.
 
 #### Versioned contract
 
