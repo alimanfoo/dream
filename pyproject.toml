@@ -10,4 +10,5 @@ dev = [
 ]
 
 [tool.uncoded]
+source-roots = ["scripts"]
 doc-roots = ["plugins", "docs", "README.md"]

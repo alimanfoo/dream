@@ -5,10 +5,10 @@
 At the start of each harness session, before you answer anyone or do any work,
 take these steps:
 
-1. Run `uv run uncoded sync`, to update the documentation index and the skill
-   that it generates.
+1. Run `uv run uncoded sync`, to update the index and the skills that it
+   generates.
 2. If the commit hooks are not installed, run `uvx pre-commit install`.
-3. Load the `uncoded-doc-navigation` skill.
+3. Load the `uncoded-code-navigation` and `uncoded-doc-navigation` skills.
 4. Read these documents in full, and follow them. The first states the practices
    that every change follows.
    - [docs/development/practices.md](docs/development/practices.md)

@@ -36,7 +36,7 @@ repos:
   - repo: local
     hooks:
       - id: uncoded
-        name: maintain documentation index
+        name: maintain navigation index
         entry: uv run uncoded sync
         language: system
         pass_filenames: false
