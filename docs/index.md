@@ -34,55 +34,13 @@ Codex: `/dream:smith` or `$dream:smith`.
 Most skills work with GitHub issues and pull requests. For those, install `gh`
 2.94.0 or later and sign in.
 
-## Hand off a task
+## Decide what to build
 
-Give one of these skills a task, and it carries the task to a pull request on
-its own. The skill opens the pull request as a draft before it touches any code.
-Follow the session there, and answer anything the skill asks you.
-
-| Skill          | What it does                                                             |
-| -------------- | ------------------------------------------------------------------------ |
-| `/dream:smith` | Plans a well-specified task, builds it one commit at a time, reviews it. |
-| `/dream:less`  | Builds a relatively easy change, with no plan and one review.            |
-
-Name the task as an argument: an issue such as `GH123`, or free text. Without an
-argument, the skill takes the issue numbers in the branch name.
-
-## Run them from labelled issues
-
-[dreamcatcher](https://alimanfoo.github.io/dreamcatcher/) runs these skills for
-you, with no session to watch. Label a GitHub issue, and dreamcatcher starts an
-agent on it in a worktree of its own, with several agents at a time. You talk to
-each agent on GitHub. Reply on the pull request, and dreamcatcher passes your
-reply to the agent. dreamcatcher also wakes the agent when the pull request
-falls behind its base or conflicts with it, or when a check fails, so the agent
-can fix it on its own. When you merge or close the pull request, dreamcatcher
-gives the agent a last round to wrap up.
-
-dreamcatcher runs a skill as an assignment, a conversation or a campaign. An
-assignment carries an issue to a pull request. A conversation answers the
-questions that you post as comments on an issue, and writes no code. A campaign
-merges the sub-issues' pull requests into a campaign branch. You talk to the
-lead on the campaign's pull request, then review and merge it when ready.
-
-| Skill          | Under dreamcatcher   |
-| -------------- | -------------------- |
-| `/dream:smith` | Runs an assignment.  |
-| `/dream:less`  | Runs an assignment.  |
-| `/dream:scout` | Runs a conversation. |
-| `/dream:big`   | Runs a campaign.     |
-
-`dreamcatcher init` installs this plugin, and routes a label to each skill.
-Follow the
-[dreamcatcher tutorial](https://alimanfoo.github.io/dreamcatcher/tutorial/) for
-a first run.
-
-## Think it through together
-
-These skills work with you on the thinking that comes before code, one decision
-or question at a time. The triage skill records each decision on the issue. The
-other skills end in a written specification, and offer to put it on a pull
-request where you can comment on any line.
+With these skills, an agent works with you on the thinking that comes before
+code, one decision or question at a time. When you triage issues, it records
+each decision on the issue. With the other skills, it ends by writing a
+specification, and offers to put it on a pull request where you can comment on
+any line.
 
 | Skill          | What it does                                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------- |
@@ -97,13 +55,50 @@ specification skills in order on a large piece of work, or run the one you need.
 Each specification skill takes an issue, a file or free text, so you can point
 it at what the one before it wrote.
 
+## Investigate an issue
+
+With this skill, an agent answers your questions about an issue before anyone
+implements it, such as whether a bug is real or a design would hold up. It runs
+under [dreamcatcher](#run-skills-from-labelled-issues), so you ask in a comment
+on the issue and the agent answers there.
+
+| Skill          | What it does                                                              |
+| -------------- | ------------------------------------------------------------------------- |
+| `/dream:scout` | Answers your questions about an issue from the code, and changes nothing. |
+
+## Implement a change
+
+With these skills, an agent carries a task to a pull request on its own. It
+opens the pull request as a draft before it touches any code. Follow its work
+there, and answer anything it asks you.
+
+| Skill          | What it does                                                             |
+| -------------- | ------------------------------------------------------------------------ |
+| `/dream:smith` | Plans a well-specified task, builds it one commit at a time, reviews it. |
+| `/dream:less`  | Builds a relatively easy change, with no plan and one review.            |
+
+Name the task as an argument: an issue such as `GH123`, or free text. Without an
+argument, the agent takes the issue numbers in the branch name.
+
+## Lead a campaign
+
+With this skill, an agent leads a large piece of work that's divided into the
+sub-issues of one parent issue. It runs under
+[dreamcatcher](#run-skills-from-labelled-issues), which starts another agent on
+each sub-issue. You talk to the lead agent on the campaign's pull request, then
+review and merge that when it's ready.
+
+| Skill        | What it does                                                                           |
+| ------------ | -------------------------------------------------------------------------------------- |
+| `/dream:big` | Coordinates the sub-issues, and merges their pull requests into one for you to review. |
+
 ## Review a change
 
 Each review reads the branch against its open pull request's base, or against
 the repository's default branch when there is no pull request. You can give it a
-git range or a path instead. `/dream:smith` and `/dream:big` run the code and
-coherence reviews, then a simplification review, before they mark a pull request
-ready, and you can run the review skills yourself.
+git range or a path instead. With `/dream:smith` and `/dream:big`, the agent
+runs the code and coherence reviews, then a simplification review, before it
+marks a pull request ready. You can also run the review skills yourself.
 
 | Skill                     | What it looks for                                                      |
 | ------------------------- | ---------------------------------------------------------------------- |
@@ -111,13 +106,32 @@ ready, and you can run the review skills yourself.
 | `/dream:code-review`      | Correctness bugs and other issues, through lenses chosen for the diff. |
 | `/dream:precedent-review` | What you would catch, learned from your own past review comments.      |
 
-## Plan and write
+## Support the work
 
 | Skill                    | What it does                                                                 |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | `/dream:plan`            | Creates an implementation plan for one pull request, a commit per step.      |
 | `/dream:coherent-coding` | Loads the coherent coding guide, for the agent to code to.                   |
 | `/dream:agent-mechanics` | Loads a guide to how coding agents work, for building systems that use them. |
+
+## Run skills from labelled issues
+
+[dreamcatcher](https://alimanfoo.github.io/dreamcatcher/) runs some of the
+skills for you, with no session to watch. Label a GitHub issue, and dreamcatcher
+starts an agent on it in a worktree of its own, with several agents at a time.
+You talk to each agent on GitHub. Reply on its pull request or issue, and
+dreamcatcher passes your reply to the agent. dreamcatcher also wakes the agent
+when the pull request falls behind its base or conflicts with it, or when a
+check fails, so the agent can fix it on its own. When you merge or close the
+pull request, dreamcatcher gives the agent a last round to wrap up.
+
+dreamcatcher runs `/dream:smith` and `/dream:less` as assignments,
+`/dream:scout` as a conversation and `/dream:big` as a campaign.
+
+`dreamcatcher init` installs this plugin, and routes a label to each skill.
+Follow the
+[dreamcatcher tutorial](https://alimanfoo.github.io/dreamcatcher/tutorial/) for
+a first run.
 
 ## If something goes wrong
 
@@ -132,6 +146,6 @@ claude --permission-mode auto
 codex --approve-for-me
 ```
 
-`/dream:smith` and `/dream:less` print the plugin version as they start. Quote
-that version when you
+With `/dream:smith` and `/dream:less`, the agent prints the plugin version as it
+starts. Quote that version when you
 [raise an issue](https://github.com/alimanfoo/dream/issues).
