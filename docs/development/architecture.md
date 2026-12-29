@@ -1,21 +1,22 @@
 # Architecture
 
-This page says what the plugin, in `plugins/dream/`, is made of, and which parts
-can depend on which. One part depends on another if it tells an agent to read,
-run or launch it. Just mentioning a skill, say to explain where a specification
-came from, doesn't count.
+This page describes the components of the plugin, in `plugins/dream/`, and the
+dependencies allowed between them. One component depends on another if it tells
+an agent to read, run or launch it. A mention doesn't count, such as
+`dream:weave` saying that a specification might have come from `dream:spark`.
 
-You won't find a list of every dependency here, because you can see those in the
-files. Nothing checks these rules automatically either, so look out for them in
-review. If you need a dependency that they don't allow, change the rule in the
-same pull request, and say why.
+The page doesn't list the actual dependencies, because you can see those in the
+files. Nothing enforces the rules automatically, so check them in review. If you
+need a dependency that they don't allow, change the rule in the same pull
+request and say why.
 
 ## Skills
 
-Each skill has a folder in `skills/`. An agent starts from its `SKILL.md`, and
-no other skill uses anything else in the folder. There are six groups of skills:
+Each skill has its own folder in `skills/`, with `SKILL.md` as its entry point.
+Nothing in the folder is shared with other skills. The skills fall into six
+groups:
 
-| Group                    | Skills                                          | What they're for                                                         |
+| Group                    | Skills                                          | Responsibility                                                           |
 | ------------------------ | ----------------------------------------------- | ------------------------------------------------------------------------ |
 | **Decide** what to build | sift, spark, trace, weave, quest                | Working out with the user what to build, before anyone writes code       |
 | **Investigate** an issue | scout                                           | Answering the user's questions about an issue                            |
@@ -29,43 +30,41 @@ no other skill uses anything else in the folder. There are six groups of skills:
 - Only Implement and Lead skills can depend on other skills, and only on Review
   and Support skills.
 
-So the Decide skills don't run each other, for example. The user takes the
-specification or the issues from one to the next.
+So a Decide skill never runs another Decide skill, for example. The user passes
+the specification or the issues from one to the next.
 
 ## Shared files
 
-These are at the root of the plugin. There are two kinds.
+These live at the root of the plugin. There are two kinds.
 
-**Shared instruction files** hold steps that several skills have in common. They
-are `assignment-boot.md`, `pull-request-handoff.md`, `collect.md` and
-`specification-files.md`. Each one can depend on anything that all the skills
-using it can depend on. For example, only `dream:smith` and `dream:big` use
-`pull-request-handoff.md`, and both can depend on the review skills, so it can
-too.
+**Shared instruction files** hold steps common to several skills:
+`assignment-boot.md`, `pull-request-handoff.md`, `collect.md` and
+`specification-files.md`. Each can depend on anything that every skill using it
+can depend on. For example, `pull-request-handoff.md` can depend on the review
+skills, because only `dream:smith` and `dream:big` use it.
 
 **Shared reference files** hold rules, facts or guidance that any skill might
-need. They are `coherent-coding.md`, `github-text.md`, `branch-bases.md`,
-`subagent-waiting.md` and `agent-written-marks.json`. They don't depend on
-anything else in the plugin.
+need: `coherent-coding.md`, `github-text.md`, `branch-bases.md`,
+`subagent-waiting.md` and `agent-written-marks.json`. They have no dependencies
+within the plugin.
 
 ## Subagent files
 
-Each file in `agents/` tells one kind of subagent what to do. There are two,
-`code-review-lens.md` and `precedent-reviewer.md`. They don't depend on anything
-else in the plugin either.
+Each file in `agents/` defines one kind of subagent: `code-review-lens.md` and
+`precedent-reviewer.md`. They have no dependencies within the plugin either.
 
 ## Manifest
 
-`.codex-plugin/plugin.json` is what an agent harness reads to load the plugin.
-It has the plugin's name and version, and names the other plugins that dream
-needs. `.claude-plugin/plugin.json` is just a link to it.
+An agent harness loads the plugin from `.codex-plugin/plugin.json`, which sets
+its name and version, and declares its dependencies on other plugins.
+`.claude-plugin/plugin.json` is a symlink to it.
 
-## Outside the plugin
+## External dependencies
 
 - **[dreamcatcher's agent contract](https://alimanfoo.github.io/dreamcatcher/contract/).**
-  dreamcatcher only runs Investigate, Implement and Lead skills, so they're the
-  only ones that have to meet it.
-  [The compatibility page](../compatibility.md#dreamcatchers-contract) says
-  which version they meet, and what each one runs as.
-- **[scena](https://alimanfoo.github.io/scena/).** Only `dream:sift` needs this
-  plugin, to play its prompt.
+  Only Investigate, Implement and Lead skills run under dreamcatcher, so only
+  they have to meet its contract.
+  [The compatibility page](../compatibility.md#dreamcatchers-contract) gives the
+  version, and each skill's role under it.
+- **[scena](https://alimanfoo.github.io/scena/).** Only `dream:sift` depends on
+  this plugin, which plays its prompt.

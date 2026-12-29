@@ -218,8 +218,8 @@ the quality standard allows, with its cause.
 
 ## Document Your Architecture
 
-[The architecture](architecture.md) says what the plugin is made of, and which
-of its parts may depend on which. It adapts Igata's
+[The architecture](architecture.md) describes the plugin's components, and the
+dependencies allowed between them. It adapts Igata's
 [Document Your Architecture](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/document-your-architecture.md)
 practice:
 
