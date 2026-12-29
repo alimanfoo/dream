@@ -8,13 +8,13 @@ specify dream's intended behaviour as scenarios. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
 
 The quality standard covers the plugin, which [the product](product.md)
-describes, and its documentation.
-[The architecture](architecture.md#shared-files) says what the shared files are.
-An entry point is a file that the agent harness loads without a reference from
-another file: each skill's `SKILL.md`, and the manifest. The documentation is
-the site built from `docs/`, the README and `AGENTS.md`. The repository's
-infrastructure, such as its CI workflows, its Dependabot configuration and its
-pre-commit configuration, is outside its scope.
+describes, and its documentation. A shared file is a file at the plugin's root
+that skills or subagent files reference, such as `branch-bases.md`. An entry
+point is a file that the agent harness loads without a reference from another
+file: each skill's `SKILL.md`, and the manifest. The documentation is the site
+built from `docs/`, the README and `AGENTS.md`. The repository's infrastructure,
+such as its CI workflows, its Dependabot configuration and its pre-commit
+configuration, is outside its scope.
 
 ## Quality criteria
 

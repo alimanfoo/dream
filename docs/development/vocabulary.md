@@ -7,8 +7,7 @@ one, adds it here.
 
 Write each term in full, so that a search can check its use.
 
-The types of issue are defined in [Issue types](issue-types.md), and the kinds
-of shared file in [Architecture](architecture.md#shared-files).
+The types of issue are defined in [Issue types](issue-types.md).
 
 Git's and GitHub's own terms, such as pull request, keep the meanings that they
 have there. Words for what dreamcatcher does, such as dispatch label, dispatch

@@ -219,13 +219,13 @@ the quality standard allows, with its cause.
 ## Document Your Architecture
 
 [The architecture](architecture.md) describes the plugin's components, and the
-dependencies allowed between them. It adapts Igata's
+rule on how they can depend on each other. It adapts Igata's
 [Document Your Architecture](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/document-your-architecture.md)
 practice:
 
 - **Recommendation 3**, to add automated checks that enforce the architecture.
-  dream leaves that to review for now, because a script can't reliably tell a
-  skill that another depends on from one that it only mentions.
+  dream leaves that to review for now, because a script can't reliably tell
+  whether a skill runs another or only mentions it.
 
 ## Prompt engineering guide
 
