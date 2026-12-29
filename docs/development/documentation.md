@@ -27,10 +27,9 @@ Write as one experienced British developer would explain something to another.
 
 That takes more than British spelling. If you wouldn't say it to a colleague,
 don't write it. Say what a thing does, and let the reader decide whether it's
-any good. Say what it doesn't do, and where it's likely to let them down. Don't
-oversell: someone who knows the subject will trust a plain account sooner than
-an enthusiastic one. Be accurate, and use the precise term where there is one:
-write "root cause", not "what caused it". Use plain words for the rest.
+any good. Don't oversell: someone who knows the subject will trust a plain
+account sooner than an enthusiastic one. Be accurate, and use the precise term
+where there is one: write "root cause", not "what caused it".
 
 ## Maintained documents
 

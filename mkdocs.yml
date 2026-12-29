@@ -53,6 +53,7 @@ nav:
       - development/principles.md
       - development/vocabulary.md
       - development/behaviour.md
+      - development/architecture.md
       - development/quality.md
       - development/issue-types.md
       - development/checks.md

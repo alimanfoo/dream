@@ -18,6 +18,7 @@ take these steps:
    - [docs/development/principles.md](docs/development/principles.md)
    - [docs/development/vocabulary.md](docs/development/vocabulary.md)
    - [docs/development/behaviour.md](docs/development/behaviour.md)
+   - [docs/development/architecture.md](docs/development/architecture.md)
    - [docs/development/quality.md](docs/development/quality.md)
    - [docs/development/issue-types.md](docs/development/issue-types.md)
    - [docs/development/checks.md](docs/development/checks.md)
