@@ -5,12 +5,18 @@ one rule on how they can depend on each other.
 
 ## Components
 
-| Component      | Location                                                                          | Responsibility                                                                         | Depends on                                                                    |
-| -------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Skills         | `skills/`, with a folder for each                                                 | Telling a coding agent how to do one kind of work, or giving it knowledge to work from | Shared files, subagent files and [some other skills](#skills)                 |
-| Shared files   | the root of the plugin                                                            | Holding what more than one skill or subagent file needs                                | Each other, the manifest, and the skills that they tell a coding agent to run |
-| Subagent files | `agents/`                                                                         | Telling one kind of subagent what to do                                                | Nothing else in the plugin                                                    |
-| Manifest       | `.codex-plugin/plugin.json`, with a symlink to it at `.claude-plugin/plugin.json` | Giving an agent harness the plugin's name, version and dependencies                    | The scena plugin                                                              |
+- **Skills** are in `skills/`, each in its own folder. Each one tells a coding
+  agent how to do one kind of work, or gives it knowledge to work from. They
+  depend on the shared files, the subagent files and, in
+  [two of the groups](#skills), other skills.
+- **Shared files** are at the root of the plugin. They hold what more than one
+  skill or subagent file needs. They depend on each other, on the manifest, and
+  on the skills that they tell a coding agent to run.
+- **Subagent files** are in `agents/`. Each one tells one kind of subagent what
+  to do. They depend on nothing else in the plugin.
+- **The manifest** is `.codex-plugin/plugin.json`, with a symlink to it at
+  `.claude-plugin/plugin.json`. It gives an agent harness the plugin's name, its
+  version and the plugins that it depends on, which is scena alone.
 
 [The compatibility page](../compatibility.md#agent-harnesses) covers the agent
 harnesses, scena and dreamcatcher's agent contract, which the plugin depends on.
