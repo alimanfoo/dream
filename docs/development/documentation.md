@@ -29,8 +29,7 @@ That takes more than British spelling. If you wouldn't say it to a colleague,
 don't write it. Say what a thing does, and let the reader decide whether it's
 any good. Don't oversell: someone who knows the subject will trust a plain
 account sooner than an enthusiastic one. Be accurate, and use the precise term
-where there is one: write "root cause", not "what caused it". Use plain words
-for the rest.
+where there is one: write "root cause", not "what caused it".
 
 ## Maintained documents
 
