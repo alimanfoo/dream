@@ -24,11 +24,10 @@ one of six groups, by what it's for:
 | **Review** a change      | code-review, coherence-review, precedent-review | Finding how a change could be better                               |
 | **Support** the work     | plan, coherent-coding, agent-mechanics          | Giving an agent a plan or a guide to work from                     |
 
-- **Any skill** may depend on the [shared files](#shared-files).
+- **Any skill** may depend on the [shared files](#shared-files) and the
+  [subagent files](#subagent-files).
 - **Implement and Lead skills** may depend on Review and Support skills. No
   other skill may depend on a skill.
-- **Review skills** may depend on the [subagent files](#subagent-files). No
-  other skill may.
 
 Decide skills hand work on through specifications and issues instead.
 
