@@ -36,10 +36,11 @@ Most skills work with GitHub issues and pull requests. For those, install `gh`
 
 ## Decide what to build
 
-These skills work with you on the thinking that comes before code, one decision
-or question at a time. The triage skill records each decision on the issue. The
-other skills end in a written specification, and offer to put it on a pull
-request where you can comment on any line.
+With these skills, an agent works with you on the thinking that comes before
+code, one decision or question at a time. When you triage issues, it records
+each decision on the issue. With the other skills, it ends by writing a
+specification, and offers to put it on a pull request where you can comment on
+any line.
 
 | Skill          | What it does                                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------- |
@@ -56,10 +57,10 @@ it at what the one before it wrote.
 
 ## Investigate an issue
 
-Ask this skill about an issue before anyone implements it, such as whether a bug
-is real or a design would hold up. It runs under
-[dreamcatcher](#run-skills-from-labelled-issues), so you ask in a comment on the
-issue and it answers there.
+With this skill, an agent answers your questions about an issue before anyone
+implements it, such as whether a bug is real or a design would hold up. It runs
+under [dreamcatcher](#run-skills-from-labelled-issues), so you ask in a comment
+on the issue and the agent answers there.
 
 | Skill          | What it does                                                              |
 | -------------- | ------------------------------------------------------------------------- |
@@ -67,9 +68,9 @@ issue and it answers there.
 
 ## Implement a change
 
-Give one of these skills a task, and it carries the task to a pull request on
-its own. The skill opens the pull request as a draft before it touches any code.
-Follow the session there, and answer anything the skill asks you.
+With these skills, an agent carries a task to a pull request on its own. It
+opens the pull request as a draft before it touches any code. Follow its work
+there, and answer anything it asks you.
 
 | Skill          | What it does                                                             |
 | -------------- | ------------------------------------------------------------------------ |
@@ -77,14 +78,15 @@ Follow the session there, and answer anything the skill asks you.
 | `/dream:less`  | Builds a relatively easy change, with no plan and one review.            |
 
 Name the task as an argument: an issue such as `GH123`, or free text. Without an
-argument, the skill takes the issue numbers in the branch name.
+argument, the agent takes the issue numbers in the branch name.
 
 ## Lead a campaign
 
-Give this skill a parent issue whose sub-issues divide up a large piece of work.
-It runs under [dreamcatcher](#run-skills-from-labelled-issues), which starts an
-agent on each sub-issue. You talk to the skill on the campaign's pull request,
-then review and merge that when it's ready.
+With this skill, an agent leads a large piece of work that's divided into the
+sub-issues of one parent issue. It runs under
+[dreamcatcher](#run-skills-from-labelled-issues), which starts another agent on
+each sub-issue. You talk to the lead agent on the campaign's pull request, then
+review and merge that when it's ready.
 
 | Skill        | What it does                                                                           |
 | ------------ | -------------------------------------------------------------------------------------- |
@@ -94,9 +96,9 @@ then review and merge that when it's ready.
 
 Each review reads the branch against its open pull request's base, or against
 the repository's default branch when there is no pull request. You can give it a
-git range or a path instead. `/dream:smith` and `/dream:big` run the code and
-coherence reviews, then a simplification review, before they mark a pull request
-ready, and you can run the review skills yourself.
+git range or a path instead. With `/dream:smith` and `/dream:big`, the agent
+runs the code and coherence reviews, then a simplification review, before it
+marks a pull request ready. You can also run the review skills yourself.
 
 | Skill                     | What it looks for                                                      |
 | ------------------------- | ---------------------------------------------------------------------- |
@@ -123,8 +125,8 @@ when the pull request falls behind its base or conflicts with it, or when a
 check fails, so the agent can fix it on its own. When you merge or close the
 pull request, dreamcatcher gives the agent a last round to wrap up.
 
-In dreamcatcher's terms, `/dream:smith` and `/dream:less` run assignments,
-`/dream:scout` runs conversations and `/dream:big` runs campaigns.
+dreamcatcher runs `/dream:smith` and `/dream:less` as assignments,
+`/dream:scout` as a conversation and `/dream:big` as a campaign.
 
 `dreamcatcher init` installs this plugin, and routes a label to each skill.
 Follow the
@@ -144,6 +146,6 @@ claude --permission-mode auto
 codex --approve-for-me
 ```
 
-`/dream:smith` and `/dream:less` print the plugin version as they start. Quote
-that version when you
+With `/dream:smith` and `/dream:less`, the agent prints the plugin version as it
+starts. Quote that version when you
 [raise an issue](https://github.com/alimanfoo/dream/issues).
