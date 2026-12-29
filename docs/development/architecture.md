@@ -21,7 +21,7 @@ one of six groups, by what it's for:
 | **Investigate** an issue | scout                                           | Answering the user's questions about an issue                      |
 | **Implement** a change   | smith, less                                     | Taking one change to a pull request that's ready for review        |
 | **Lead** a campaign      | big                                             | Taking a parent issue to one pull request, through its sub-issues  |
-| **Review** a change      | code-review, coherence-review, precedent-review | Finding what's wrong with a change                                 |
+| **Review** a change      | code-review, coherence-review, precedent-review | Finding how a change could be better                               |
 | **Support** the work     | plan, coherent-coding, agent-mechanics          | Giving an agent a plan or a guide to work from                     |
 
 - **Any skill** may depend on the [shared files](#shared-files).
@@ -62,10 +62,9 @@ version, and names the other plugins that dream needs.
 ## Outside the plugin
 
 - **[dreamcatcher's agent contract](https://alimanfoo.github.io/dreamcatcher/contract/).**
-  Only Investigate, Implement and Lead skills may depend on it: Investigate
-  skills run as conversations, Implement skills as assignments and Lead skills
-  as campaigns.
+  dreamcatcher runs only Investigate, Implement and Lead skills, so only they
+  have to meet it.
   [The compatibility page](../compatibility.md#dreamcatchers-contract) says
-  which version they meet.
+  which version they meet, and what each runs as.
 - **[scena](https://alimanfoo.github.io/scena/).** Only `dream:sift` depends on
   this plugin, to play its prompt.
