@@ -14,9 +14,6 @@ dream leaves out one of Igata's practices,
 Its product is prompts, and most of its skills work over many turns, so evals
 would cost too much to be practical.
 
-It doesn't follow Document Your Architecture yet.
-[Issue 1194](https://github.com/alimanfoo/dream/issues/1194) is to bring it in.
-
 ## State Your Development Practices
 
 This document adopts Igata's
@@ -218,6 +215,17 @@ practice.
 The quality standard also holds the definition of done for a pull request.
 [The ledger of special cases](special-cases.md) records each special case that
 the quality standard allows, with its cause.
+
+## Document Your Architecture
+
+[The architecture](architecture.md) says what the plugin is made of, and which
+of its parts may depend on which. It adapts Igata's
+[Document Your Architecture](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/document-your-architecture.md)
+practice:
+
+- **Recommendation 3**, to add automated checks that enforce the architecture.
+  dream leaves that to review for now, because a script can't reliably tell a
+  skill that another depends on from one that it only mentions.
 
 ## Prompt engineering guide
 
