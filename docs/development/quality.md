@@ -186,9 +186,9 @@ Every pull request is reviewed against this quality standard before it merges.
 
 ### Elegance
 
-These three quality criteria are checked by review alone, and call for more
-judgement than the others. A finding under them must name the target that is not
-met and give the evidence. A preference for a different design is not a finding.
+These quality criteria are checked by review alone, and call for more judgement
+than the others. A finding under them must name the target that is not met and
+give the evidence. A preference for a different design is not a finding.
 
 #### Rules not cases
 
@@ -220,22 +220,6 @@ can express.
   [Concepts' words](#definition-of-done) question. The specification is itself
   committed in a pull request, so review reads the justification with the
   change.
-
-#### Symmetry
-
-Where two parts of the plugin are variants of one another, they have
-corresponding steps with corresponding names, and they share the text of any
-step that does the same thing in both. The pairs of variants are `dream:smith`
-and `dream:less`, `dream:code-review` and `dream:coherence-review`, and the
-instructions for the two agent harnesses, Claude Code and Codex.
-
-- Measure: the number of steps that one member of a pair has and the other
-  lacks, plus the number of steps that do the same thing in both members but are
-  written out in each rather than shared.
-- Target: zero, except where the vocabulary or the stories state the difference
-  between the two members.
-- Check: review, comparing each pair step by step, starting from their headings
-  in the documentation index.
 
 ## Definition of done
 
