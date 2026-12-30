@@ -14,12 +14,6 @@ dream leaves out one of Igata's practices,
 Its product is prompts, and most of its skills work over many turns, so evals
 would cost too much to be practical.
 
-dream doesn't yet follow two others,
-[Define Pull Request Conventions](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/define-pull-request-conventions.md)
-and
-[Keep a Pull Request Review Guide](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/keep-a-pull-request-review-guide.md).
-[Issue 1213](https://github.com/alimanfoo/dream/issues/1213) is to adopt them.
-
 ## State Your Development Practices
 
 This document adopts Igata's
@@ -33,10 +27,6 @@ kept, how it is written and which documents are maintained. It adapts Igata's
 [Define Documentation Conventions](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/define-documentation-conventions.md)
 practice:
 
-- **Requirement 2**, to write each document in its register. Some of the
-  developer documentation is stiffer than the guide asks.
-  [Issue 1174](https://github.com/alimanfoo/dream/issues/1174) is to put that
-  right.
 - **Recommendation 2**, to keep developer documentation in `docs/development/`.
   The records of planned work are developer documentation, but are kept in
   `specs/`. They do not describe dream as it is, and their place shows that.
@@ -74,23 +64,13 @@ practice:
   which work a coding agent gives to subagents, and what `dream:less` leaves out
   that `dream:smith` does. Both tell a user how thoroughly the work is done and
   checked, which is much of what a skill offers them.
-- **Recommendation 3**, to describe the user errors and external faults that are
-  expected. The stories say little about either.
-  [Issue 1153](https://github.com/alimanfoo/dream/issues/1153) is to add them,
-  together with dreamcatcher's.
 
 ## Keep a Vocabulary
 
 [The vocabulary](vocabulary.md) defines the concepts of dream's domain and the
-terms for them. It adapts Igata's
+terms for them. It adopts Igata's
 [Keep a Vocabulary](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/keep-a-vocabulary.md)
-practice:
-
-- **Requirement 5**, to use the vocabulary's terms. Much of the plugin and the
-  documentation still shortens five of them, such as "agent harness" to
-  "harness". New text writes them in full, and
-  [issue 1171](https://github.com/alimanfoo/dream/issues/1171) is to correct the
-  rest.
+practice.
 
 ## Define an Agent Boot Sequence
 
