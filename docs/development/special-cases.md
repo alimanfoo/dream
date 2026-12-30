@@ -4,8 +4,8 @@ This page is the ledger of special cases: text in the plugin that applies to one
 particular situation rather than stating a general rule. Each entry records
 where the text is, what differs between the situations it covers, and which
 constraint outside the project causes it. The quality standard's
-[Rules not cases](quality.md#rules-not-cases) criterion requires every special
-case to have an entry, and sets the requirement for its cause.
+[Rules not cases](quality-standard.md#rules-not-cases) criterion requires every
+special case to have an entry, and sets the requirement for its cause.
 
 ## Agent harnesses
 

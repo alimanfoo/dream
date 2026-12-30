@@ -19,7 +19,7 @@ take these steps:
    - [docs/development/vocabulary.md](docs/development/vocabulary.md)
    - [docs/development/behaviour.md](docs/development/behaviour.md)
    - [docs/development/architecture.md](docs/development/architecture.md)
-   - [docs/development/quality.md](docs/development/quality.md)
+   - [docs/development/quality-standard.md](docs/development/quality-standard.md)
    - [docs/development/issue-types.md](docs/development/issue-types.md)
    - [docs/development/checks.md](docs/development/checks.md)
    - [docs/development/prompt-engineering.md](docs/development/prompt-engineering.md)

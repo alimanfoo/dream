@@ -54,11 +54,11 @@ nav:
       - development/vocabulary.md
       - development/behaviour.md
       - development/architecture.md
-      - development/quality.md
+      - development/quality-standard.md
       - development/issue-types.md
       - development/checks.md
       - development/prompt-engineering.md
-      - development/measurements.md
+      - development/quality-measurements.md
       - development/release.md
       - development/special-cases.md
       - development/agent-mechanics-sources.md

@@ -5,26 +5,32 @@ statement of practices: it lists each practice that dream follows, and links to
 where each is stated. Read it before any other developer document.
 
 Some of the practices are taken from
-[Igata](https://github.com/alimanfoo/igata/tree/v0.6.0), version 0.6.0. dream
+[Igata](https://github.com/alimanfoo/igata/tree/v0.7.0), version 0.7.0. dream
 adopts each of those with its recommendations, except where a change is stated
 here with its reason. The rest are dream's own.
 
 dream leaves out one of Igata's practices,
-[Test Your Product](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/test-your-product.md).
+[Test Your Product](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/test-your-product.md).
 Its product is prompts, and most of its skills work over many turns, so evals
 would cost too much to be practical.
+
+dream doesn't yet follow two others,
+[Define Pull Request Conventions](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/define-pull-request-conventions.md)
+and
+[Keep a Pull Request Review Guide](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/keep-a-pull-request-review-guide.md).
+[Issue 1213](https://github.com/alimanfoo/dream/issues/1213) is to adopt them.
 
 ## State Your Development Practices
 
 This document adopts Igata's
-[State Your Development Practices](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/state-your-development-practices.md)
+[State Your Development Practices](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/state-your-development-practices.md)
 practice.
 
 ## Define Documentation Conventions
 
 [The documentation guide](documentation.md) says where each kind of document is
 kept, how it is written and which documents are maintained. It adapts Igata's
-[Define Documentation Conventions](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/define-documentation-conventions.md)
+[Define Documentation Conventions](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/define-documentation-conventions.md)
 practice:
 
 - **Requirement 2**, to write each document in its register. Some of the
@@ -39,35 +45,29 @@ practice:
 
 [The purpose](purpose.md) says what problem dream addresses, and what it aims to
 achieve. It adopts Igata's
-[State Your Purpose](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/state-your-purpose.md)
+[State Your Purpose](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/state-your-purpose.md)
 practice.
 
 ## Define Your Product
 
 [The product](product.md) says what dream is, who uses it and which parts of the
 repository make it. It adopts Igata's
-[Define Your Product](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/define-your-product.md)
+[Define Your Product](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/define-your-product.md)
 practice.
 
 ## State Your Principles
 
 [The principles](principles.md) guide how we design and develop dream. They
-adapt Igata's
-[State Your Principles](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/state-your-principles.md)
-practice:
-
-- **Requirement 2**, to say when a change departs from a principle, and why.
-  dream doesn't ask for this, because its principles are weighed against each
-  other, not kept or broken.
-  [Igata's issue 93](https://github.com/alimanfoo/igata/issues/93) proposes to
-  drop the requirement.
+adopt Igata's
+[State Your Principles](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/state-your-principles.md)
+practice.
 
 ## Describe Product Behaviour
 
 [The stories](behaviour.md) describe what dream is meant to do for its users.
 Behaviour of the plugin that contradicts a story is a defect. The stories adapt
 Igata's
-[Describe Product Behaviour](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/describe-product-behaviour.md)
+[Describe Product Behaviour](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/describe-product-behaviour.md)
 practice:
 
 - **Recommendation 2**, to leave out implementation details. The stories say
@@ -83,7 +83,7 @@ practice:
 
 [The vocabulary](vocabulary.md) defines the concepts of dream's domain and the
 terms for them. It adapts Igata's
-[Keep a Vocabulary](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/keep-a-vocabulary.md)
+[Keep a Vocabulary](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/keep-a-vocabulary.md)
 practice:
 
 - **Requirement 5**, to use the vocabulary's terms. Much of the plugin and the
@@ -97,12 +97,12 @@ practice:
 [`AGENTS.md`](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#boot-sequence)
 states the steps that a coding agent takes at the start of each harness session,
 and again after its context is compacted. It adopts Igata's
-[Define an Agent Boot Sequence](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/define-an-agent-boot-sequence.md)
+[Define an Agent Boot Sequence](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/define-an-agent-boot-sequence.md)
 practice.
 
 The steps leave out three of the maintained developer documents, because only
 one task needs each: the [release checklist](release.md) and the
-[quality measurements](measurements.md), for a release, and the
+[quality measurements](quality-measurements.md), for a release, and the
 [sources for the guide to agent mechanics](agent-mechanics-sources.md), for a
 change to that guide.
 
@@ -110,21 +110,21 @@ change to that guide.
 
 [The checks page](checks.md) says where dream's automated checks are defined,
 when they run and what stops them being bypassed. It adopts Igata's
-[Add Automated Checks](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/add-automated-checks.md)
+[Add Automated Checks](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/add-automated-checks.md)
 practice.
 
 ## Document Your Release Process
 
 [The release checklist](release.md) says how a release of dream is made. It
 adopts Igata's
-[Document Your Release Process](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/document-your-release-process.md)
+[Document Your Release Process](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/document-your-release-process.md)
 practice. Make a release only when the user asks for one.
 
 ## Keep a Changelog
 
 [The changelog](../changelog.md) records each change to dream that a user would
 notice. It adopts Igata's
-[Keep a Changelog](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/keep-a-changelog.md)
+[Keep a Changelog](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/keep-a-changelog.md)
 practice. The sections up to 48.3.1 were written before it, and stay as they
 are.
 
@@ -143,7 +143,7 @@ replaces it.
 is what stays the same from one release to the next. It also says which changes
 are breaking, and how a release's version follows from its changes. It adopts
 Igata's
-[State Your Compatibility Policy](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/state-your-compatibility-policy.md)
+[State Your Compatibility Policy](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/state-your-compatibility-policy.md)
 practice.
 
 ## Keep a Navigation Index
@@ -153,7 +153,7 @@ code and documentation. The
 [boot sequence](https://github.com/alimanfoo/dream/blob/main/AGENTS.md#boot-sequence)
 updates it, and loads the two skills that tell a coding agent how to use it and
 keep it up to date. This adopts Igata's
-[Keep a Navigation Index](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/keep-a-navigation-index.md)
+[Keep a Navigation Index](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/keep-a-navigation-index.md)
 practice.
 
 The index leaves out `specs/`, because it holds plans and records of work, which
@@ -164,7 +164,7 @@ reads it in full.
 
 Each change starts from an open issue that says what's needed and why, and goes
 through a pull request. This adopts Igata's
-[Make Changes Visible](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/make-changes-visible.md)
+[Make Changes Visible](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/make-changes-visible.md)
 practice.
 
 **Issue first.** Before you start a change, make sure that there's an issue for
@@ -192,24 +192,20 @@ sub-issue for each of its stages beneath the issue.
 [Issue types](issue-types.md) defines the types of issue that dream uses, with
 the label and the template for each. When you file an issue, choose its type
 from there, use the template for that type and make sure that the issue has the
-label. Add no other label unless the user asks for it, because a dispatch label
-starts work. This adapts Igata's
-[Use Issue Types and Templates](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/use-issue-types-and-templates.md)
-practice:
-
-- **Requirement 4**, to give every issue a type and use the template for it. A
-  sub-issue needs no label or template. Only its parent issue does.
-  [Igata's issue 107](https://github.com/alimanfoo/igata/issues/107) proposes to
-  allow this.
+label. A sub-issue needs no label or template, because those of its parent issue
+cover it. Add no other label unless the user asks for it, because a dispatch
+label starts work. This adopts Igata's
+[Use Issue Types and Templates](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/use-issue-types-and-templates.md)
+practice.
 
 ## Measure Quality
 
-[The quality standard](quality.md) sets the quality criteria that dream is held
-to, with how each is measured, its target and what enforces it. dream is
+[The quality standard](quality-standard.md) sets the quality criteria that dream
+is held to, with how each is measured, its target and what enforces it. dream is
 measured against it before each release, and
-[the quality measurements](measurements.md) hold the latest results. This adopts
-Igata's
-[Measure Quality](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/measure-quality.md)
+[the quality measurements](quality-measurements.md) hold the latest results.
+This adopts Igata's
+[Measure Quality](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/measure-quality.md)
 practice.
 
 The quality standard also holds the definition of done for a pull request.
@@ -220,7 +216,7 @@ the quality standard allows, with its cause.
 
 [The architecture](architecture.md) describes the plugin's components, and the
 rule on how they can depend on each other. It adapts Igata's
-[Document Your Architecture](https://github.com/alimanfoo/igata/blob/v0.6.0/docs/practices/document-your-architecture.md)
+[Document Your Architecture](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/document-your-architecture.md)
 practice:
 
 - **Recommendation 3**, to add automated checks that enforce the architecture.
@@ -240,11 +236,11 @@ before you change or review the code in `scripts/`.
 
 ## Pull requests
 
-Answer [the definition of done](quality.md#definition-of-done) in every pull
-request description, as the quality standard specifies. Keep the rest of the
-description short and current: say what the pull request does and why, and leave
-line-by-line detail to the diff. Update the description whenever a later commit
-changes what the pull request does.
+Answer [the definition of done](quality-standard.md#definition-of-done) in every
+pull request description, as the quality standard specifies. Keep the rest of
+the description short and current: say what the pull request does and why, and
+leave line-by-line detail to the diff. Update the description whenever a later
+commit changes what the pull request does.
 
 What the pull request changes for a user goes in
 [the changelog](#keep-a-changelog). Leave the version alone, because only a
