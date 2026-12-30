@@ -457,14 +457,6 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   The only hits are the quality standard's own description of the measure, and
   this line.
 
-- **Docs by purpose.** Read the `nav` in `mkdocs.yml`, read each document
-  against the register, and list the links in the user documentation:
-
-  ```bash
-  grep -no '](\([^)]*\))' docs/index.md docs/compatibility.md docs/changelog.md docs/SECURITY.md
-  grep -no 'href="[^"]*"' overrides/home.html
-  ```
-
 - **Reviewed changes.** List the pull requests merged since the last release,
   and the commits that reached main without a merge, such as Dependabot's:
 

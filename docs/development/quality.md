@@ -104,19 +104,6 @@ plugin's current behaviour.
   [Documents still true](#definition-of-done) question, and the consistency
   review before each release.
 
-#### Docs by purpose
-
-Each document is kept where
-[the documentation guide](documentation.md#locations) says, and is written in
-its [register](documentation.md#register).
-
-- Measure: the number of documents in the wrong place, plus the number of links
-  from the user documentation to the developer documentation, plus the number of
-  documents with a passage out of register.
-- Target: zero.
-- Check: review of the site navigation in `mkdocs.yml` and of the documentation
-  index, `.uncoded/docs.yaml`, which lists the documents and their headings.
-
 ### Consistency
 
 #### No suppressions
