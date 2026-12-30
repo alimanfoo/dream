@@ -457,16 +457,5 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   The only hits are the quality standard's own description of the measure, and
   this line.
 
-- **Reviewed changes.** List the pull requests merged since the last release,
-  and the commits that reached main without a merge, such as Dependabot's:
-
-  ```bash
-  git log --merges --first-parent --oneline v<last>..HEAD
-  git log --first-parent --no-merges --oneline v<last>..HEAD
-  ```
-
-  Read each description with `gh pr view <N> --json title,author,body`, and
-  check it for each of the definition of done's titles in bold.
-
 - **True documents.** Read each maintained document whole, and check each
   statement it makes about the plugin against the plugin.

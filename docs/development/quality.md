@@ -119,16 +119,6 @@ No lint or formatting rule is disabled for part of a file or for a single file.
   `.pre-commit-config.yaml`; an exclusion is not a suppression.
 - Check: review.
 
-#### Reviewed changes
-
-Every pull request is reviewed against this quality standard before it merges.
-
-- Measure: the number of pull requests merged since the last release whose
-  description leaves any question of the
-  [definition of done](#definition-of-done) unanswered.
-- Target: zero, excluding the dependency updates that Dependabot opens.
-- Check: review, which reads the answers before the pull request merges.
-
 ### Elegance
 
 This quality criterion is checked by review alone, and calls for more judgement
