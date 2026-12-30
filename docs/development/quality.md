@@ -2,9 +2,8 @@
 
 This page defines the quality standard that dream is held to. It sets out the
 quality criteria, how each is measured, the target for each, and what enforces
-it. It relies on two other documents: [the vocabulary](vocabulary.md), which
-defines the terms for dream's domain, and [the stories](behaviour.md), which
-specify dream's intended behaviour as scenarios. The page is adapted from
+it. It relies on [the vocabulary](vocabulary.md), which defines the terms for
+dream's domain. The page is adapted from
 [dreamcatcher's engineering standard](https://github.com/alimanfoo/dreamcatcher/blob/main/docs/standard.md).
 
 The quality standard covers the plugin, which [the product](product.md)
@@ -28,10 +27,8 @@ requirement, followed by a **measure**, the count or fact that is observed; a
 **target**, the value of the measure that passes; and a **check**, the mechanism
 that detects a failure.
 
-Three mechanisms serve as checks:
+Two mechanisms serve as checks:
 
-- **Automated checks**: the hooks that [the checks page](checks.md) describes,
-  which run on every pull request.
 - **Review**: a reviewer's reading of a pull request before it merges, including
   its answers to the [definition of done](#definition-of-done).
 - **Release checks**: the consistency review, the issue sweep and the
@@ -49,9 +46,7 @@ least two.
 - Measure: the number of files, other than entry points, that no skill or
   subagent file references, plus the number of shared files that fewer than two
   skills or subagent files reference.
-- Target: zero. A subagent file needs only one referencing skill, the one that
-  launches it. It sits in `agents/` because Claude Code registers each file
-  there as a subagent type, not because it is shared.
+- Target: zero.
 - Check: review.
 
 #### One fact, one home
@@ -120,10 +115,6 @@ No lint or formatting rule is disabled for part of a file or for a single file.
 - Check: review.
 
 ### Elegance
-
-This quality criterion is checked by review alone, and calls for more judgement
-than the others. A finding under it must name the target that is not met and
-give the evidence. A preference for a different design is not a finding.
 
 #### Rules not cases
 
