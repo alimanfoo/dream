@@ -1,7 +1,7 @@
 # Quality measurements
 
 This page holds dream's latest quality measurements, taken against
-[the quality standard](quality.md). Step 3 of
+[the quality standard](quality-standard.md). Step 3 of
 [the release checklist](release.md) replaces it before each release. Earlier
 quality measurements are in Git history.
 
@@ -436,9 +436,9 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   term split across a line break:
 
   ```bash
-  rg -niP '\bhosts?\b|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurements.md' -g '!docs/assets/**'
-  rg -niw 'design|plans?|tasks?' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurements.md' -g '!docs/assets/**'
-  rg -niUP 'requirements\s+brief|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurements.md'
+  rg -niP '\bhosts?\b|agent prompt|named agent|\bchild(ren)?\b|\bspecs?\b|requirements brief|\bbriefs?\b|campaign plan' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/quality-measurements.md' -g '!docs/assets/**'
+  rg -niw 'design|plans?|tasks?' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/quality-measurements.md' -g '!docs/assets/**'
+  rg -niUP 'requirements\s+brief|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/quality-measurements.md'
   ```
 
   Fetch every open issue with its comments, search them for the same terms, and

@@ -188,7 +188,7 @@ criterion.
 
 Before each release, every quality criterion is measured and the maintained
 documents are read against the plugin. The results replace the previous
-[quality measurements](measurements.md), which say how each measure was taken,
-so that the next measurement can repeat it. They also record the line count of
-each part of the plugin and of the whole, with the change since the last
-release, so that growth is visible.
+[quality measurements](quality-measurements.md), which say how each measure was
+taken, so that the next measurement can repeat it. They also record the line
+count of each part of the plugin and of the whole, with the change since the
+last release, so that growth is visible.
