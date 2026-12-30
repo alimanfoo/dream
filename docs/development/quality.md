@@ -52,11 +52,9 @@ least two.
 - Measure: the number of files, other than entry points, that no skill or
   subagent file references, plus the number of shared files that fewer than two
   skills or subagent files reference.
-- Target: zero. A shared file with only one referencing file belongs with that
-  file instead: in the same skill's folder, or inline. A subagent file needs
-  only one referencing skill, the one that launches it. It sits in `agents/`
-  because Claude Code registers each file there as a subagent type, not because
-  it is shared.
+- Target: zero. A subagent file needs only one referencing skill, the one that
+  launches it. It sits in `agents/` because Claude Code registers each file
+  there as a subagent type, not because it is shared.
 - Check: review.
 
 #### One fact, one home
@@ -80,9 +78,7 @@ has been invoked, so a longer skill loses its end.
 - Measure: the number of `SKILL.md` files larger than 15,000 bytes. That many
   bytes fit in 5,000 tokens as long as the text averages at least three bytes a
   token.
-- Target: zero. If a skill is too large, move the details that only some of its
-  work needs into other files in its folder, and have the skill say when to read
-  each one.
+- Target: zero.
 - Check: the measurement before each release.
 
 ### Clarity
@@ -160,9 +156,9 @@ No lint or formatting rule is disabled for part of a file or for a single file.
 - Measure: the number of `markdownlint-disable`,
   `markdownlint-disable-next-line` and `prettier-ignore` markers in the
   repository's Markdown.
-- Target: zero. A rule that does not suit the project is disabled for every file
-  in `.markdownlint.json`, as `MD013` is. Files that are not authored source,
-  such as generated skill files, are excluded from the Markdown hooks in
+- Target: zero. A rule that `.markdownlint.json` disables for every file, such
+  as `MD013`, is not a suppression. Files that are not authored source, such as
+  generated skill files, are excluded from the Markdown hooks in
   `.pre-commit-config.yaml`; an exclusion is not a suppression.
 - Check: review.
 
@@ -300,5 +296,4 @@ documents are read against the plugin. The results replace the previous
 [quality measurements](measurements.md), which say how each measure was taken,
 so that the next measurement can repeat it. They also record the line count of
 each part of the plugin and of the whole, with the change since the last
-release, so that growth is visible. Each shortfall is filed as an issue unless
-an open issue already covers it. A shortfall does not block a release.
+release, so that growth is visible.
