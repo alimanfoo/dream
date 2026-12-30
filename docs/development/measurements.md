@@ -405,19 +405,11 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   git diff --shortstat v<last> HEAD -- plugins/dream
   ```
 
-- **Single responsibility, One fact, one home, Rules not cases and Symmetry.**
-  Read every file in the plugin whole, largest first. A file that
+- **One fact, one home and Rules not cases.** Read every file in the plugin
+  whole, largest first. A file that
   `git diff --stat v<last> HEAD -- plugins/dream` shows unchanged may instead
   carry its last finding forward, once the finding is confirmed against the
-  files that changed. For the pairs, compare their step headings, without the
-  step numbers or the headings inside fenced examples, and then their text step
-  by step:
-
-  ````bash
-  h() { awk '/^```/{f=!f} !f && sub(/^## ([0-9]+\. )?/, "")' "$1"; }
-  diff <(h plugins/dream/skills/smith/SKILL.md) <(h plugins/dream/skills/less/SKILL.md)
-  diff <(h plugins/dream/skills/code-review/SKILL.md) <(h plugins/dream/skills/coherence-review/SKILL.md)
-  ````
+  files that changed.
 
   To find text that applies under one agent harness, search outside the guide to
   agent mechanics:
@@ -449,8 +441,12 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   rg -niUP 'requirements\s+brief|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurements.md'
   ```
 
-  Search the body and every comment of each open issue, fetched as under Current
-  tracker, for the same terms, and read each hit in its sentence.
+  Fetch every open issue with its comments, search them for the same terms, and
+  read each hit in its sentence:
+
+  ```bash
+  gh issue list --state open --limit 300 --json number,title,body,comments
+  ```
 
 - **No suppressions.**
 
@@ -461,40 +457,5 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   The only hits are the quality standard's own description of the measure, and
   this line.
 
-- **Docs by purpose.** Read the `nav` in `mkdocs.yml`, read each document
-  against the register, and list the links in the user documentation:
-
-  ```bash
-  grep -no '](\([^)]*\))' docs/index.md docs/compatibility.md docs/changelog.md docs/SECURITY.md
-  grep -no 'href="[^"]*"' overrides/home.html
-  ```
-
-- **Current tracker.** Fetch every open issue with its comments, then read each
-  against the plugin, the stories and the list of skills:
-
-  ```bash
-  gh issue list --state open --limit 300 --json number,title,body,comments
-  ```
-
-- **Reviewed changes.** List the pull requests merged since the last release,
-  and the commits that reached main without a merge, such as Dependabot's:
-
-  ```bash
-  git log --merges --first-parent --oneline v<last>..HEAD
-  git log --first-parent --no-merges --oneline v<last>..HEAD
-  ```
-
-  Read each description with `gh pr view <N> --json title,author,body`, and
-  check it for each of the definition of done's titles in bold.
-
-- **True documents and Versioned contract.** Read each maintained document
-  whole, and check each statement it makes about the plugin against the plugin.
-  For the version, run the skill-name comparison and the diff of the interface's
-  files from step 1 of the checklist.
-
-- **Few concepts.** Count the entries in the vocabulary above "Deprecated
-  terms", and list the commits that changed it since the last release:
-
-  ```bash
-  git log --oneline v<last>..HEAD -- docs/development/vocabulary.md
-  ```
+- **True documents.** Read each maintained document whole, and check each
+  statement it makes about the plugin against the plugin.

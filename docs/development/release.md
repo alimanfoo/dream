@@ -82,9 +82,8 @@ is a measure that does not meet its criterion's target.
 
 ## 4. Run the issue sweep
 
-The issue sweep brings the open issues to the target of
-[Current tracker](quality.md#current-tracker). It changes issues on GitHub, not
-the release branch.
+The issue sweep brings the open issues up to date with the plugin and its
+documents. It changes issues on GitHub, not the release branch.
 
 Search the open issues for each of the
 [deprecated terms](vocabulary.md#deprecated-terms) in the vocabulary, such as
