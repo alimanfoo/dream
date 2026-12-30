@@ -132,18 +132,6 @@ No lint or formatting rule is disabled for part of a file or for a single file.
   `.pre-commit-config.yaml`; an exclusion is not a suppression.
 - Check: review.
 
-#### Current tracker
-
-The open issues on GitHub are consistent with the current plugin and its
-documents.
-
-- Measure: the number of open issues that use a deprecated term, ask for work
-  already done, concern a skill the plugin no longer has, or ask for behaviour
-  that a story excludes.
-- Target: zero.
-- Check: the issue sweep before each release, and `dream:sift` for each issue
-  that has no triage outcome yet.
-
 #### Reviewed changes
 
 Every pull request is reviewed against this quality standard before it merges.

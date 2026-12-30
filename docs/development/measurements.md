@@ -441,8 +441,12 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   rg -niUP 'requirements\s+brief|campaign\s+plan|agent\s+prompt|named\s+agent|child\s+issue' plugins/dream docs overrides README.md AGENTS.md -g '!docs/development/vocabulary.md' -g '!docs/development/measurements.md'
   ```
 
-  Search the body and every comment of each open issue, fetched as under Current
-  tracker, for the same terms, and read each hit in its sentence.
+  Fetch every open issue with its comments, search them for the same terms, and
+  read each hit in its sentence:
+
+  ```bash
+  gh issue list --state open --limit 300 --json number,title,body,comments
+  ```
 
 - **No suppressions.**
 
@@ -459,13 +463,6 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   ```bash
   grep -no '](\([^)]*\))' docs/index.md docs/compatibility.md docs/changelog.md docs/SECURITY.md
   grep -no 'href="[^"]*"' overrides/home.html
-  ```
-
-- **Current tracker.** Fetch every open issue with its comments, then read each
-  against the plugin, the stories and the list of skills:
-
-  ```bash
-  gh issue list --state open --limit 300 --json number,title,body,comments
   ```
 
 - **Reviewed changes.** List the pull requests merged since the last release,
