@@ -38,9 +38,6 @@ Three mechanisms serve as checks:
   [measurement](#measurement), which [the release checklist](release.md) runs
   before each release.
 
-Review is the check for every quality criterion that does not qualify for an
-automated check under [Machine-checked rules](#machine-checked-rules).
-
 ### Simplicity
 
 #### No orphaned files
@@ -137,17 +134,6 @@ rules the page states.
   a comparison of the skill list with the previous release's.
 
 ### Consistency
-
-#### Machine-checked rules
-
-An automated check enforces each rule that review has missed more than once,
-provided a small check can enforce the rule with no false positives.
-
-- Measure: the number of rules that review has missed more than once, that a
-  small check could enforce with no false positives, and that no automated check
-  enforces.
-- Target: zero.
-- Check: review of each violation that an earlier review missed.
 
 #### No suppressions
 
