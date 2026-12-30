@@ -172,9 +172,8 @@ sub-issue for each of its stages beneath the issue.
 [Issue types](issue-types.md) defines the types of issue that dream uses, with
 the label and the template for each. When you file an issue, choose its type
 from there, use the template for that type and make sure that the issue has the
-label. A sub-issue needs no label or template, because those of its parent issue
-cover it. Add no other label unless the user asks for it, because a dispatch
-label starts work. This adopts Igata's
+label. Add no other label unless the user asks for it, because a dispatch label
+starts work. This adopts Igata's
 [Use Issue Types and Templates](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/use-issue-types-and-templates.md)
 practice.
 

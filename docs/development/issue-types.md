@@ -1,10 +1,12 @@
 # Issue types
 
 Each issue is a bug report, an enhancement proposal or a maintenance task, and
-has a label that says which. A sub-issue without one of these labels has the
-same type as its parent issue.
+has a label that says which.
 
 Each type has a template in `.github/ISSUE_TEMPLATE/`.
+
+A sub-issue needs no label or template of its own. Without a label, it has the
+same type as its parent issue.
 
 ## Bug report
 
