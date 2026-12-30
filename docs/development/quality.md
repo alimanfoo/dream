@@ -117,22 +117,6 @@ its [register](documentation.md#register).
 - Check: review of the site navigation in `mkdocs.yml` and of the documentation
   index, `.uncoded/docs.yaml`, which lists the documents and their headings.
 
-#### Versioned contract
-
-[The compatibility page](../compatibility.md) defines dream's public interface,
-and each release's version number follows from the release's changes, by the
-rules the page states.
-
-- Measure: whether the compatibility page states the interface, the rules for a
-  major, minor and patch release, and the version of dreamcatcher's agent
-  contract that dream meets; and the number of releases whose version increment
-  does not follow those rules.
-- Target: the page states all three, and no release breaks the rules.
-- Check: review, through the definition of done's
-  [Names kept](#definition-of-done) and
-  [Contract still met](#definition-of-done) questions, and, before each release,
-  a comparison of the skill list with the previous release's.
-
 ### Consistency
 
 #### No suppressions
