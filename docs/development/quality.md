@@ -43,19 +43,6 @@ automated check under [Machine-checked rules](#machine-checked-rules).
 
 ### Simplicity
 
-#### Single responsibility
-
-Each skill, subagent file and shared file has a single responsibility: one
-purpose, which a reviewer can state in one sentence.
-
-- Measure: the number of skills, subagent files and shared files whose purpose a
-  reviewer cannot state in one sentence.
-- Target: zero. A skill is split only at a boundary that leaves each part with a
-  single responsibility, never to reduce its length. A long skill whose steps
-  form one procedure, such as `dream:big`, stays whole.
-- Check: review of each file that a pull request adds or enlarges, and, at each
-  measurement, of every file in descending order of line count.
-
 #### No orphaned files
 
 Every file in the plugin other than an entry point is referenced, by link or by
@@ -93,8 +80,9 @@ has been invoked, so a longer skill loses its end.
 - Measure: the number of `SKILL.md` files larger than 15,000 bytes. That many
   bytes fit in 5,000 tokens as long as the text averages at least three bytes a
   token.
-- Target: zero. A skill that is too large is shortened.
-  [Single responsibility](#single-responsibility) says when to split one.
+- Target: zero. If a skill is too large, move the details that only some of its
+  work needs into other files in its folder, and have the skill say when to read
+  each one.
 - Check: the measurement before each release.
 
 ### Clarity
@@ -264,8 +252,7 @@ questions, or can give the reason a question does not apply.
    [needs no issue](practices.md#make-changes-visible)?
 2. **Checks pass.** Does every pre-commit hook and every required CI check pass,
    with none suppressed or bypassed?
-3. **Files justified.** Does every file it adds or changes meet
-   [Single responsibility](#single-responsibility), and every file it adds meet
+3. **Files justified.** Does every file it adds meet
    [No orphaned files](#no-orphaned-files)?
 4. **Concepts' words.** Is every domain term it introduces defined in the
    vocabulary, or added to it in the same pull request, and does it avoid every

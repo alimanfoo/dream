@@ -405,8 +405,8 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   git diff --shortstat v<last> HEAD -- plugins/dream
   ```
 
-- **Single responsibility, One fact, one home, Rules not cases and Symmetry.**
-  Read every file in the plugin whole, largest first. A file that
+- **One fact, one home, Rules not cases and Symmetry.** Read every file in the
+  plugin whole, largest first. A file that
   `git diff --stat v<last> HEAD -- plugins/dream` shows unchanged may instead
   carry its last finding forward, once the finding is confirmed against the
   files that changed. For the pairs, compare their step headings, without the
