@@ -2,8 +2,12 @@
 
 This vocabulary defines the concepts of the domain that dream works in, and
 gives each one term. The plugin, the documentation and the issues use these
-terms with these meanings. A change that needs a new term, or a new meaning for
-one, adds it here.
+terms with these meanings.
+
+The vocabulary is a common language for people and coding agents, so both have a
+say in it. Add or change a term only when the user has agreed to it. If you're
+working autonomously and think that a new term is needed, use the existing ones
+and raise it with the user.
 
 Write each term in full, so that a search can check its use.
 

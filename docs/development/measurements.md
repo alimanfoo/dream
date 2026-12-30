@@ -483,10 +483,3 @@ documentation is `docs/`, `overrides/home.html`, `README.md` and `AGENTS.md`.
   whole, and check each statement it makes about the plugin against the plugin.
   For the version, run the skill-name comparison and the diff of the interface's
   files from step 1 of the checklist.
-
-- **Few concepts.** Count the entries in the vocabulary above "Deprecated
-  terms", and list the commits that changed it since the last release:
-
-  ```bash
-  git log --oneline v<last>..HEAD -- docs/development/vocabulary.md
-  ```

@@ -186,8 +186,8 @@ Every pull request is reviewed against this quality standard before it merges.
 
 ### Elegance
 
-These quality criteria are checked by review alone, and call for more judgement
-than the others. A finding under them must name the target that is not met and
+This quality criterion is checked by review alone, and calls for more judgement
+than the others. A finding under it must name the target that is not met and
 give the evidence. A preference for a different design is not a finding.
 
 #### Rules not cases
@@ -207,20 +207,6 @@ cause.
 - Check: review, which asks of each new special case whether a more general rule
   would remove it.
 
-#### Few concepts
-
-The vocabulary defines no concept that a combination of its existing concepts
-can express.
-
-- Measure: the number of concepts added to the vocabulary without a
-  specification showing that no combination of the existing concepts expresses
-  them.
-- Target: zero. Removing a concept needs no justification.
-- Check: review, through the definition of done's
-  [Concepts' words](#definition-of-done) question. The specification is itself
-  committed in a pull request, so review reads the justification with the
-  change.
-
 ## Definition of done
 
 A pull request is done when its author can answer yes to each of these
@@ -234,9 +220,8 @@ questions, or can give the reason a question does not apply.
    with none suppressed or bypassed?
 3. **Files justified.** Does every file it adds meet
    [No orphaned files](#no-orphaned-files)?
-4. **Concepts' words.** Is every domain term it introduces defined in the
-   vocabulary, or added to it in the same pull request, and does it avoid every
-   deprecated term?
+4. **Concepts' words.** Does it use the vocabulary's terms, and no deprecated
+   ones, and has the user agreed to any term that it adds or changes?
 5. **Documents still true.** Does every document that
    [True documents](#true-documents) covers still agree with the plugin?
 6. **Every copy changed.** Does it change every other place that states a fact
