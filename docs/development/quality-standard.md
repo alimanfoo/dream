@@ -28,8 +28,7 @@ is observed; a **target**, the value of the measure that passes; and a
 
 Two mechanisms serve as checks:
 
-- **Review**: a reviewer's reading of a pull request before it merges, following
-  [the review guide](pull-request-review.md).
+- **Review**: a reviewer's reading of a pull request before it merges.
 - **Release checks**: the consistency review, the issue sweep and the
   [measurement](#measurement), which [the release checklist](release.md) runs
   before each release.
