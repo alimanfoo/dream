@@ -98,8 +98,7 @@ practice.
 [The release checklist](release.md) says how a release of dream is made. It
 adopts Igata's
 [Document Your Release Process](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/document-your-release-process.md)
-practice. Make a release only when the user asks for one, and leave the version
-alone in any other change.
+practice. Make a release only when the user asks for one.
 
 ## Keep a Changelog
 
