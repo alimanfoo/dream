@@ -22,6 +22,7 @@ This guide says what a reviewer should look for in a pull request.
    [dreamcatcher's agent contract](../compatibility.md#dreamcatchers-contract)?
 10. Does it add a [special case](quality-standard.md#rules-not-cases) that
     nothing outside the project requires?
+11. Does it suppress or bypass any of [the automated checks](checks.md)?
 
 ## Questions for each type of change
 
@@ -37,5 +38,5 @@ The types are those of [the issues](issue-types.md) that the change addresses.
 - Judge the change itself, not the pull request's description of it.
 - Number the findings, the most important first. For each one, say why it
   matters and give the evidence.
-- Leave out anything that [the automated checks](checks.md) will catch.
+- Leave out anything that the automated checks will catch.
 - Don't edit anything. Whoever made the change decides which findings to act on.
