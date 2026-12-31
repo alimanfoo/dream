@@ -22,3 +22,12 @@ This guide says what a reviewer should look for in a pull request.
    [dreamcatcher's agent contract](../compatibility.md#dreamcatchers-contract)?
 10. Does it add a [special case](quality-standard.md#rules-not-cases) that
     nothing outside the project requires?
+
+## Questions for each type of change
+
+The types are those of [the issues](issue-types.md) that the change addresses.
+
+- **Bug:** does it correct the root cause, everywhere that it occurs?
+- **Enhancement:** does the plugin specify the new behaviour in full, as
+  [the stories](behaviour.md) describe it?
+- **Maintenance:** is the behaviour that the plugin specifies unchanged?
