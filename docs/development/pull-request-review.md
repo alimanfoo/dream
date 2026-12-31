@@ -31,3 +31,11 @@ The types are those of [the issues](issue-types.md) that the change addresses.
 - **Enhancement:** does the plugin specify the new behaviour in full, as
   [the stories](behaviour.md) describe it?
 - **Maintenance:** is the behaviour that the plugin specifies unchanged?
+
+## How to review
+
+- Judge the change itself, not the pull request's description of it.
+- Number the findings, the most important first. For each one, say why it
+  matters and give the evidence.
+- Leave out anything that [the automated checks](checks.md) will catch.
+- Don't edit anything. Whoever made the change decides which findings to act on.
