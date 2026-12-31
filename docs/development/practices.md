@@ -98,7 +98,8 @@ practice.
 [The release checklist](release.md) says how a release of dream is made. It
 adopts Igata's
 [Document Your Release Process](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/document-your-release-process.md)
-practice. Make a release only when the user asks for one.
+practice. Make a release only when the user asks for one, and leave the version
+alone in any other change.
 
 ## Keep a Changelog
 
@@ -177,6 +178,22 @@ starts work. This adopts Igata's
 [Use Issue Types and Templates](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/use-issue-types-and-templates.md)
 practice.
 
+## Define Pull Request Conventions
+
+[The pull request conventions](pull-requests.md) say how to describe a pull
+request, how it's reviewed and who may merge it. Follow them for every pull
+request, and write its description from the template that they link to. They
+adopt Igata's
+[Define Pull Request Conventions](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/define-pull-request-conventions.md)
+practice.
+
+## Keep a Pull Request Review Guide
+
+[The review guide](pull-request-review.md) says what a reviewer should look for
+in a pull request. Follow it when you review one. It adopts Igata's
+[Keep a Pull Request Review Guide](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/keep-a-pull-request-review-guide.md)
+practice.
+
 ## Measure Quality
 
 [The quality standard](quality-standard.md) sets the quality criteria that dream
@@ -187,7 +204,6 @@ This adopts Igata's
 [Measure Quality](https://github.com/alimanfoo/igata/blob/v0.7.0/docs/practices/measure-quality.md)
 practice.
 
-The quality standard also holds the definition of done for a pull request.
 [The ledger of special cases](special-cases.md) records each special case that
 the quality standard allows, with its cause.
 
@@ -212,18 +228,6 @@ prompts, which are its skills, its subagent files and the files that they share.
 [The coherent coding guide](https://github.com/alimanfoo/dream/blob/main/plugins/dream/coherent-coding.md),
 which is part of the plugin, is also dream's own coding style guide. Read it
 before you change or review the code in `scripts/`.
-
-## Pull requests
-
-Answer [the definition of done](quality-standard.md#definition-of-done) in every
-pull request description, as the quality standard specifies. Keep the rest of
-the description short and current: say what the pull request does and why, and
-leave line-by-line detail to the diff. Update the description whenever a later
-commit changes what the pull request does.
-
-What the pull request changes for a user goes in
-[the changelog](#keep-a-changelog). Leave the version alone, because only a
-release changes it.
 
 ## Maintainer skill
 

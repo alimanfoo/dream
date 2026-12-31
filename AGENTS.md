@@ -22,6 +22,8 @@ take these steps:
    - [docs/development/quality-standard.md](docs/development/quality-standard.md)
    - [docs/development/issue-types.md](docs/development/issue-types.md)
    - [docs/development/checks.md](docs/development/checks.md)
+   - [docs/development/pull-requests.md](docs/development/pull-requests.md)
+   - [docs/development/pull-request-review.md](docs/development/pull-request-review.md)
    - [docs/development/prompt-engineering.md](docs/development/prompt-engineering.md)
    - [docs/development/special-cases.md](docs/development/special-cases.md)
    - [docs/compatibility.md](docs/compatibility.md)
