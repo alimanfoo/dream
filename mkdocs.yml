@@ -57,6 +57,8 @@ nav:
       - development/quality-standard.md
       - development/issue-types.md
       - development/checks.md
+      - development/pull-requests.md
+      - development/pull-request-review.md
       - development/prompt-engineering.md
       - development/quality-measurements.md
       - development/release.md

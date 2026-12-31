@@ -34,8 +34,7 @@ where there is one: write "root cause", not "what caused it".
 ## Maintained documents
 
 A maintained document describes dream as it is now. If your change makes one
-wrong or incomplete, correct it in the same pull request, and say so in the
-description.
+wrong or incomplete, correct it in the same pull request.
 
 The README, `AGENTS.md` and everything in `docs/` are maintained, apart from
 these records, which stay as they were written:

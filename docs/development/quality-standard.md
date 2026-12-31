@@ -21,16 +21,14 @@ The quality criteria are grouped by four of dream's [principles](principles.md):
 simplicity, clarity, consistency and elegance. Each criterion makes part of its
 principle measurable.
 
-Each quality criterion is identified by its heading, by which the definition of
-done and reviewers refer to it. A criterion opens with a statement of the
-requirement, followed by a **measure**, the count or fact that is observed; a
-**target**, the value of the measure that passes; and a **check**, the mechanism
-that detects a failure.
+Each quality criterion is identified by its heading. A criterion opens with a
+statement of the requirement, followed by a **measure**, the count or fact that
+is observed; a **target**, the value of the measure that passes; and a
+**check**, the mechanism that detects a failure.
 
 Two mechanisms serve as checks:
 
-- **Review**: a reviewer's reading of a pull request before it merges, including
-  its answers to the [definition of done](#definition-of-done).
+- **Review**: a reviewer's reading of a pull request before it merges.
 - **Release checks**: the consistency review, the issue sweep and the
   [measurement](#measurement), which [the release checklist](release.md) runs
   before each release.
@@ -95,9 +93,7 @@ plugin's current behaviour.
 - Measure: the number of statements in those documents that the plugin
   contradicts.
 - Target: zero.
-- Check: review, through the definition of done's
-  [Documents still true](#definition-of-done) question, and the consistency
-  review before each release.
+- Check: review, and the consistency review before each release.
 
 ### Consistency
 
@@ -132,49 +128,6 @@ cause.
 - Target: zero.
 - Check: review, which asks of each new special case whether a more general rule
   would remove it.
-
-## Definition of done
-
-A pull request is done when its author can answer yes to each of these
-questions, or can give the reason a question does not apply.
-
-1. **Explained.** Does its description say what it changes and why, link each
-   issue it addresses and any specification it relates to, and say which of the
-   issues it resolves, or why it
-   [needs no issue](practices.md#make-changes-visible)?
-2. **Checks pass.** Does every pre-commit hook and every required CI check pass,
-   with none suppressed or bypassed?
-3. **Files justified.** Does every file it adds meet
-   [No orphaned files](#no-orphaned-files)?
-4. **Concepts' words.** Does it use the vocabulary's terms, and no deprecated
-   ones, and has the user agreed to any term that it adds or changes?
-5. **Documents still true.** Does every document that
-   [True documents](#true-documents) covers still agree with the plugin?
-6. **Every copy changed.** Does it change every other place that states a fact
-   it changes?
-7. **Replaced things removed.** Does it remove what it replaces?
-8. **Names kept.** Does it leave unchanged every name in the interface that
-   [the compatibility page](../compatibility.md) defines? If not, does its
-   description list each name it renames or removes?
-9. **Changelog entry.** If it changes something that a user would notice, does
-   it add an entry to the changelog, as
-   [Keep a Changelog](practices.md#keep-a-changelog) says?
-10. **Contract still met.** If it changes `dream:smith`, `dream:less`,
-    `dream:big` or `dream:scout`, does the skill still meet the version of
-    dreamcatcher's agent contract that the compatibility page names, read
-    against the contract itself?
-11. **Cases on the ledger.** Is every special case it adds recorded on the
-    ledger with its external cause?
-12. **Line count.** Does it state the lines it adds to and removes from the
-    plugin, as `git diff --shortstat` reports them for `plugins/dream` against
-    its base branch? If it is a bug fix or maintenance change that grows the
-    plugin, does it say why?
-
-The pull request description answers each question under a "Definition of done"
-heading. Each answer starts with the question's title in bold, not its number,
-and gives the evidence for it. "Yes" alone is not an answer. An answer that a
-question does not apply gives the reason, such as "It changes none of those
-skills."
 
 ## Exceptions
 
