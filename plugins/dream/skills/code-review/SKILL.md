@@ -33,23 +33,8 @@ Pick one review lens for each subagent, in this order:
 3. Others that fit the diff's scale and nature. Each is one narrow question
    chosen for what the diff actually does, not a generic "review this." For
    example: concurrent code invites a races-and-ordering lens, a parser invites
-   a malformed-input lens, a refactor invites a reuse-and-duplication lens.
-   Choose from the examples below or invent your own.
-
-These are examples of the third kind, not a checklist:
-
-- concurrency and ordering: races, deadlocks, lost updates on the changed paths
-- failure paths: errors, timeouts, partial writes, what is left half-done
-- input validation and security: untrusted input, injection, missing checks
-- efficiency: redundant work, repeated I/O, blocking added to a hot path
-- reuse and simplification: code that re-implements what the codebase, a
-  library, or a language feature already provides, or that a simpler form would
-  replace
-- altitude: whether the change sits at the right depth, or is a quick fix
-  layered on shared infrastructure
-- reader's context: in new or changed prose, what the reader needs but is
-  missing, and what is there but they do not need
-- alignment: compliance with agent instructions (AGENTS.md or CLAUDE.md)
+   a malformed-input lens, a refactor invites a reuse-and-duplication lens, and
+   new prose invites a lens on what its reader needs.
 
 Prepare one subagent per lens. Give every subagent the target, as a git range
 like `origin/<base>...HEAD` or an absolute path, and the one lens it applies.
