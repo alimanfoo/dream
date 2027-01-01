@@ -98,16 +98,18 @@ Each review reads the branch against its open pull request's base, or against
 the repository's default branch when there is no pull request. You can give it a
 git range or a path instead. With `/dream:smith` and `/dream:big`, the agent
 runs the code and coherence reviews, then a simplification review, before it
-marks a pull request ready. You can also run the review skills yourself.
+marks a pull request ready. With `/dream:less`, one subagent reviews the change.
+You can also run the review skills yourself.
 
-If your repository has a guide to reviewing pull requests, `/dream:code-review`
-follows it. Say where it is in your `AGENTS.md` or `CLAUDE.md`.
+If your repository has a pull request review guide, link to it from `AGENTS.md`
+or `CLAUDE.md` and `/dream:code-review` will use it. The skill runs three
+subagents by default. Pass a number to change that.
 
-| Skill                     | What it looks for                                                      |
-| ------------------------- | ---------------------------------------------------------------------- |
-| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.  |
-| `/dream:code-review`      | Correctness bugs and other issues, through lenses chosen for the diff. |
-| `/dream:precedent-review` | What you would catch, learned from your own past review comments.      |
+| Skill                     | What it looks for                                                         |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `/dream:code-review`      | Correctness bugs, and the other problems that matter most for the change. |
+| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.     |
+| `/dream:precedent-review` | What you would catch, learned from your own past review comments.         |
 
 ## Support the work
 

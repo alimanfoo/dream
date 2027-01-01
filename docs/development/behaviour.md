@@ -353,9 +353,9 @@ thorough engineering. They want a high-quality pull request for it.
 5. The agent runs a code review and then a coherence review, each of which reads
    the change through subagents. The coherence review looks for fixes that miss
    the root cause, duplicated facts, weak boundaries and unnecessary code. The
-   agent applies each finding the evidence supports, defers each one that holds
-   but needs a pull request of its own, and posts each review with its response
-   to every finding.
+   agent fixes the findings that are right and worth acting on, defers any that
+   need a pull request of their own, and rejects the rest. It posts each review,
+   with a response to every finding, before it goes on to the next.
 6. The agent looks for code or complexity the change could remove by changing
    the design or the constraints in the issue, or by delivering less. It applies
    opportunities that stay within what the issue asks for, defers those that
@@ -388,8 +388,10 @@ and a second review would add nothing. They want a pull request for it quickly.
 4. The agent makes the change in small steps, committing and pushing each one.
    It follows a short summary of the engineering principles, rather than loading
    the full coherent coding guide as `dream:smith` does.
-5. The agent runs a code review without subagents, and applies each finding the
-   evidence supports.
+5. A subagent reviews the change against the repository's pull request review
+   guide, or for correctness bugs if there isn't one. The agent responds to the
+   findings and posts the review, as `dream:smith` does, but doesn't file issues
+   for the findings it defers.
 6. The agent writes a short description and marks the pull request ready for
    review.
 7. The user reviews the pull request, comments on it, and tells the agent there
@@ -494,18 +496,20 @@ The user has a change on a branch, with an open pull request. They want it
 reviewed for correctness bugs, and for the other opportunities for improvement
 that matter most for what the change does.
 
-1. The user runs `/dream:code-review`.
+1. The user runs `/dream:code-review`, with a number of subagents if they don't
+   want the default of three.
 2. The agent reads the changes on the branch since it branched from the pull
    request's base branch, and the code it needs for context.
-3. The agent picks three review lenses. One is always correctness bugs. If the
-   repository has a guide to reviewing pull requests, the guide is another. The
-   agent chooses the rest for what the change does, such as races and ordering
-   for concurrent code, or malformed input for a parser.
-4. The agent has one subagent apply each lens. The one that applies the guide
-   works through all the guide's questions, and is given the original issue or
-   request.
-5. The agent combines the subagents' findings, drops duplicates, reads the code
-   each finding cites, and keeps only the findings it can confirm.
+3. The agent picks a review lens for each subagent: first the repository's pull
+   request review guide, if it has one, then correctness bugs, then whatever
+   else suits the change, such as races in concurrent code or malformed input to
+   a parser.
+4. Each subagent applies its lens. The one with the review guide works through
+   every question in it, and has the original issue or request to check the
+   change against.
+5. The agent puts the findings in one list, without rewording them, and drops
+   duplicates. It checks each one against the code, and keeps only those it can
+   confirm.
 6. The agent lists the findings, most important first.
 
 The user has a list of confirmed findings about the change, to act on as they
@@ -525,11 +529,11 @@ for each problem that takes out more code than it puts in.
    has one home.
 4. Each subagent proposes, for each finding, a fix that takes out more code than
    it puts in. It drops any finding it can't fix that way.
-5. The agent combines the subagents' findings, and drops duplicates. It reads
-   the code each finding cites, and keeps only the findings it can confirm whose
-   fix holds: what the fix removes is there, removing it resolves the finding,
-   and the result is less code.
-6. The agent lists the findings, each with its fix, most important first.
+5. The agent puts the findings in one list, without rewording them, and drops
+   duplicates. It checks each one against the code, and keeps only those it can
+   confirm and whose fix works: what the fix removes is there, removing it
+   resolves the finding, and the result is less code.
+6. The agent lists the findings, most important first.
 
 The user has a list of confirmed findings about the change, each with a fix that
 leaves less code, to act on as they choose.
