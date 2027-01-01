@@ -101,10 +101,9 @@ runs the code and coherence reviews, then a simplification review, before it
 marks a pull request ready. With `/dream:less`, one subagent reviews the change.
 You can also run the review skills yourself.
 
-If your repository has a guide to reviewing pull requests, `/dream:code-review`
-follows it. Say where it is in your `AGENTS.md` or `CLAUDE.md`. The skill uses
-three subagents, each looking for something different. You can ask for another
-number.
+If your repository has a pull request review guide, link to it from `AGENTS.md`
+or `CLAUDE.md` and `/dream:code-review` will use it. The skill runs three
+subagents by default. Pass a number to change that.
 
 | Skill                     | What it looks for                                                         |
 | ------------------------- | ------------------------------------------------------------------------- |

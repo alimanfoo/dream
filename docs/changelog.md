@@ -27,14 +27,13 @@ release, unless it's a change to this site, which is already live.
 - `dream:smith` and `dream:big` give each issue that they file one of your
   repository's own types, whether you use GitHub's issue types or labels.
   `dream:sift` does the same for each issue that it triages.
-- If your repository has a guide to reviewing pull requests, `dream:code-review`
-  now has a subagent work through its questions. So do the skills that run it:
-  `dream:smith`, `dream:less` and `dream:big`.
-- You can tell `dream:code-review` how many subagents to use. It uses three if
-  you don't. Its `inline` argument is gone.
-- `dream:less` has a subagent review its change, and posts the review on the
-  pull request with a response to each finding. It used to review its own change
-  and post nothing.
+- `dream:code-review` uses your repository's pull request review guide, if it
+  has one. So do `dream:smith`, `dream:less` and `dream:big`, which run it.
+- `dream:code-review` takes the number of subagents to run, three by default.
+  The `inline` argument has been removed.
+- `dream:less` uses a subagent to review its changes, and posts the review on
+  the pull request with its responses. Before, it reviewed its own changes and
+  posted nothing.
 
 ## 48.3.1 (2026-12-19)
 
