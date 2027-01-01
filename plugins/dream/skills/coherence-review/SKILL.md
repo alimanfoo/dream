@@ -82,8 +82,7 @@ the launched lenses.
 
 ## Combine and verify
 
-Combine their findings into one list. Drop duplicates and resolve
-inconsistencies.
+Combine their findings into one list, word for word, and drop only duplicates.
 
 Read the code each finding cites. If you can't confirm a finding, keep it in the
 list and mark it as rejected, saying what you found.

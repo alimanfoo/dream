@@ -506,8 +506,9 @@ that matter most for what the change does.
 4. The agent has one subagent apply each lens. The one that applies the guide
    works through all the guide's questions, and is given the original issue or
    request.
-5. The agent combines the subagents' findings, and drops duplicates. It reads
-   the code each finding cites, and rejects each finding that it can't confirm.
+5. The agent combines the subagents' findings, word for word, and drops only
+   duplicates. It reads the code each finding cites, and rejects each finding
+   that it can't confirm.
 6. The agent lists the confirmed findings, most important first, then the
    rejected ones, each with the reason.
 
@@ -528,10 +529,11 @@ for each problem that takes out more code than it puts in.
    has one home.
 4. Each subagent proposes, for each finding, a fix that takes out more code than
    it puts in. It drops any finding it can't fix that way.
-5. The agent combines the subagents' findings, and drops duplicates. It reads
-   the code each finding cites, and rejects each finding that it can't confirm
-   or whose fix doesn't hold. A fix holds if what it removes is there, removing
-   it resolves the finding, and the result is less code.
+5. The agent combines the subagents' findings, word for word, and drops only
+   duplicates. It reads the code each finding cites, and rejects each finding
+   that it can't confirm or whose fix doesn't hold. A fix holds if what it
+   removes is there, removing it resolves the finding, and the result is less
+   code.
 6. The agent lists the confirmed findings, each with its fix, most important
    first, then the rejected ones, each with the reason.
 
