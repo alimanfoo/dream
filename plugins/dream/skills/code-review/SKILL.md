@@ -26,9 +26,8 @@ lenses, and it gives you the context to verify what they return.
 
 Pick one review lens for each subagent, in this order:
 
-1. The repository's guide to reviewing pull requests, if it has one. The
-   repository's agent instructions or developer documentation usually say where
-   it is.
+1. The repository's pull request review guide, if it has one. The repository's
+   agent instructions or developer documentation usually say where it is.
 2. Correctness bugs.
 3. Others that fit the diff's scale and nature. Each is one narrow question
    chosen for what the diff actually does, not a generic "review this." For

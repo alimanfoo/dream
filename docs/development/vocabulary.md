@@ -100,7 +100,7 @@ One claim that a review makes about the work it reads, with the evidence for it.
 ## review lens
 
 A particular focus that a review applies to the work it reads, such as
-correctness bugs or a project's guide to reviewing pull requests.
+correctness bugs or a project's pull request review guide.
 
 ## specification
 

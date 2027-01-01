@@ -390,7 +390,7 @@ and a second review would add nothing. They want a pull request for it quickly.
    It follows a short summary of the engineering principles, rather than loading
    the full coherent coding guide as `dream:smith` does.
 5. The agent runs a code review with one subagent, which applies one review
-   lens: the repository's guide to reviewing pull requests if it has one, or
+   lens: the repository's pull request review guide if it has one, or
    correctness bugs if not. It responds to the findings and posts the review as
    `dream:smith` does. Unlike `dream:smith`, it files no issues for the findings
    that it defers.
@@ -503,7 +503,7 @@ that matter most for what the change does.
 2. The agent reads the changes on the branch since it branched from the pull
    request's base branch, and the code it needs for context.
 3. The agent picks a review lens for each subagent. The first is the
-   repository's guide to reviewing pull requests, if it has one, and the next is
+   repository's pull request review guide, if it has one, and the next is
    correctness bugs. The agent chooses the rest for what the change does, such
    as races and ordering for concurrent code, or malformed input for a parser.
 4. The agent has each subagent apply its lens. The one that applies the guide
