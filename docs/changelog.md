@@ -37,7 +37,7 @@ release, unless it's a change to this site, which is already live.
   show the findings that they rejected, with the reason for each. They used to
   leave them out.
 - `dream:less` has a subagent review its change, and posts the review on the
-  pull request with an answer to each finding. It used to review its own change
+  pull request with a response to each finding. It used to review its own change
   and post nothing.
 - The reviews that `dream:smith` and `dream:big` post have numbered findings,
   and say which commit fixed each one that was accepted.

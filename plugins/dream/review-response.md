@@ -1,34 +1,34 @@
 # Review response
 
-Answer the findings of a review and post them on the pull request, in one
-comment.
+Respond to the findings of a review, and post them with your responses on the
+pull request, in one comment.
 
 Start the comment as soon as the review returns, before you weigh any finding or
 change any code. Write it to a temporary file outside the repo, named after the
 comment's heading so one review's file never overwrites another's. Under the
 heading, add each finding verbatim as a numbered blockquote, and leave one blank
-line under it for the answer. When the review returned no findings, the comment
-is the heading and one line saying so.
+line under it for the response. When the review returned no findings, the
+comment is the heading and one line saying so.
 
-For a finding that the review marked as rejected, the answer is the reason that
-the review gave.
+For a finding that the review marked as rejected, the response is the reason
+that the review gave.
 
 Use common sense when you weigh each of the others. Accept the ones that the
 evidence supports and that are worth acting on. Reach for the coherent fix even
 when it goes wider than the site the finding names, and commit it. Defer a
 finding that holds but needs a PR of its own. Once you settle a finding, write
-one answer under its blockquote. Use exactly one of these forms:
+one response under its blockquote. Use exactly one of these forms:
 
 - `**Accepted.** {what you changed, and in which commit}`
 - `**Rejected.** {reason}`
 - `**Deferred.** {why it needs a PR of its own or the user's decision}`
 
-Keep the answer to one or two sentences.
+Keep the response to one or two sentences.
 
 Before you post a comment that has findings, reread the file. Between the
-heading and the required footer, keep only repeating finding-and-answer blocks.
-Keep each finding verbatim and make each answer match one of the forms above. A
-finished comment looks like this:
+heading and the required footer, keep only repeating finding-and-response
+blocks. Keep each finding verbatim and make each response match one of the forms
+above. A finished comment looks like this:
 
 ```text
 ## Code review

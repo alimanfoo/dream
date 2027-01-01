@@ -355,12 +355,13 @@ thorough engineering. They want a high-quality pull request for it.
    the root cause, duplicated facts, weak boundaries and unnecessary code. The
    agent applies each finding that the evidence supports and that is worth
    acting on, defers each one that holds but needs a pull request of its own,
-   and rejects the rest. It posts each review with its answer to every finding.
+   and rejects the rest. It posts each review with its response to every
+   finding.
 6. The agent looks for code or complexity the change could remove by changing
    the design or the constraints in the issue, or by delivering less. It applies
    opportunities that stay within what the issue asks for, defers those that
-   need the user's decision, and posts each with its answer as a simplification
-   review.
+   need the user's decision, and posts each with its response as a
+   simplification review.
 7. The agent writes the description and marks the pull request ready for review.
 8. The user reviews the pull request, comments on it, and tells the agent there
    are comments.
@@ -390,7 +391,7 @@ and a second review would add nothing. They want a pull request for it quickly.
    the full coherent coding guide as `dream:smith` does.
 5. The agent runs a code review with one subagent, which applies one review
    lens: the repository's guide to reviewing pull requests if it has one, or
-   correctness bugs if not. It answers the findings and posts the review as
+   correctness bugs if not. It responds to the findings and posts the review as
    `dream:smith` does. It files no issue for a finding that it defers, so the
    user can ask for one.
 6. The agent writes a short description and marks the pull request ready for

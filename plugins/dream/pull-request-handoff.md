@@ -8,9 +8,9 @@ Find and fetch the pull request's base by following
 [Review base](branch-bases.md#review-base). Use `origin/<base>...HEAD` as the
 target for both reviews.
 
-First, run the `dream:code-review` skill over that target. Answer its findings
-and post them by following [Review response](review-response.md). Head the
-comment `Code review`.
+First, run the `dream:code-review` skill over that target. Respond to its
+findings and post them by following [Review response](review-response.md). Head
+the comment `Code review`.
 
 Second, run the `dream:coherence-review` skill the same way, and head its
 comment `Coherence review`. It follows the code review so that it reads the
@@ -23,11 +23,11 @@ whether the PR could remove a lot of code or complexity by changing the design
 or constraints given in the input that defines the change or delivering less,
 while losing little functionality.
 
-Write the opportunities as findings, then answer and post them by following
-[Review response](review-response.md). Head the comment `Simplification review`.
-Accept only an opportunity that stays within what the input asks for. Defer one
-that changes the input's constraints or delivers less than it asks for, since
-that needs the user's decision.
+Write the opportunities as findings, then respond to them and post them by
+following [Review response](review-response.md). Head the comment
+`Simplification review`. Accept only an opportunity that stays within what the
+input asks for. Defer one that changes the input's constraints or delivers less
+than it asks for, since that needs the user's decision.
 
 ## Write the PR description
 
