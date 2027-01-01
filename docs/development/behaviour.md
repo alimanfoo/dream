@@ -502,8 +502,8 @@ that matter most for what the change does.
    agent chooses the rest for what the change does, such as races and ordering
    for concurrent code, or malformed input for a parser.
 4. The agent has one subagent apply each lens. The one that applies the guide
-   works through all the guide's questions, and is given the issue that the
-   change addresses, if there is one.
+   works through all the guide's questions, and is given the original issue or
+   request.
 5. The agent combines the subagents' findings, drops duplicates, reads the code
    each finding cites, and keeps only the findings it can confirm.
 6. The agent lists the findings, most important first.

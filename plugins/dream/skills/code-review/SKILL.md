@@ -56,10 +56,8 @@ Choose from these or invent your own. They are examples, not a checklist:
 
 Prepare one subagent per lens. Give every subagent the target, as a git range
 like `origin/<base>...HEAD` or an absolute path, and the one lens it applies.
-For the guide, give the subagent the guide's absolute path, and tell it to work
-through every question. Give it each issue that the change addresses too,
-because the diff can't show what was asked for. The branch's pull request
-usually names them.
+The subagent that applies the guide also needs the guide's absolute path and the
+original issue or request. Tell it to work through every question.
 
 The lenses inherit the session's model and effort.
 
