@@ -106,11 +106,11 @@ follows it. Say where it is in your `AGENTS.md` or `CLAUDE.md`. The skill uses
 three subagents, each looking for something different. You can ask for another
 number.
 
-| Skill                     | What it looks for                                                       |
-| ------------------------- | ----------------------------------------------------------------------- |
-| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.   |
-| `/dream:code-review`      | Correctness bugs, and the other issues that matter most for the change. |
-| `/dream:precedent-review` | What you would catch, learned from your own past review comments.       |
+| Skill                     | What it looks for                                                         |
+| ------------------------- | ------------------------------------------------------------------------- |
+| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.     |
+| `/dream:code-review`      | Correctness bugs, and the other problems that matter most for the change. |
+| `/dream:precedent-review` | What you would catch, learned from your own past review comments.         |
 
 ## Support the work
 
