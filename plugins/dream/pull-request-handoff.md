@@ -23,11 +23,11 @@ whether the PR could remove a lot of code or complexity by changing the design
 or constraints given in the input that defines the change or delivering less,
 while losing little functionality.
 
-Answer and post the opportunities as findings, in the same way as the reviews
-above, and head the comment `Simplification review`. Accept only an opportunity
-that stays within what the input asks for. Defer one that changes the input's
-constraints or delivers less than it asks for, since that needs the user's
-decision.
+Write the opportunities as findings, then answer and post them by following
+[Review comment](review-comment.md). Head the comment `Simplification review`.
+Accept only an opportunity that stays within what the input asks for. Defer one
+that changes the input's constraints or delivers less than it asks for, since
+that needs the user's decision.
 
 ## Write the PR description
 
