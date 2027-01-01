@@ -10,14 +10,11 @@ heading, add each finding verbatim as a numbered blockquote, and leave one blank
 line under it for the response. When the review returned no findings, the
 comment is the heading and one line saying so.
 
-For a finding that the review marked as rejected, the response is the reason
-that the review gave.
-
-Use common sense when you weigh each of the others. Accept the ones that the
-evidence supports and that are worth acting on. Reach for the coherent fix even
-when it goes wider than the site the finding names, and commit it. Defer a
-finding that holds but needs a PR of its own. Once you settle a finding, write
-one response under its blockquote. Use exactly one of these forms:
+Use common sense when you weigh each finding. Accept the ones that the evidence
+supports and that are worth acting on. Reach for the coherent fix even when it
+goes wider than the site the finding names, and commit it. Defer a finding that
+holds but needs a PR of its own. Once you settle a finding, write one response
+under its blockquote. Use exactly one of these forms:
 
 - `**Accepted.** {what you changed, and in which commit}`
 - `**Rejected.** {reason}`
@@ -41,9 +38,9 @@ above. A finished comment looks like this:
 
 **Deferred.** Rejecting duplicate fields changes the input contract and needs a PR of its own.
 
-> 3. `parse_row` raises an error on a row with no fields.
+> 3. `parse_row` should reject rows with empty fields.
 
-**Rejected.** It returns an empty list, as `test_parse_row_empty` shows.
+**Rejected.** Empty fields are valid input.
 ```
 
 Push the fixes, then post the file as a PR comment.

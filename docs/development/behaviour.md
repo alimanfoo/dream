@@ -509,14 +509,13 @@ that matter most for what the change does.
 4. The agent has each subagent apply its lens. The one that applies the guide
    works through all the guide's questions, and is given the original issue or
    request.
-5. The agent combines the subagents' findings, word for word, and drops only
-   duplicates. It reads the code each finding cites, and rejects each finding
-   that it can't confirm.
-6. The agent lists the confirmed findings, most important first, then the
-   rejected ones, each with the reason.
+5. The agent combines the subagents' findings, word for word, and drops
+   duplicates. It reads the code each finding cites, and keeps only the findings
+   it can confirm.
+6. The agent lists the findings, most important first.
 
 The user has a list of confirmed findings about the change, to act on as they
-choose, and can see which findings were rejected and why.
+choose.
 
 ### Agents review a change for coherence and maintainability
 
@@ -532,17 +531,14 @@ for each problem that takes out more code than it puts in.
    has one home.
 4. Each subagent proposes, for each finding, a fix that takes out more code than
    it puts in. It drops any finding it can't fix that way.
-5. The agent combines the subagents' findings, word for word, and drops only
-   duplicates. It reads the code each finding cites, and rejects each finding
-   that it can't confirm or whose fix doesn't hold. A fix holds if what it
-   removes is there, removing it resolves the finding, and the result is less
-   code.
-6. The agent lists the confirmed findings, each with its fix, most important
-   first, then the rejected ones, each with the reason.
+5. The agent combines the subagents' findings, word for word, and drops
+   duplicates. It reads the code each finding cites, and keeps only the findings
+   it can confirm whose fix holds: what the fix removes is there, removing it
+   resolves the finding, and the result is less code.
+6. The agent lists the findings, most important first.
 
 The user has a list of confirmed findings about the change, each with a fix that
-leaves less code, to act on as they choose. They can see which findings were
-rejected and why.
+leaves less code, to act on as they choose.
 
 ### Agents review a change against principles from the user's past reviews
 
@@ -559,14 +555,13 @@ the principles they applied in those reviews.
    it reads the change, it writes down the principles the user keeps coming back
    to, citing the comments behind each.
 4. The subagent reviews the change against those principles.
-5. The agent reads the code each finding cites, and rejects each finding that it
-   can't confirm.
-6. The agent lists the confirmed findings, most important first, then the
-   rejected ones, each with the reason.
+5. The agent reads the code each finding cites, and keeps only the findings it
+   can confirm.
+6. The agent lists the findings, most important first.
 
 The user has a list of confirmed findings about the change, each a place where
 the change departs from a principle behind their past reviews, to act on as they
-choose. They can see which findings were rejected and why.
+choose.
 
 ## Support the work
 

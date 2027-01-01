@@ -82,13 +82,11 @@ the launched lenses.
 
 ## Combine and verify
 
-Combine their findings into one list, word for word, and drop only duplicates.
+Combine their findings into one list, word for word, and drop duplicates.
 
-Read the code each finding cites. If you can't confirm a finding, keep it in the
-list and mark it as rejected, saying what you found.
+Read the code each finding cites. Keep only the findings you can confirm.
 
 ## Rank and output
 
-Output the findings as a numbered list. Put the confirmed ones first, most
-important first, then the rejected ones, each with the reason. If you have
-nothing to report, say so.
+Output the verified findings as a numbered list, most important first. If you
+have nothing to report, say so.
