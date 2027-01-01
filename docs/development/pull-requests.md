@@ -31,7 +31,7 @@ the reason. If the review has no findings, the comment says so.
 
 > 1. The first finding, word for word.
 
-**Accepted.** What was changed, and in which commit.
+**Accepted.** What was changed.
 
 > 2. The second finding, word for word.
 
