@@ -27,6 +27,10 @@ release, unless it's a change to this site, which is already live.
 - `dream:smith` and `dream:big` give each issue that they file one of your
   repository's own types, whether you use GitHub's issue types or labels.
   `dream:sift` does the same for each issue that it triages.
+- If your repository has a guide to reviewing pull requests, `dream:code-review`
+  now works through its questions, as one of its three review lenses. So do the
+  skills that run it: `dream:smith`, `dream:less` and `dream:big`. Say where the
+  guide is in your `AGENTS.md` or `CLAUDE.md`, so that it's found.
 
 ## 48.3.1 (2026-12-19)
 

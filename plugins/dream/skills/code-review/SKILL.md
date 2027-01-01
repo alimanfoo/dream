@@ -24,11 +24,14 @@ lenses, and it gives you the context to verify what they return.
 
 ## Launch the lenses
 
-Pick three review lenses that fit this diff. Always include correctness bugs,
-then choose two more for the diff's scale and nature. A lens is one narrow
-question chosen for what the diff actually does, not a generic "review this."
-For example: concurrent code invites a races-and-ordering lens, a parser invites
-a malformed-input lens, a refactor invites a reuse-and-duplication lens.
+Pick three review lenses. Always include correctness bugs. If the repository has
+a guide to reviewing pull requests, make the guide another. The repository's
+agent instructions or developer documentation usually say where it is.
+
+Choose the rest for the diff's scale and nature. Each is one narrow question
+chosen for what the diff actually does, not a generic "review this." For
+example: concurrent code invites a races-and-ordering lens, a parser invites a
+malformed-input lens, a refactor invites a reuse-and-duplication lens.
 
 Choose from these or invent your own. They are examples, not a checklist:
 
@@ -51,6 +54,11 @@ Choose from these or invent your own. They are examples, not a checklist:
 
 Prepare one subagent per lens. Give every subagent the target, as a git range
 like `origin/<base>...HEAD` or an absolute path, and the one lens it applies.
+For the guide, give the subagent the guide's absolute path, and tell it to work
+through every question that the guide asks. Give it each issue that the change
+addresses too, because the diff can't show what was asked for. The branch's pull
+request usually names them.
+
 The lenses inherit the session's model and effort.
 
 Under Claude Code:
