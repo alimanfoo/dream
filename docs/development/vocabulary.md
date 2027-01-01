@@ -99,8 +99,8 @@ One claim that a review makes about the work it reads, with the evidence for it.
 
 ## review lens
 
-One narrow question that a review asks of the work it reads, such as whether a
-change introduces races.
+A particular focus that a review applies to the work it reads, such as
+correctness bugs or a project's guide to reviewing pull requests.
 
 ## specification
 
