@@ -392,8 +392,8 @@ and a second review would add nothing. They want a pull request for it quickly.
 5. The agent runs a code review with one subagent, which applies one review
    lens: the repository's guide to reviewing pull requests if it has one, or
    correctness bugs if not. It responds to the findings and posts the review as
-   `dream:smith` does. It files no issue for a finding that it defers, so the
-   user can ask for one.
+   `dream:smith` does. Unlike `dream:smith`, it files no issues for the findings
+   that it defers.
 6. The agent writes a short description and marks the pull request ready for
    review.
 7. The user reviews the pull request, comments on it, and tells the agent there
