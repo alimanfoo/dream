@@ -32,8 +32,8 @@ release, unless it's a change to this site, which is already live.
 - `dream:code-review` takes the number of subagents to run, three by default.
   The `inline` argument has been removed.
 - `dream:less` uses a subagent to review its changes, and posts the review on
-  the pull request with its responses. Before, it reviewed its own changes and
-  posted nothing.
+  the pull request with a response to every finding. Before, it reviewed its own
+  changes and posted nothing.
 
 ## 48.3.1 (2026-12-19)
 
