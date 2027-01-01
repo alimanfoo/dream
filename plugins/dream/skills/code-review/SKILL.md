@@ -29,18 +29,18 @@ Pick review lenses in this order, until you have the number to launch:
 1. The repository's guide to reviewing pull requests, if it has one. The
    repository's agent instructions or developer documentation usually say where
    it is.
-2. Correctness bugs.
+2. Correctness bugs: inverted/wrong condition, off-by-one, null/undefined deref
+   where adjacent lines show the value can be absent, removed guard, falsy-zero
+   check, missing await, wrong-variable copy-paste, error swallowed in a catch
+   that should propagate.
 3. Others that fit the diff's scale and nature. Each is one narrow question
    chosen for what the diff actually does, not a generic "review this." For
    example: concurrent code invites a races-and-ordering lens, a parser invites
    a malformed-input lens, a refactor invites a reuse-and-duplication lens.
+   Choose from the examples below or invent your own.
 
-Choose from these or invent your own. They are examples, not a checklist:
+These are examples of the third kind, not a checklist:
 
-- correctness bugs: inverted/wrong condition, off-by-one, null/undefined deref
-  where adjacent lines show the value can be absent, removed guard, falsy-zero
-  check, missing await, wrong-variable copy-paste, error swallowed in a catch
-  that should propagate
 - concurrency and ordering: races, deadlocks, lost updates on the changed paths
 - failure paths: errors, timeouts, partial writes, what is left half-done
 - input validation and security: untrusted input, injection, missing checks
