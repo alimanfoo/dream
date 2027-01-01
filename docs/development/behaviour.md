@@ -388,10 +388,11 @@ and a second review would add nothing. They want a pull request for it quickly.
 4. The agent makes the change in small steps, committing and pushing each one.
    It follows a short summary of the engineering principles, rather than loading
    the full coherent coding guide as `dream:smith` does.
-5. The agent runs a code review with one review lens: the repository's guide to
-   reviewing pull requests if it has one, or correctness bugs if not. It answers
-   the findings and posts the review as `dream:smith` does. It files no issue
-   for a finding that it defers, so the user can ask for one.
+5. The agent runs a code review with one subagent, which applies one review
+   lens: the repository's guide to reviewing pull requests if it has one, or
+   correctness bugs if not. It answers the findings and posts the review as
+   `dream:smith` does. It files no issue for a finding that it defers, so the
+   user can ask for one.
 6. The agent writes a short description and marks the pull request ready for
    review.
 7. The user reviews the pull request, comments on it, and tells the agent there
@@ -496,15 +497,15 @@ The user has a change on a branch, with an open pull request. They want it
 reviewed for correctness bugs, and for the other opportunities for improvement
 that matter most for what the change does.
 
-1. The user runs `/dream:code-review`, optionally saying how many review lenses
-   to use. Without a number, the agent uses three.
+1. The user runs `/dream:code-review`, optionally saying how many subagents to
+   use. Without a number, the agent uses three.
 2. The agent reads the changes on the branch since it branched from the pull
    request's base branch, and the code it needs for context.
-3. The agent picks the review lenses. The first is the repository's guide to
-   reviewing pull requests, if it has one, and the next is correctness bugs. The
-   agent chooses the rest for what the change does, such as races and ordering
-   for concurrent code, or malformed input for a parser.
-4. The agent has one subagent apply each lens. The one that applies the guide
+3. The agent picks a review lens for each subagent. The first is the
+   repository's guide to reviewing pull requests, if it has one, and the next is
+   correctness bugs. The agent chooses the rest for what the change does, such
+   as races and ordering for concurrent code, or malformed input for a parser.
+4. The agent has each subagent apply its lens. The one that applies the guide
    works through all the guide's questions, and is given the original issue or
    request.
 5. The agent combines the subagents' findings, word for word, and drops only

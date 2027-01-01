@@ -3,7 +3,7 @@ name: code-review
 description:
   Reviews changed code through different review lenses. Use only when explicitly
   invoked.
-argument-hint: "[target] [number of lenses]"
+argument-hint: "[target] [number of subagents]"
 ---
 
 # dream:code-review
@@ -14,8 +14,8 @@ Review changed code through different review lenses.
 
 Read the arguments the user gives. `target` names what to review: a git range,
 or a path. Without it, follow [Review base](../../branch-bases.md#review-base)
-and review `origin/<base>...HEAD`. `number of lenses` says how many lenses to
-launch. Without it, launch three.
+and review `origin/<base>...HEAD`. `number of subagents` says how many to
+launch, each with its own lens. Without it, launch three.
 
 ## Read the diff
 
@@ -24,7 +24,7 @@ lenses, and it gives you the context to verify what they return.
 
 ## Launch the lenses
 
-Pick review lenses in this order, until you have the number to launch:
+Pick one review lens for each subagent, in this order:
 
 1. The repository's guide to reviewing pull requests, if it has one. The
    repository's agent instructions or developer documentation usually say where
