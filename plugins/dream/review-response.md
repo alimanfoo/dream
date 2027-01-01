@@ -16,7 +16,7 @@ goes wider than the site the finding names, and commit it. Defer a finding that
 holds but needs a PR of its own. Once you settle a finding, write one response
 under its blockquote. Use exactly one of these forms:
 
-- `**Accepted.** {what you changed, and in which commit}`
+- `**Accepted.** {what you changed}`
 - `**Rejected.** {reason}`
 - `**Deferred.** {why it needs a PR of its own or the user's decision}`
 
@@ -32,7 +32,7 @@ above. A finished comment looks like this:
 
 > 1. The parser drops empty fields, so callers cannot preserve them.
 
-**Accepted.** `parse_row` now preserves empty fields, in 3f2a91c.
+**Accepted.** `parse_row` now preserves empty fields.
 
 > 2. `parse_row` accepts duplicate fields, so a later value replaces the first.
 
