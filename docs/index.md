@@ -100,11 +100,14 @@ git range or a path instead. With `/dream:smith` and `/dream:big`, the agent
 runs the code and coherence reviews, then a simplification review, before it
 marks a pull request ready. You can also run the review skills yourself.
 
-| Skill                     | What it looks for                                                                               |
-| ------------------------- | ----------------------------------------------------------------------------------------------- |
-| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.                           |
-| `/dream:code-review`      | Correctness bugs, what your repository's review guide asks, and other issues that fit the diff. |
-| `/dream:precedent-review` | What you would catch, learned from your own past review comments.                               |
+If your repository has a guide to reviewing pull requests, `/dream:code-review`
+follows it. Say where it is in your `AGENTS.md` or `CLAUDE.md`.
+
+| Skill                     | What it looks for                                                      |
+| ------------------------- | ---------------------------------------------------------------------- |
+| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.  |
+| `/dream:code-review`      | Correctness bugs and other issues, through lenses chosen for the diff. |
+| `/dream:precedent-review` | What you would catch, learned from your own past review comments.      |
 
 ## Support the work
 
