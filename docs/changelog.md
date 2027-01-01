@@ -29,8 +29,7 @@ release, unless it's a change to this site, which is already live.
   `dream:sift` does the same for each issue that it triages.
 - If your repository has a guide to reviewing pull requests, `dream:code-review`
   now has a subagent work through its questions. So do the skills that run it:
-  `dream:smith`, `dream:less` and `dream:big`. Say where the guide is in your
-  `AGENTS.md` or `CLAUDE.md`, so that it's found.
+  `dream:smith`, `dream:less` and `dream:big`.
 - You can tell `dream:code-review` how many subagents to use. It uses three if
   you don't. Its `inline` argument is gone.
 - `dream:less` has a subagent review its change, and posts the review on the
