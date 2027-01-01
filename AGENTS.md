@@ -29,3 +29,13 @@ take these steps:
    - [docs/compatibility.md](docs/compatibility.md)
 
 After your context is compacted, take the steps again before you go on.
+
+## Standing instructions
+
+- Always follow one-piece flow in conversation: take up one thing at a time, and
+  finish it before you begin the next. Raise one point in a message, and ask at
+  most one question. When there are several things to discuss, such as the parts
+  of a request or the findings of a review, agree the order, then bring each one
+  up in its turn.
+- Do not comment on a notification from a hook or from GitHub, or on a scheduled
+  wake-up, unless you act on it. Such comments distract from the conversation.
