@@ -29,10 +29,7 @@ Pick one review lens for each subagent, in this order:
 1. The repository's guide to reviewing pull requests, if it has one. The
    repository's agent instructions or developer documentation usually say where
    it is.
-2. Correctness bugs: inverted/wrong condition, off-by-one, null/undefined deref
-   where adjacent lines show the value can be absent, removed guard, falsy-zero
-   check, missing await, wrong-variable copy-paste, error swallowed in a catch
-   that should propagate.
+2. Correctness bugs.
 3. Others that fit the diff's scale and nature. Each is one narrow question
    chosen for what the diff actually does, not a generic "review this." For
    example: concurrent code invites a races-and-ordering lens, a parser invites
