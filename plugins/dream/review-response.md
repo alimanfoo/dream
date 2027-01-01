@@ -1,4 +1,4 @@
-# Review comment
+# Review response
 
 Answer the findings of a review and post them on the pull request, in one
 comment.

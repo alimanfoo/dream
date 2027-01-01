@@ -39,7 +39,7 @@ Implement the change in small steps, each its own commit. For each step:
 Find and fetch the session PR's base by following
 [Review base](../../branch-bases.md#review-base). Run the `dream:code-review`
 skill with `origin/<base>...HEAD` as its target and one lens. Answer its
-findings and post them by following [Review comment](../../review-comment.md).
+findings and post them by following [Review response](../../review-response.md).
 Head the comment `Code review`.
 
 ## 5. Write the PR description
