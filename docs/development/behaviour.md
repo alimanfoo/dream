@@ -390,7 +390,8 @@ and a second review would add nothing. They want a pull request for it quickly.
    the full coherent coding guide as `dream:smith` does.
 5. The agent runs a code review with one review lens: the repository's guide to
    reviewing pull requests if it has one, or correctness bugs if not. It answers
-   the findings and posts the review as `dream:smith` does.
+   the findings and posts the review as `dream:smith` does. It files no issue
+   for a finding that it defers, so the user can ask for one.
 6. The agent writes a short description and marks the pull request ready for
    review.
 7. The user reviews the pull request, comments on it, and tells the agent there
