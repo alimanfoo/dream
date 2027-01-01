@@ -35,8 +35,6 @@ release, unless it's a change to this site, which is already live.
 - `dream:less` has a subagent review its change, and posts the review on the
   pull request with a response to each finding. It used to review its own change
   and post nothing.
-- The reviews that `dream:smith` and `dream:big` post have numbered findings,
-  and say which commit fixed each one that was accepted.
 
 ## 48.3.1 (2026-12-19)
 
