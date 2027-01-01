@@ -28,9 +28,19 @@ release, unless it's a change to this site, which is already live.
   repository's own types, whether you use GitHub's issue types or labels.
   `dream:sift` does the same for each issue that it triages.
 - If your repository has a guide to reviewing pull requests, `dream:code-review`
-  now works through its questions, as one of its three review lenses. So do the
+  now works through its questions, as the first of its review lenses. So do the
   skills that run it: `dream:smith`, `dream:less` and `dream:big`. Say where the
   guide is in your `AGENTS.md` or `CLAUDE.md`, so that it's found.
+- You can tell `dream:code-review` how many lenses to use. It uses three if you
+  don't. Its `inline` argument is gone.
+- `dream:code-review`, `dream:coherence-review` and `dream:precedent-review`
+  show the findings that they rejected, with the reason for each. They used to
+  leave them out.
+- `dream:less` has a subagent review its change, and posts the review on the
+  pull request with an answer to each finding. It used to review its own change
+  and post nothing.
+- The reviews that `dream:smith` and `dream:big` post have numbered findings,
+  and say which commit fixed each one that was accepted.
 
 ## 48.3.1 (2026-12-19)
 

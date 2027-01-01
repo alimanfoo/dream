@@ -3,7 +3,7 @@ name: code-review
 description:
   Reviews changed code through different review lenses. Use only when explicitly
   invoked.
-argument-hint: "[target] [inline]"
+argument-hint: "[target] [number of lenses]"
 ---
 
 # dream:code-review
@@ -14,8 +14,8 @@ Review changed code through different review lenses.
 
 Read the arguments the user gives. `target` names what to review: a git range,
 or a path. Without it, follow [Review base](../../branch-bases.md#review-base)
-and review `origin/<base>...HEAD`. If `inline` is given, run the lenses yourself
-without spawning subagents.
+and review `origin/<base>...HEAD`. `number of lenses` says how many lenses to
+launch. Without it, launch three.
 
 ## Read the diff
 
@@ -24,16 +24,16 @@ lenses, and it gives you the context to verify what they return.
 
 ## Launch the lenses
 
-Pick three review lenses. One is always correctness bugs. If the repository has
-a guide to reviewing pull requests, the second lens is that guide. Whoever
-applies it reads the guide and works through every question that it asks. The
-repository's agent instructions or developer documentation usually say where the
-guide is.
+Pick review lenses in this order, until you have the number to launch:
 
-Choose the rest for the diff's scale and nature. Each is one narrow question
-chosen for what the diff actually does, not a generic "review this." For
-example: concurrent code invites a races-and-ordering lens, a parser invites a
-malformed-input lens, a refactor invites a reuse-and-duplication lens.
+1. The repository's guide to reviewing pull requests, if it has one. The
+   repository's agent instructions or developer documentation usually say where
+   it is.
+2. Correctness bugs.
+3. Others that fit the diff's scale and nature. Each is one narrow question
+   chosen for what the diff actually does, not a generic "review this." For
+   example: concurrent code invites a races-and-ordering lens, a parser invites
+   a malformed-input lens, a refactor invites a reuse-and-duplication lens.
 
 Choose from these or invent your own. They are examples, not a checklist:
 
@@ -75,23 +75,21 @@ Under Codex:
 
 Launch every prepared subagent at the same time so they run in parallel.
 
-In inline mode, run the lenses yourself instead of spawning subagents. Read
-[the lens instructions](../../agents/code-review-lens.md) first and work to
-them, since you are the one applying each lens.
-
 ## Wait for the lenses
 
-If you launched any subagents, read and follow the
-[subagent waiting protocol](../../subagent-waiting.md) for them.
+Read and follow the [subagent waiting protocol](../../subagent-waiting.md) for
+the launched lenses.
 
 ## Combine and verify
 
 Combine their findings into one list. Drop duplicates and resolve
 inconsistencies.
 
-Read the code each finding cites. Keep only the findings you can confirm.
+Read the code each finding cites. If you can't confirm a finding, keep it in the
+list and mark it as rejected, saying what you found.
 
 ## Rank and output
 
-Output the verified findings as a numbered list, most important first. If you
-have nothing to report, say so.
+Output the findings as a numbered list. Put the confirmed ones first, most
+important first, then the rejected ones, each with the reason. If you have
+nothing to report, say so.

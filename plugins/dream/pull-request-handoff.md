@@ -8,48 +8,9 @@ Find and fetch the pull request's base by following
 [Review base](branch-bases.md#review-base). Use `origin/<base>...HEAD` as the
 target for both reviews.
 
-First, run the `dream:code-review` skill over that target.
-
-Start the comment as soon as the skill returns, before you weigh any finding or
-change any code. Write it to a temporary file outside the repo, named after the
-comment's heading so one review's file never overwrites another's. Head it
-`Code review`. When the review returned findings, add each finding verbatim as a
-blockquote and leave one blank line under it for the response. When the review
-returned no findings, the comment is the heading and one line saying so.
-
-Weigh each finding on its merits and apply the ones the evidence supports. Reach
-for the coherent fix even when it goes wider than the site the finding names.
-Defer one that holds but needs a PR of its own. Once you settle a finding, write
-one response line under its blockquote. Use exactly one of these forms:
-
-- `Accepted: {what you did}`
-- `Rejected: {reason}`
-- `Deferred: {why it needs a PR of its own or the user's decision}`
-
-Keep the response to one sentence.
-
-Before you post a comment that has findings, reread the file. Between the
-heading and the required footer, keep only repeating finding-and-response
-blocks. Keep each finding verbatim and make each response match one of the forms
-above. A finished comment looks like this:
-
-```text
-## Code review
-
-> The parser drops empty fields, so callers cannot preserve them.
-
-Accepted: Preserved empty fields in `parse_row`.
-
-> `parse_row` should reject rows with empty fields.
-
-Rejected: Empty fields are valid input.
-
-> `parse_row` accepts duplicate fields, so a later value replaces the first.
-
-Deferred: Rejecting duplicate fields changes the input contract and needs a PR of its own.
-```
-
-Commit and push the fixes, then post the file as a PR comment.
+First, run the `dream:code-review` skill over that target. Answer its findings
+and post them by following [Review comment](review-comment.md). Head the comment
+`Code review`.
 
 Second, run the `dream:coherence-review` skill the same way, and head its
 comment `Coherence review`. It follows the code review so that it reads the
@@ -62,11 +23,11 @@ whether the PR could remove a lot of code or complexity by changing the design
 or constraints given in the input that defines the change or delivering less,
 while losing little functionality.
 
-Write and settle the opportunities as findings in a review comment headed
-`Simplification review`, in the same way as the reviews above. Accept only an
-opportunity that stays within what the input asks for. Defer one that changes
-the input's constraints or delivers less than it asks for, since that needs the
-user's decision. Commit and push accepted changes before posting the comment.
+Answer and post the opportunities as findings, in the same way as the reviews
+above, and head the comment `Simplification review`. Accept only an opportunity
+that stays within what the input asks for. Defer one that changes the input's
+constraints or delivers less than it asks for, since that needs the user's
+decision.
 
 ## Write the PR description
 

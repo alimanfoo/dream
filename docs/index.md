@@ -98,10 +98,12 @@ Each review reads the branch against its open pull request's base, or against
 the repository's default branch when there is no pull request. You can give it a
 git range or a path instead. With `/dream:smith` and `/dream:big`, the agent
 runs the code and coherence reviews, then a simplification review, before it
-marks a pull request ready. You can also run the review skills yourself.
+marks a pull request ready. With `/dream:less`, it runs a code review with one
+lens. You can also run the review skills yourself.
 
 If your repository has a guide to reviewing pull requests, `/dream:code-review`
-follows it. Say where it is in your `AGENTS.md` or `CLAUDE.md`.
+follows it. Say where it is in your `AGENTS.md` or `CLAUDE.md`. The skill uses
+three lenses, unless you give it another number.
 
 | Skill                     | What it looks for                                                      |
 | ------------------------- | ---------------------------------------------------------------------- |
