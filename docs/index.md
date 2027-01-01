@@ -108,8 +108,8 @@ number.
 
 | Skill                     | What it looks for                                                         |
 | ------------------------- | ------------------------------------------------------------------------- |
-| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.     |
 | `/dream:code-review`      | Correctness bugs, and the other problems that matter most for the change. |
+| `/dream:coherence-review` | Root causes, duplicated facts, weak boundaries, and unnecessary code.     |
 | `/dream:precedent-review` | What you would catch, learned from your own past review comments.         |
 
 ## Support the work
