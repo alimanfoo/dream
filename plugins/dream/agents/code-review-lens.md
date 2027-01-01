@@ -14,9 +14,8 @@ Change nothing. Make no edit, and run no command that writes.
 
 ## The lens
 
-Apply the one lens your briefing names, and only that lens. A lens is one narrow
-question about what the change does. Read the target through that question, and
-judge what matters yourself.
+Apply the one lens your briefing names, and only that lens. Read the target
+through it, and judge what matters yourself.
 
 ## Read the change
 

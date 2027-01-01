@@ -1,14 +1,14 @@
 ---
 name: code-review
 description:
-  Reviews changed code through review lenses chosen to fit the diff. Use only
-  when explicitly invoked.
+  Reviews changed code through different review lenses. Use only when explicitly
+  invoked.
 argument-hint: "[target] [inline]"
 ---
 
 # dream:code-review
 
-Review changed code through review lenses chosen to fit the diff.
+Review changed code through different review lenses.
 
 ## Arguments
 
@@ -24,11 +24,16 @@ lenses, and it gives you the context to verify what they return.
 
 ## Launch the lenses
 
-Pick three review lenses that fit this diff. Always include correctness bugs,
-then choose two more for the diff's scale and nature. A lens is one narrow
-question chosen for what the diff actually does, not a generic "review this."
-For example: concurrent code invites a races-and-ordering lens, a parser invites
-a malformed-input lens, a refactor invites a reuse-and-duplication lens.
+Pick three review lenses. One is always correctness bugs. If the repository has
+a guide to reviewing pull requests, the second lens is that guide. Whoever
+applies it reads the guide and works through every question that it asks. The
+repository's agent instructions or developer documentation usually say where the
+guide is.
+
+Choose the rest for the diff's scale and nature. Each is one narrow question
+chosen for what the diff actually does, not a generic "review this." For
+example: concurrent code invites a races-and-ordering lens, a parser invites a
+malformed-input lens, a refactor invites a reuse-and-duplication lens.
 
 Choose from these or invent your own. They are examples, not a checklist:
 
@@ -51,6 +56,9 @@ Choose from these or invent your own. They are examples, not a checklist:
 
 Prepare one subagent per lens. Give every subagent the target, as a git range
 like `origin/<base>...HEAD` or an absolute path, and the one lens it applies.
+The subagent that applies the guide also needs the guide's absolute path and the
+original issue or request. Tell it to work through every question.
+
 The lenses inherit the session's model and effort.
 
 Under Claude Code:

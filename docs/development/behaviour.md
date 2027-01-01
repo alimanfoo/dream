@@ -497,10 +497,13 @@ that matter most for what the change does.
 1. The user runs `/dream:code-review`.
 2. The agent reads the changes on the branch since it branched from the pull
    request's base branch, and the code it needs for context.
-3. The agent picks review lenses that fit the change. One is always correctness
-   bugs. It chooses the others for what the change does, such as races and
-   ordering for concurrent code, or malformed input for a parser.
-4. The agent has one subagent apply each lens.
+3. The agent picks three review lenses. One is always correctness bugs. If the
+   repository has a guide to reviewing pull requests, the guide is another. The
+   agent chooses the rest for what the change does, such as races and ordering
+   for concurrent code, or malformed input for a parser.
+4. The agent has one subagent apply each lens. The one that applies the guide
+   works through all the guide's questions, and is given the original issue or
+   request.
 5. The agent combines the subagents' findings, drops duplicates, reads the code
    each finding cites, and keeps only the findings it can confirm.
 6. The agent lists the findings, most important first.
