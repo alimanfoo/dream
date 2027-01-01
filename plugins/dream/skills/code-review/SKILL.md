@@ -1,14 +1,14 @@
 ---
 name: code-review
 description:
-  Reviews changed code through review lenses chosen to fit the diff. Use only
-  when explicitly invoked.
+  Reviews changed code through different review lenses. Use only when explicitly
+  invoked.
 argument-hint: "[target] [inline]"
 ---
 
 # dream:code-review
 
-Review changed code through review lenses chosen to fit the diff.
+Review changed code through different review lenses.
 
 ## Arguments
 
