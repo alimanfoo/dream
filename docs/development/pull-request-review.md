@@ -9,7 +9,7 @@ This guide says what a reviewer should look for in a pull request.
 3. Could something simpler do the same?
 4. Are the [maintained documents](documentation.md#maintained-documents) still
    accurate and complete?
-5. Has whatever the change replaces been removed?
+5. Has whatever the change replaces or leaves unused been removed?
 6. Does it use [the vocabulary](vocabulary.md)'s terms, and none of the
    [deprecated ones](vocabulary.md#deprecated-terms)? Report any term that it
    adds or changes, so that the user can decide on it.

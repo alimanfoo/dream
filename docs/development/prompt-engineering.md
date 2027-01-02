@@ -2,7 +2,11 @@
 
 This guide says how to write dream's prompts, which are its skills, its subagent
 files and the files that they share. Read it before you change or review any of
-them.
+them. Follow it in every prompt that you write, even where the prompts around it
+don't.
+
+[The automated checks](checks.md) enforce some of the rules for skills and
+subagent files, such as what their frontmatter can contain.
 
 Users install only `plugins/dream`, so a rule that a skill follows when it runs
 belongs there, not here.
